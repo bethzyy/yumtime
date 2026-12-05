@@ -1,0 +1,25 @@
+.pp { width: 100%; }
+.seg {
+  display: flex;
+  background: var(--paper, #f5f8f4);
+  border-radius: 28rpx;
+  padding: 6rpx;
+}
+.seg-btn {
+  flex: 1;
+  padding: 16rpx 0;
+  border-radius: 22rpx;
+  font-size:26rpx;
+  color: #4f6a58;
+}
+.seg-btn.on {
+  background: #fff;
+  color: var(--navy, #2f4437);
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(28, 43, 65, 0.14);
+}
+.hint {
+  margin-top: 14rpx;
+  font-size:24rpx;
+  color: var(--mut, #647d6f);
+}

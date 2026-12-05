@@ -1,0 +1,83 @@
+<view wx:if="{{show}}" class="mask" catchtap="onMaskTap">
+  <view class="sheet" catchtap="noop">
+    <view class="handle"></view>
+    <view class="st">
+      <view class="b">{{titleText}}</view>
+      <view class="s">{{subText}}</view>
+    </view>
+
+    <view class="photo" wx:if="{{meal.photo}}">
+      <image class="photo-img" src="{{meal.photo}}" mode="aspectFill" />
+      <view wx:if="{{meal.photoCount > 1}}" class="photo-note {{canSaveAlbum ? 'lift' : ''}}">{{photoNText}}</view>
+      <view wx:else class="photo-note {{canSaveAlbum ? 'lift' : ''}}">{{photo1Text}}</view>
+      <!-- v1.2 一键存相册：大图右下角（在世原图才亮，note 抬一层防叠；链路在页面 today） -->
+      <view wx:if="{{canSaveAlbum}}" class="photo-save" catchtap="onSaveAlbumTap">{{saveAlbumText}}</view>
+    </view>
+    <view class="photo placeholder" wx:else>
+      <text>{{photoPhText}}</text>
+    </view>
+
+    <view wx:if="{{degradeHint}}" class="degrade">{{degradeHint}}</view>
+
+    <!-- 餐次：时段猜的默认，不对就点一下（2026-10-18 真机反馈「桔子≠晚餐」）；chips 显示走词条、value 仍是云端契约中文 -->
+    <view class="slabel">{{typeLabelText}}</view>
+    <view class="tchips">
+      <view
+        wx:for="{{displayOptions}}" wx:key="value"
+        class="tchip {{mealType === item.value ? 'on' : ''}}"
+        data-t="{{item.value}}" catchtap="onTypeTap">{{item.label}}</view>
+    </view>
+
+    <!-- 区一：纠错 -->
+    <view class="slabel">{{itemsLabelText}}</view>
+    <view class="fchips">
+      <view
+        wx:for="{{items}}" wx:key="dish"
+        class="fchip {{item.checked ? '' : 'off'}}"
+        data-idx="{{index}}" catchtap="onToggleItem">
+        {{item.dish}}<text wx:if="{{item.confidence > 0}}" class="conf">{{item.confidence}}%</text><text wx:else class="conf">{{manualText}}</text>
+      </view>
+    </view>
+
+    <!-- 区二：份量 -->
+    <view class="slabel">{{portionLabelText}}</view>
+    <portion-picker value="{{portion}}" dish="{{items.length ? items[0].dish : '米饭'}}" bindchange="onPortionChange" />
+
+    <!-- v1.2 餐备注：一顿多道菜的一句话（可选，≤50 字） -->
+    <view class="slabel">{{noteLabelText}}</view>
+    <view class="searchrow">
+      <input class="search-input" placeholder="{{notePh}}" maxlength="50" value="{{note}}" bindinput="onNoteInput" />
+    </view>
+
+    <!-- 区三：手工补充（有但不嚷嚷）：搜真实食物库（云端 1600+ 条），搜不到直接手写 -->
+    <view class="slabel">{{addLabelText}}</view>
+    <view class="searchrow">
+      <input
+        class="search-input" placeholder="{{searchPh}}"
+        value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" />
+    </view>
+    <view wx:if="{{searching}}" class="search-hint">{{searchingTxt}}</view>
+    <view wx:elif="{{searchHint}}" class="search-hint">{{searchHint}}</view>
+    <view class="fchips">
+      <view
+        wx:for="{{results}}" wx:key="name"
+        class="fchip add" data-dish="{{item.name}}" catchtap="onAddResult">＋ {{item.name}}<text class="conf">{{item.note}}</text></view>
+    </view>
+    <view class="searchrow">
+      <input class="search-input draft" placeholder="{{draftPh}}" value="{{draftName}}" bindinput="onDraftInput" />
+      <view class="mini-add" catchtap="onAddDraft">{{addText}}</view>
+    </view>
+
+    <view class="srule">{{ruleText}}
+      <text class="srule-src">{{ruleSrcText}}</text>
+    </view>
+
+    <!-- 晒这餐（v0.6 实拍门：只有 48h 内已识别、原图在世的餐才亮，页面传 shareable） -->
+    <view wx:if="{{shareable}}" class="btnp ghost eshare" catchtap="onShareTap">{{shareText}}</view>
+
+    <view class="btnrow">
+      <view class="btnp ghost" catchtap="onDelete">{{delText}}</view>
+      <view class="btnp main" catchtap="onSave">{{saveText}}</view>
+    </view>
+  </view>
+</view>

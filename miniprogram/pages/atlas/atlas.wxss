@@ -1,0 +1,38 @@
+.page { padding: 12rpx 32rpx 80rpx; }
+
+/* 头卡（薄荷底） */
+.hcard {
+  background: var(--mint); border-radius: 48rpx;
+  padding: 32rpx; margin-bottom: 24rpx;
+}
+.hcard .top { font-size:34rpx; font-weight: 800; color: var(--navy); }
+.hcard .small { font-size:24rpx; color: #5f7d6b; margin-top: 8rpx; }
+.statrow { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 20rpx; }
+.statrow .stat {
+  background: rgba(255, 255, 255, 0.75); color: #2f7d4a;
+  border-radius: 999rpx; padding: 8rpx 24rpx;
+  font-size:24rpx; font-weight: 600;
+}
+
+/* 收集册 3 列 grid（2 个 gap × 16rpx） */
+.agrid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.acell {
+  width: calc((100% - 32rpx) / 3); box-sizing: border-box;
+  background: #fff; border-radius: 28rpx; padding: 14rpx 14rpx 16rpx;
+  box-shadow: 0 2rpx 0 #eef6f0;
+}
+.acell .athumb {
+  width: 100%; height: 190rpx; border-radius: 18rpx;
+  display: block; background: var(--lilac);
+}
+.acell .aph { display: flex; align-items: center; justify-content: center; font-size:60rpx; }
+.acell .aname {
+  font-size:24rpx; font-weight: 600; color: var(--navy); margin-top: 10rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.acell .acount { font-size:21rpx; color: #647d6f; margin-top: 2rpx; }
+
+.empty {
+  background: #fff; border-radius: 36rpx; padding: 70rpx 36rpx;
+  text-align: center; color: #647d6f; font-size:26rpx;
+}

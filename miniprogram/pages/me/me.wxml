@@ -1,0 +1,120 @@
+<view class="page">
+  <!-- 慢生活横幅 -->
+  <view class="card mehero">
+    <image class="mehero-img" src="/assets/img/me_banner.jpg" mode="aspectFill" />
+    <view class="mehero-copy">
+      <view class="b">{{heroB}}</view>
+      <view class="s">{{heroS}}</view>
+    </view>
+  </view>
+
+  <!-- 账号 -->
+  <view class="groupl">{{secAccount}}</view>
+  <view class="card pcard">
+    <!-- 云失败：档案未知（—），点这里重试，不摆演示档案 -->
+    <view wx:if="{{meErr}}" class="prow2 tap" bindtap="onRetry">
+      <text class="pl">🔄 {{rows.wechat}}</text>
+      <text class="m">{{meErrText}} ›</text>
+    </view>
+    <view class="prow2">
+      <text class="pl">👤 {{rows.wechat}}</text>
+      <text class="m">{{wechatSyncT}}</text>
+    </view>
+    <view class="prow2 tap" bindtap="onTargetTap">
+      <text class="pl">🎯 {{rows.target}}</text>
+      <text class="m">{{me.targetText}} ›</text>
+    </view>
+    <!-- v0.6：连续记录 → 陪伴计数（断签不清零，慢生活基调） -->
+    <view class="prow2">
+      <text class="pl">{{rows.companion}}</text>
+      <text class="m">{{me.companionText}}</text>
+    </view>
+    <!-- v0.6：食物图鉴（私有收集册 · A3 页面） -->
+    <view class="prow2 tap" bindtap="onAtlasTap">
+      <text class="pl">{{rows.atlas}}</text>
+      <text class="m">{{me.atlasText}} ›</text>
+    </view>
+    <view class="prow2 tap" bindtap="onCityTap">
+      <text class="pl">📍 {{rows.city}}</text>
+      <text class="m">{{me.cityNote}} ›</text>
+    </view>
+    <view class="prow2 tap" bindtap="onConstitutionTap">
+      <text class="pl">🧬 {{rows.constitution}}</text>
+      <text class="m">{{me.constitution}} · {{sensSuffix}} ›</text>
+    </view>
+    <view class="prow2 tap" bindtap="onLangTap">
+      <text class="pl">🌐 {{rows.language}}</text>
+      <text class="m">{{me.langText}} ›</text>
+    </view>
+    <!-- v0.6：分享资料（国家·城市手选 · 总开关 · A3 页面） -->
+    <view class="prow2 tap" bindtap="onShareProfileTap">
+      <text class="pl">{{rows.share}}</text>
+      <text class="m">{{me.shareText}} ›</text>
+    </view>
+  </view>
+
+  <!-- 隐私与数据 -->
+  <view class="groupl">{{secPrivacy}}</view>
+  <view class="card pcard">
+    <view class="prow2 tap" bindtap="onPhotoRetainTap">
+      <text class="pl">🖼 {{rows.photoRetain}}</text>
+      <text class="m">{{retain48hT}} ›</text>
+    </view>
+    <!-- v0.7：AI 处理披露（对齐已提交隐私指引口径 · 说实话原则） -->
+    <view class="prow2">
+      <text class="pl">🤖 {{rows.ai}}</text>
+      <text class="m">{{me.aiProcess}}</text>
+    </view>
+    <view class="prow2 tap" bindtap="onExportTap">
+      <text class="pl">📥 {{rows.export}}</text>
+      <text class="m">{{exportFmtT}} ›</text>
+    </view>
+    <view class="prow2 tap" bindtap="onDeleteTap">
+      <text class="pl">🗑 {{rows.del}}</text>
+      <text class="m danger">{{delWarnT}} ›</text>
+    </view>
+    <view class="prow2 tap" bindtap="onPolicyTap">
+      <text class="pl">📄 {{rows.policy}}</text>
+      <text class="m">{{privacyAgreed}} ›</text>
+    </view>
+  </view>
+
+  <!-- 底部承诺微字条（保存什么 / 绝不做什么；设计稿两行口径） -->
+  <view class="promise">
+    <view>{{promise.l1}}<text class="di"> ⓘ</text></view>
+    <view>{{promise.l2}}</view>
+  </view>
+</view>
+
+<!-- 界面语言底部弹层（设计稿 sheet-lang；文案走词条 me.lang.*，语言名自称不译） -->
+<view class="mask {{langSheet.show ? 'show' : ''}}" bindtap="onLangSheetClose">
+  <view class="sheet-lang" catchtap="noop">
+    <view class="handle"></view>
+    <view class="st">
+      <text class="stb">{{langTitleT}}</text>
+      <text class="sts">{{langSubT}}</text>
+    </view>
+    <view class="ylist">
+      <view class="yitem {{langSheet.lang === 'zh' ? 'on' : ''}}" data-lang="zh" bindtap="onLangPick">
+        <text class="b">{{langZhT}}</text>
+        <text class="s">{{langSheet.lang === 'zh' ? langCurT : ''}}</text>
+      </view>
+      <view class="yitem {{langSheet.lang === 'en' ? 'on' : ''}}" data-lang="en" bindtap="onLangPick">
+        <text class="b">{{langEnT}}</text>
+        <text class="s">{{langEnSubT}}</text>
+      </view>
+      <view class="yitem" data-lang="auto" bindtap="onLangPick">
+        <text class="b">{{langAutoT}}</text>
+        <text class="s">{{langAutoSubT}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 敏感信息单独同意门（两段式第二段；独立按钮，可撤回） -->
+<consent-flow
+  show="{{consent.show}}"
+  type="sensitive"
+  version="1"
+  bindconsented="onConsentOk"
+  binddeclined="onConsentNo" />

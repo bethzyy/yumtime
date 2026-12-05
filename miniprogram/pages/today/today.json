@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "小食光",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "edit-sheet": "/components/edit-sheet/edit-sheet",
+    "consent-flow": "/components/consent-flow/consent-flow"
+  }
+}

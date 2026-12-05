@@ -1,0 +1,91 @@
+<view class="page">
+  <!-- 分享平台（S9 五行） -->
+  <view class="groupl">{{titleT}}</view>
+  <view class="card pcard">
+    <view class="prow2 tap" bindtap="onCountryTap">
+      <text class="pl">{{countryLabel}}</text>
+      <text class="m">{{countryValue}}</text>
+    </view>
+    <view class="prow2 tap" bindtap="onNickTap">
+      <text class="pl">{{nickLabel}}</text>
+      <text class="m">{{nickValue}}</text>
+    </view>
+    <view class="prow2">
+      <text class="pl">{{mapLabel}}</text>
+      <view class="row-r">
+        <text class="pill {{share.map_share ? 'ok' : ''}}">{{mapValue}}</text>
+        <switch checked="{{share.map_share}}" color="#58b273" bindchange="onMapSwitch" />
+      </view>
+    </view>
+    <view class="prow2 tap" bindtap="onSquareTap">
+      <text class="pl">{{squareLabel}}</text>
+      <text class="m">{{squareValue}}</text>
+    </view>
+    <view class="prow2 tap" bindtap="onExitTap">
+      <text class="pl">{{exitLabel}}</text>
+      <text class="m danger">{{exitValue}}</text>
+    </view>
+  </view>
+
+  <!-- 顶部说明（不读 GPS · 手选 · 首问一次） -->
+  <view class="srule">{{noteT}}<text class="srule-s">{{noteS}}</text></view>
+
+  <!-- 隐私与数据（三行口径照设计稿 S9） -->
+  <view class="groupl">{{secPrivacy}}</view>
+  <view class="card pcard">
+    <view class="prow2"><text class="pl">{{p1Label}}</text><text class="m">{{p1Value}}</text></view>
+    <view class="prow2"><text class="pl">{{p2Label}}</text><text class="m">{{p2Value}}</text></view>
+    <view class="prow2"><text class="pl">{{p3Label}}</text><text class="m">{{p3Value}}</text></view>
+  </view>
+
+  <view class="rfoot l">{{foot}}</view>
+</view>
+
+<!-- 国家底部弹层（两级手选 · 第一级，照 me 页 sheet-lang 结构） -->
+<view class="mask {{countrySheet.show ? 'show' : ''}}" bindtap="onCountrySheetClose">
+  <view class="sheetp" catchtap="noop">
+    <view class="handle"></view>
+    <view class="st"><text class="stb">{{pickCountryT}}</text></view>
+    <view class="ylist scroll">
+      <view
+        wx:for="{{countryList}}" wx:key="code"
+        class="yitem {{share.country === item.code ? 'on' : ''}}"
+        data-code="{{item.code}}" bindtap="onCountryPick">
+        <text class="b">{{item.name}}</text>
+        <text class="s">{{share.country === item.code ? '✓' : item.sub}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 城市底部弹层（两级手选 · 第二级：该国 cities + 首项「不选城市」） -->
+<view class="mask {{citySheet.show ? 'show' : ''}}" bindtap="onCitySheetClose">
+  <view class="sheetp" catchtap="noop">
+    <view class="handle"></view>
+    <view class="st"><text class="stb">{{citySheet.name}} · {{pickCityT}}</text></view>
+    <view class="ylist scroll">
+      <view
+        wx:for="{{cityList}}" wx:key="idx"
+        class="yitem {{!item.skip && share.country === citySheet.code && share.city === item.zh ? 'on' : ''}}"
+        data-i="{{index}}" bindtap="onCityPick">
+        <text class="b">{{item.skip ? skipT : (lang === 'en' ? item.en : item.zh)}}</text>
+        <text class="s">{{!item.skip && share.country === citySheet.code && share.city === item.zh ? '✓' : ''}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 昵称底部弹层（内联输入，随机可改） -->
+<view class="mask {{nickSheet.show ? 'show' : ''}}" bindtap="onNickSheetClose">
+  <view class="sheetp" catchtap="noop">
+    <view class="handle"></view>
+    <view class="st"><text class="stb">{{nickLabel}}</text></view>
+    <input
+      class="ninput" value="{{nickSheet.value}}" maxlength="20"
+      placeholder="{{nickPh}}" bindinput="onNickInput" />
+    <view class="btnrow">
+      <view class="btnp ghost" bindtap="onNickSheetClose">{{cancelT}}</view>
+      <view class="btnp main" bindtap="onNickSave">{{saveT}}</view>
+    </view>
+  </view>
+</view>

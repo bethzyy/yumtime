@@ -1,0 +1,10 @@
+{
+  "name": "publish",
+  "version": "1.0.0",
+  "description": "diet-snap cloudfunction: publish (share a meal to square, v0.6)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "jimp": "^0.22.12"
+  }
+}

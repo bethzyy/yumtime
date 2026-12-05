@@ -1,0 +1,33 @@
+.page { padding: 12rpx 32rpx 80rpx; }
+
+/* 国家头卡 */
+.hcard {
+  background: var(--lilac); border-radius: 48rpx;
+  padding: 32rpx; margin-bottom: 20rpx;
+}
+.hcard .top { font-size:34rpx; font-weight: 800; color: var(--navy); }
+.hcard .small { font-size:24rpx; color: #6f8477; margin-top: 10rpx; }
+
+/* TOP 菜列表（自绘简单列表卡：kb-card 三字段挂不下名次+计数） */
+.fcard { background: #fff; border-radius: 36rpx; padding: 12rpx 30rpx; }
+.frow {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22rpx 0; border-bottom: 1rpx solid #e6efe8; font-size:26rpx;
+}
+.frow:last-child { border-bottom: 0; }
+.frow .fn { color: var(--navy); font-weight: 600; }
+.frow .fc { color: #647d6f; font-size:25rpx; }
+
+/* 文化小注卡（kb-card 同款底式，多带草稿披露位） */
+.ncard {
+  background: #fff;
+  border-left: 8rpx solid var(--green);
+  border-radius: 28rpx; padding: 20rpx 24rpx;
+  font-size:25rpx; margin: 16rpx 0; color: #2f4437; line-height: 1.7;
+  box-shadow: 0 2rpx 0 #eef6f0;
+}
+.ncard .nt { font-weight: 700; color: var(--navy); margin-bottom: 4rpx; }
+.ncard .src { color: #647d6f; font-size:22rpx; margin-top: 8rpx; }
+.ncard .draft { color: #b3573d; }
+
+.rfoot.l { text-align: left; }

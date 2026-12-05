@@ -1,0 +1,19 @@
+<view wx:if="{{show}}" class="mask" catchtap="onMaskTap">
+  <view class="sheet" catchtap="noop">
+    <view class="handle"></view>
+    <view class="st">
+      <view class="b">{{copy.title}}</view>
+      <view class="s">{{copy.sub}}</view>
+    </view>
+    <view class="points">
+      <view class="pt" wx:for="{{copy.points}}" wx:key="*this">
+        <text class="dot">·</text>
+        <text class="ptxt">{{item}}</text>
+      </view>
+    </view>
+    <view class="btnrow">
+      <button class="btnp ghost" catchtap="onDecline">{{copy.skip}}</button>
+      <button class="btnp main" catchtap="onAgree">{{copy.agree}}</button>
+    </view>
+  </view>
+</view>

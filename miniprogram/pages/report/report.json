@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "报告",
+  "usingComponents": {
+    "disclaimer-foot": "/components/disclaimer-foot/disclaimer-foot",
+    "ai-chip": "/components/ai-chip/ai-chip",
+    "kb-card": "/components/kb-card/kb-card"
+  }
+}

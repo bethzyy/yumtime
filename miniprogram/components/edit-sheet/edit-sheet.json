@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "portion-picker": "/components/portion-picker/portion-picker"
+  }
+}

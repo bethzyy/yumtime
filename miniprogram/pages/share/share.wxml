@@ -1,0 +1,115 @@
+<view class="page">
+  <!-- 分享平台关闭（config.share.enabled=false）：整页占位 -->
+  <view wx:if="{{!enabled}}" class="offcard">
+    <view class="t">{{offT}}</view>
+    <view class="s">{{offS}}</view>
+  </view>
+
+  <block wx:else>
+    <!-- 地图 / 广场 互切（照 report 页 seg 口径，两格） -->
+    <view class="hbar">
+      <view class="hseg">
+        <view class="hs {{view === 'map' ? 'on' : ''}}" data-v="map" bindtap="onViewTap">{{hsegMap}}</view>
+        <view class="hs {{view === 'sq' ? 'on' : ''}}" data-v="sq" bindtap="onViewTap">{{hsegSq}}</view>
+      </view>
+    </view>
+
+    <!-- ================= 地图视图（S7 · 纯聚合零 UGC） ================= -->
+    <block wx:if="{{view === 'map'}}">
+      <!-- TOP3 聚合卡（navy） -->
+      <view class="hcard">
+        <view class="top"><text class="sym">🥢</text><text>{{headline}}</text></view>
+        <view class="h4s">{{top3T}}</view>
+        <view class="mini3" wx:if="{{top3.length}}">
+          <view class="m" wx:for="{{top3}}" wx:key="name">
+            <text class="lab">{{item.name}}</text>
+            <text class="b">{{item.pctText}}</text>
+          </view>
+        </view>
+        <view class="small" wx:if="{{top3Sub}}">{{top3Sub}}</view>
+      </view>
+
+      <!-- 全球点亮墙（6 列 · 四档色，色值照设计稿） -->
+      <view class="groupl">{{wallTitle}}</view>
+      <view class="mapwall" wx:if="{{wall.length}}">
+        <view
+          wx:for="{{wall}}" wx:key="code"
+          class="pv {{item.tier}} {{lang === 'en' ? 'en' : ''}}"
+          data-code="{{item.code}}" bindtap="onCountryTap">{{item.label}}</view>
+      </view>
+      <view class="maplegend">
+        <view class="lg" wx:for="{{legend}}" wx:key="cls"><text class="li {{item.cls}}"></text>{{item.label}}</view>
+      </view>
+
+      <!-- 热门国家的餐桌（tap → 国家页） -->
+      <view class="groupl">{{hotTitle}}</view>
+      <view class="mrow" wx:for="{{hotRows}}" wx:key="code" data-code="{{item.code}}" bindtap="onCountryTap">
+        <view class="th" style="background: {{item.bg}}">{{item.badge}}</view>
+        <view class="mm">
+          <view class="b">{{item.name}} · {{item.usersText}}</view>
+          <view class="s" wx:if="{{item.topText}}">{{item.topText}}</view>
+        </view>
+        <view class="chev">›</view>
+      </view>
+
+      <!-- 我的国家·城市（tap → 分享资料页） -->
+      <view class="mrow" bindtap="onMineTap">
+        <view class="th thc">📍</view>
+        <view class="mm">
+          <view class="b">{{mineRow.b}}</view>
+          <view class="s">{{mineRow.s}}</view>
+        </view>
+        <view class="chev">›</view>
+      </view>
+
+      <!-- 文化小注（人工编审 · 条条挂出处 · 非 UGC） -->
+      <view class="srule"><text class="nb">{{noteTitle}}</text> · {{noteBody}}</view>
+
+      <view class="rfoot l">{{mapFoot}}</view>
+    </block>
+
+    <!-- ================= 广场视图（S8 · 只赞不评） ================= -->
+    <block wx:if="{{view === 'sq'}}">
+      <!-- 国家筛选 chips（全球 + 点亮墙前 5） -->
+      <view class="chips">
+        <view
+          wx:for="{{chips}}" wx:key="key"
+          class="schip {{activeChip === item.key ? 'on' : ''}}"
+          data-k="{{item.key}}" bindtap="onChipTap">{{item.name}}</view>
+      </view>
+
+      <!-- 晒卡列表：图 + 标题 + ❤点赞（乐观更新） + 元信息行 -->
+      <view class="sqcard" wx:for="{{cards}}" wx:key="feed_id">
+        <image wx:if="{{item.url}}" class="ph" src="{{item.url}}" mode="aspectFill" />
+        <view wx:else class="ph phv">🍽</view>
+        <view class="trow">
+          <text class="tt">{{item.title}}</text>
+          <view class="heart {{item.liked ? 'on' : ''}}" data-id="{{item.feed_id}}" catchtap="onLikeTap">❤ {{item.likes}}</view>
+        </view>
+        <view class="meta" wx:if="{{item.meta}}">{{item.meta}}</view>
+      </view>
+
+      <!-- 我的卡：审核中（虚线） / 未通过（可撤回） -->
+      <view class="sqcard pend {{item.status === 'reject' ? 'reject' : ''}}" wx:for="{{myCards}}" wx:key="feed_id">
+        <view class="trow">
+          <text class="tt">{{item.status === 'pending' ? minePendT : mineRejT}}</text>
+        </view>
+        <view class="meta" wx:if="{{item.status === 'pending'}}">
+          <view wx:if="{{item.title || item.time}}">{{item.title}}{{item.time ? ' · ' + item.time : ''}}</view>
+          <view>{{minePendS}}</view>
+        </view>
+        <block wx:else>
+          <view class="meta" wx:if="{{item.title || item.time}}">{{item.title}}{{item.time ? ' · ' + item.time : ''}}</view>
+          <view class="meta warn" wx:if="{{item.reason}}">{{item.reason}}</view>
+          <view class="wbtn" data-id="{{item.feed_id}}" catchtap="onWithdrawTap">{{withdrawT}}</view>
+        </block>
+      </view>
+
+      <!-- 空态（无公开卡且无我的卡） -->
+      <view class="sqempty" wx:if="{{!cards.length && !myCards.length && !loading}}">{{sqEmpty}}</view>
+
+      <view class="loadmore" wx:if="{{hasMore}}" bindtap="onLoadMore">{{loadMoreT}}</view>
+      <view class="rfoot l">{{sqFoot}}</view>
+    </block>
+  </block>
+</view>

@@ -1,0 +1,70 @@
+.page { padding: 12rpx 32rpx 80rpx; }
+
+/* 周期切换条 */
+.rbar { display: flex; align-items: center; gap: 12rpx; margin: 8rpx 0 16rpx; }
+.rperiods {
+  flex: 1; display: flex; background: #fff;
+  border-radius: 40rpx; padding: 6rpx;
+  box-shadow: 0 2rpx 0 #dde9df;
+}
+.rp { flex: 1; padding: 14rpx 0; border-radius: 30rpx; font-size:26rpx; color: #4f6a58; min-width: 0; }
+.rp.on { background: var(--navy); color: #fff; font-weight: 600; }
+
+.rlab { font-size:24rpx; color: var(--mut); margin: 0 4rpx 20rpx; }
+.demo-banner {
+  background: #f9e2d2; color: #b3573d;
+  border-radius: 24rpx; padding: 12rpx 22rpx;
+  font-size:24rpx; margin-bottom: 16rpx;
+}
+
+/* AI 表达卡 */
+.aicard {
+  background: linear-gradient(135deg, #f0f7f2, #e5f4e8);
+  border: 2rpx solid #dcebe0;
+  border-radius: 36rpx;
+  padding: 24rpx 28rpx;
+  font-size:25rpx;
+  margin-bottom: 16rpx;
+}
+.ai-text { margin-top: 12rpx; color: #2f4437; line-height: 1.7; }
+.ai-note { font-size:22rpx; color: var(--mut); margin-top: 12rpx; }
+
+/* 指标行 */
+.rm {
+  background: #fff; border-radius: 32rpx;
+  padding: 22rpx 26rpx; margin-bottom: 16rpx;
+  font-size:24rpx; color: var(--mut);
+}
+.rrow { display: flex; justify-content: space-between; align-items: baseline; }
+.rm .ml { font-size:24rpx; color: var(--mut); }
+.rm .ml.warn { color: var(--coral); }
+.rm .mv { font-size:25rpx; color: var(--navy); font-weight: 700; }
+.bar { height: 12rpx; border-radius: 8rpx; background: var(--lilac); margin-top: 14rpx; overflow: hidden; }
+.fill { height: 12rpx; border-radius: 8rpx; background: var(--green); }
+.fill.c-blue { background: var(--blue); }
+.fill.c-coral { background: var(--coral); }
+.fill.c-violet { background: var(--violet); }
+
+/* spark */
+.spark { display: flex; align-items: flex-end; gap: 10rpx; height: 112rpx; margin-top: 16rpx; }
+.sbar { flex: 1; background: var(--mint); border-radius: 8rpx 8rpx 0 0; }
+.sbar.bad { background: var(--coral); }
+
+/* 洞察/建议/结论/误差卡（出处必标） */
+.rcard {
+  background: #fff;
+  border-left: 8rpx solid var(--green);
+  border-radius: 28rpx;
+  padding: 20rpx 24rpx;
+  font-size:25rpx;
+  margin: 16rpx 0;
+  color: #2f4437;
+  line-height: 1.7;
+  box-shadow: 0 2rpx 0 #eef6f0;
+}
+.rcard.warn { border-left-color: var(--coral); }
+.rcard .src { color: #647d6f; font-size:22rpx; margin-top: 8rpx; }
+
+/* 空态插图（不足出报天数） */
+.empty-report { text-align: center; }
+.empty-report .empty-img { width: 320rpx; height: 228rpx; display: block; margin: 0 auto 8rpx; }

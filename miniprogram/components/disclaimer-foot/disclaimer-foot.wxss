@@ -1,0 +1,13 @@
+.rfoot {
+  font-size:22rpx;   /* 10px：可读下限 */
+  color: #7f948a;
+  text-align: center;
+  margin: 20rpx 8rpx;
+  letter-spacing: 0.4rpx;
+  line-height: 1.5;
+}
+.rfoot.left { text-align: left; }
+.di {
+  text-decoration: underline dotted;
+  text-underline-offset: 4rpx;
+}

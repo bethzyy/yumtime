@@ -1,0 +1,1 @@
+<view class="ai-chip" catchtap="onTap">{{text}}</view>

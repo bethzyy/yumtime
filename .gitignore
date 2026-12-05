@@ -1,0 +1,34 @@
+# 依赖
+node_modules/
+
+# 原始社区数据（可用 scripts/fetch_data.py 幂等重下，不入库）
+data/raw/
+
+# 微信开发者工具私有配置
+project.private.config.json
+
+# 部署期工具函数（data/config_docs.json 含密钥，永不入库）
+cloudfunctions/zz_import/
+
+# 本地私密配置
+.env
+.env.local
+
+# 本机杂物
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 根目录既有的交付包（非本工程产物）
+*.zip
+
+# 施工期暂存（bundle stage/QC 截图/探针产物，230MB 不入库）
+Temp/
+
+# 不入库：其他项目的交付物 + 个人随手拍的餐食照片（probe_photos 照片按 README 重新放）
+START_HERE.html
+mobile-v*-preview*.html
+*.zip
+# data/probe_photos/ 里的照片是个人随手拍，只保留 README
+data/probe_photos/*.*
+!data/probe_photos/README.md

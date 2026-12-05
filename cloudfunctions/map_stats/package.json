@@ -1,0 +1,9 @@
+{
+  "name": "map_stats",
+  "version": "1.0.0",
+  "description": "diet-snap cloudfunction: map_stats (share map aggregation read)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

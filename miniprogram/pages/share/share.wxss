@@ -1,0 +1,134 @@
+.page { padding: 12rpx 32rpx 80rpx; }
+
+/* ---------------- 顶部互切（照 report .rperiods 口径，两格放大） ---------------- */
+.hbar { margin: 8rpx 0 20rpx; }
+.hseg {
+  display: flex; background: #fff;
+  border-radius: 40rpx; padding: 6rpx;
+  box-shadow: 0 2rpx 0 #dde9df;
+}
+.hseg .hs {
+  flex: 1; padding: 18rpx 0; border-radius: 30rpx;
+  font-size:26rpx; color: #4f6a58; text-align: center; min-width: 0;
+}
+.hseg .hs.on { background: var(--navy); color: #fff; font-weight: 600; }
+
+/* ---------------- TOP3 聚合卡（navy，照 today .hcard 口径） ---------------- */
+.hcard {
+  background: var(--navy); color: #fff;
+  border-radius: 48rpx; padding: 32rpx 32rpx 36rpx; margin-bottom: 20rpx;
+}
+.hcard .top { display: flex; align-items: center; gap: 16rpx; font-weight: 700; font-size:26rpx; }
+.hcard .sym {
+  width: 60rpx; height: 60rpx; background: #fff; color: var(--navy);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size:30rpx; flex: none;
+}
+.hcard .h4s { font-size:34rpx; font-weight: 800; margin: 20rpx 4rpx 4rpx; }
+.hcard .small { font-size:24rpx; opacity: .75; line-height: 1.7; margin-top: 14rpx; }
+.mini3 { display: flex; gap: 12rpx; margin-top: 22rpx; }
+.mini3 .m { flex: 1; background: rgba(255, 255, 255, 0.09); border-radius: 24rpx; padding: 14rpx 16rpx; }
+.mini3 .m .lab { display: block; font-size:22rpx; opacity: .85; }
+.mini3 .m .b { display: block; font-size:30rpx; font-weight: 700; margin-top: 4rpx; }
+
+/* ---------------- 全球点亮墙（6 列 · 四档色照设计稿硬编码） ---------------- */
+.mapwall { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 2rpx 0 4rpx; }
+.pv {
+  flex: 0 0 calc((100% - 60rpx) / 6);
+  height: 86rpx; border-radius: 18rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size:28rpx; font-weight: 600;
+}
+.pv.en { font-size:21rpx; letter-spacing: 0.5rpx; }   /* en 模式用 2 字母码小字 */
+.pv.hot { background: #1e8a54; color: #fff; }
+.pv.lit { background: #37c86f; color: #fff; }
+.pv.mid { background: #a5e8c3; color: #2f4437; }
+.pv.dim { background: #e5e9f0; color: #6f8477; }
+
+.maplegend {
+  display: flex; flex-wrap: wrap; gap: 10rpx 26rpx;
+  margin: 16rpx 4rpx 6rpx; font-size:22rpx; color: #6f8477;
+}
+.maplegend .lg { display: flex; align-items: center; gap: 8rpx; }
+.maplegend .li { width: 22rpx; height: 22rpx; border-radius: 6rpx; }
+.li.hot { background: #1e8a54; }
+.li.lit { background: #37c86f; }
+.li.mid { background: #a5e8c3; }
+.li.dim { background: #e5e9f0; }
+
+/* ---------------- 热门国家 / 我的国家 行 ---------------- */
+.mrow {
+  display: flex; align-items: center; gap: 18rpx;
+  background: #fff; border-radius: 32rpx; padding: 22rpx 26rpx;
+  margin-bottom: 14rpx; box-shadow: 0 2rpx 0 #eef6f0;
+}
+.mrow:active { background: #f2f8f3; }
+.mrow .th {
+  flex: none; width: 64rpx; height: 64rpx; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size:26rpx; font-weight: 700; color: #3d5647;
+}
+.mrow .thc { background: #dff2e9; }
+.mrow .mm { flex: 1; min-width: 0; }
+.mrow .mm .b { font-size:26rpx; font-weight: 700; color: var(--navy); }
+.mrow .mm .s { font-size:23rpx; color: #647d6f; margin-top: 4rpx; }
+.mrow .chev { color: #b8cec0; font-size:30rpx; flex: none; }
+
+/* ---------------- 文化小注（照 edit-sheet .srule 口径） ---------------- */
+.srule {
+  background: var(--lilac); color: #3d5647;
+  border-radius: 28rpx; padding: 20rpx 24rpx;
+  font-size:24rpx; margin-top: 20rpx; line-height: 1.7;
+}
+.srule .nb { font-weight: 700; }
+
+/* ---------------- 广场 ---------------- */
+.chips { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 4rpx 0 20rpx; }
+.schip {
+  background: #fff; color: #4f6a58; border-radius: 999rpx;
+  padding: 10rpx 28rpx; font-size:25rpx;
+  box-shadow: 0 2rpx 0 #eef6f0;
+}
+.schip.on { background: var(--navy); color: #fff; font-weight: 600; }
+
+.sqcard {
+  background: #fff; border-radius: 24rpx; overflow: hidden;
+  margin-bottom: 18rpx;
+  box-shadow: 0 16rpx 52rpx rgba(47, 90, 64, 0.10);
+}
+.sqcard .ph { width: 100%; height: 400rpx; display: block; background: var(--lilac); }
+.sqcard .phv { display: flex; align-items: center; justify-content: center; font-size:72rpx; }
+.sqcard .trow { display: flex; align-items: center; gap: 16rpx; padding: 20rpx 24rpx 4rpx; }
+.sqcard .trow .tt {
+  flex: 1; min-width: 0; font-size:27rpx; font-weight: 700;
+  color: var(--navy); word-break: break-all;
+}
+.sqcard .heart { flex: none; font-size:24rpx; color: #647d6f; padding: 8rpx 4rpx; }
+.sqcard .heart.on { color: var(--coral); font-weight: 700; }
+.sqcard .meta { font-size:23rpx; color: #647d6f; padding: 6rpx 24rpx 22rpx; line-height: 1.6; }
+.sqcard .meta.warn { color: #b3573d; }
+
+/* 审核中 / 未通过：虚线边框 + 60% 透明（契约口径） */
+.sqcard.pend { border: 2rpx dashed #b8cec0; background: rgba(255, 255, 255, 0.7); box-shadow: none; opacity: 0.6; }
+.sqcard.pend.reject { border-color: #e8b8a5; }
+.wbtn {
+  margin: 4rpx 24rpx 22rpx; font-size:23rpx; color: #b3573d;
+  border: 2rpx solid #ecd5c8; border-radius: 999rpx;
+  padding: 8rpx 26rpx; align-self: flex-start;
+}
+
+.sqempty {
+  background: #fff; border-radius: 32rpx; padding: 70rpx 36rpx;
+  text-align: center; color: #647d6f; font-size:26rpx; margin: 6rpx 0 8rpx;
+}
+.loadmore { text-align: center; font-size:24rpx; color: #7f948a; padding: 6rpx 0 18rpx; }
+
+/* ---------------- 平台关闭占位 ---------------- */
+.offcard {
+  background: #fff; border-radius: 44rpx; padding: 110rpx 40rpx;
+  text-align: center; margin-top: 40rpx;
+}
+.offcard .t { font-size:30rpx; font-weight: 700; color: var(--navy); }
+.offcard .s { font-size:25rpx; color: var(--mut); margin-top: 12rpx; }
+
+.rfoot.l { text-align: left; }

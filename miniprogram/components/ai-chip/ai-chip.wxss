@@ -1,0 +1,10 @@
+.ai-chip {
+  display: inline-block;
+  font-size:21rpx;
+  border-radius: 999rpx;
+  padding: 0 16rpx;
+  background: var(--navy, #2f4437);
+  color: #fff;
+  line-height: 34rpx;
+  vertical-align: middle;
+}

@@ -1,0 +1,215 @@
+.page {
+  padding: 8rpx 32rpx 220rpx;
+}
+
+/* 头部问候 */
+.dhead { display: flex; align-items: center; gap: 22rpx; padding: 32rpx 6rpx 8rpx; }
+/* 铃铛通知钮（设计稿：40px 白底圆钮 + 描边 + coral 红点） */
+.dhead .bell {
+  flex: none; width: 80rpx; height: 80rpx; border-radius: 50%;
+  background: #fff; border: 2rpx solid #dde9df;
+  display: flex; align-items: center; justify-content: center;
+  font-size:34rpx; position: relative;
+}
+.dhead .bell .dot {
+  position: absolute; top: 8rpx; right: 8rpx;
+  width: 16rpx; height: 16rpx; border-radius: 50%;
+  background: var(--coral);
+}
+.dhead .ava {
+  width: 84rpx; height: 84rpx; border-radius: 50%;
+  background: var(--green); color: #fff;
+  font-weight: 800; font-size:40rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.dhead .copy { flex: 1; min-width: 0; }
+.dhead .copy .b { font-size:29rpx; font-weight: 700; }
+.dhead .copy .s { font-size:24rpx; color: var(--mut); }
+
+/* 叠层卡 */
+.hcard {
+  border-radius: 48rpx;
+  padding: 32rpx 32rpx 36rpx;
+  margin-bottom: 20rpx;
+}
+.hcard .top { display: flex; align-items: center; gap: 16rpx; font-weight: 700; font-size:26rpx; }
+.hcard .sym {
+  width: 60rpx; height: 60rpx; background: #fff; color: var(--navy);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size:30rpx; flex: none;
+}
+.hcard .h4 { font-size:42rpx; font-weight: 800; letter-spacing: -1rpx; margin: 20rpx 4rpx 4rpx; line-height: 1.2; }
+.hcard .unit { font-size:26rpx; font-weight: 400; opacity: .85; }
+.hcard .small { font-size:24rpx; opacity: .75; line-height: 1.7; }
+.hcard .src { font-size:22rpx; opacity: .6; margin-top: 12rpx; }
+
+.hcard.navy { background: var(--navy); color: #fff; }
+.hcard.lilac { background: var(--lilac); }
+.hcard.solar { background: #e7f2f0; }
+.hcard.mint { background: var(--mint); }
+
+/* 热量卡三小格 */
+.mini3 { display: flex; gap: 12rpx; margin-top: 22rpx; }
+.mini3 .m {
+  flex: 1; background: rgba(255, 255, 255, 0.09);
+  border-radius: 24rpx; padding: 12rpx 16rpx;
+  font-size:21rpx; color: #fff;
+}
+.mini3 .m .b { display: block; font-size:25rpx; margin-top: 2rpx; }
+.mini3 .m .b.bad { color: #ffb9a5; }  /* 盐偏重红显（阈值 5g/日，v0.7 措辞去评判化） */
+
+/* 演示数据横幅 */
+.demo-banner {
+  background: #f9e2d2; color: #b3573d;
+  border-radius: 24rpx; padding: 14rpx 22rpx;
+  font-size:24rpx; margin: 4rpx 0 8rpx;
+}
+
+/* 时间轴餐卡 */
+.mrow {
+  display: flex; align-items: center; gap: 20rpx;
+  background: #fff; border-radius: 36rpx;
+  padding: 22rpx 24rpx; margin-bottom: 16rpx;
+}
+.mrow .th {
+  width: 80rpx; height: 80rpx; border-radius: 26rpx;
+  display: flex; align-items: center; justify-content: center;
+  font-size:36rpx; flex: none;
+}
+.mrow .mmain { flex: 1; min-width: 0; }
+.mrow .mtitle { font-size:26rpx; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8rpx; }
+.mrow .msub { color: var(--mut); font-size:24rpx; margin-top: 4rpx; }
+.mrow .chev {
+  flex: none; width: 56rpx; height: 56rpx; border-radius: 50%;
+  background: var(--paper); color: #647d6f; font-size:26rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.pill-ok {
+  background: var(--mint); color: #2f7d4a;
+  border-radius: 999rpx; padding: 0 10rpx;
+  font-size:22rpx; margin-left: 8rpx;
+}
+.pill { border-radius: 999rpx; padding: 0 12rpx; font-size:22rpx; margin-left: 8rpx; font-weight: 400; }
+.pill-mut { background: var(--lilac); color: #3d5647; }
+.pill-warn { background: #f9e2d2; color: #b3573d; }
+
+/* 底部拍照 FAB（设计稿口径：58px 绿底圆钮、4px paper 描边、右下浮动避开 tabBar） */
+.snap-space { height: 40rpx; }
+.fab {
+  position: fixed; right: 32rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom) + 132rpx);
+  width: 116rpx; height: 116rpx; border-radius: 50%;
+  background: var(--green); color: #fff;
+  border: 8rpx solid var(--paper);
+  font-size:44rpx;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 16rpx 40rpx rgba(88, 178, 115, 0.40);
+  z-index: 5;
+}
+.fab:active { opacity: .88; }
+
+/* ---------------- 慢生活配图（v1.5） ---------------- */
+
+/* 晨光横幅（QC①: 收紧与问候区的接缝，避免露出近白底色带） */
+.hero-wrap { margin: 2rpx 0 20rpx; }
+.hero {
+  width: 100%; height: 320rpx; display: block;
+  border-radius: 44rpx;
+  box-shadow: 0 16rpx 44rpx rgba(47, 90, 64, 0.14);
+}
+
+/* 时令卡角图 */
+.hcard.solar { position: relative; overflow: hidden; }
+.solar-img {
+  position: absolute; right: 28rpx; bottom: 28rpx;
+  width: 128rpx; height: 128rpx;
+  border-radius: 28rpx;
+  box-shadow: 0 8rpx 24rpx rgba(47, 90, 64, 0.18);
+}
+.hcard.solar .small, .hcard.solar .src { padding-right: 150rpx; }
+
+/* 今日空态 */
+.empty-day {
+  background: #ffffff; border-radius: 36rpx;
+  padding: 40rpx 32rpx 44rpx; text-align: center;
+  margin-bottom: 16rpx;
+}
+.empty-day .empty-img { width: 340rpx; height: 240rpx; }
+.empty-day .et { font-size:28rpx; font-weight: 700; color: var(--navy); margin-top: 8rpx; }
+.empty-day .es { font-size:24rpx; color: var(--mut); margin-top: 4rpx; }
+
+/* 餐次水彩缩略（QC②: 分餐次底色作 6rpx 承托圈 + 无图时回落 emoji） */
+.mrow .th { position: relative; overflow: hidden; padding: 6rpx; box-sizing: border-box; }
+.mrow .th .thimg { width: 100%; height: 100%; display: block; border-radius: 20rpx; }
+/* v1.2 一餐多图角标：×N（缩略图显示首张，张数亮角标） */
+.mrow .th .phct {
+  position: absolute; right: 10rpx; bottom: 10rpx;
+  background: rgba(28, 43, 65, 0.6); color: #fff;
+  border-radius: 999rpx; padding: 2rpx 12rpx;
+  font-size:20rpx; line-height: 1.5;
+}
+/* v1.2 一键存相册小图标（右下被 ×N 角标占用，落左下；在世原图才渲染） */
+.mrow .th .psave {
+  position: absolute; left: 8rpx; bottom: 8rpx;
+  width: 36rpx; height: 36rpx; border-radius: 50%;
+  background: rgba(28, 43, 65, 0.6); color: #fff;
+  font-size:20rpx; line-height: 36rpx; text-align: center;
+}
+
+/* ---------------- v0.7 今天放假（一键休战 · 色板沿用现有变量，不引新色值） ---------------- */
+.hcard.rest { background: var(--mint); }
+.hcard.rest .rest-btn {
+  display: inline-block;
+  margin-top: 20rpx;
+  background: var(--green); color: #fff;
+  border-radius: 999rpx; padding: 14rpx 36rpx;
+  font-size:26rpx; font-weight: 600;
+}
+.rest-link {
+  text-align: center;
+  padding: 16rpx 0 4rpx;
+  font-size:24rpx; color: var(--mut);
+  opacity: .85;
+}
+
+/* ---------------- 晒这餐确认弹层（v0.6 实拍门 · today 页内闭环） ---------------- */
+.ssmask {
+  position: fixed;
+  left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(20, 36, 60, 0.4);
+  display: flex;
+  align-items: flex-end;
+  z-index: 30;
+}
+.ssheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 64rpx 64rpx 0 0;
+  padding: 24rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));
+}
+.ssheet .handle {
+  width: 72rpx; height: 8rpx;
+  background: #dfe9e1;
+  border-radius: 8rpx;
+  margin: 0 auto 24rpx;
+}
+.ssheet .sst .b { font-size:34rpx; font-weight: 800; color: var(--navy); }
+.ssheet .sst .s {
+  font-size:23rpx; color: var(--mut);
+  margin: 8rpx 0 24rpx; line-height: 1.6;
+}
+.ss-input {
+  background: var(--paper);
+  border-radius: 20rpx;
+  padding: 18rpx 24rpx;
+  font-size:26rpx;
+}
+.ssheet .btnrow { display: flex; gap: 16rpx; margin-top: 26rpx; }
+.ssheet .btnp {
+  flex: 1; text-align: center;
+  padding: 24rpx 0;
+  border-radius: 36rpx;
+  font-size:28rpx;
+}
+.ssheet .btnp.main { background: var(--green); color: #fff; font-weight: 600; }
+.ssheet .btnp.ghost { background: var(--paper); color: #4f6a58; }

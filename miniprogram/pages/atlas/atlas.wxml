@@ -1,0 +1,24 @@
+<view class="page">
+  <!-- 头卡：私有收集册说明 + 统计行 -->
+  <view class="hcard">
+    <view class="top">{{title}}</view>
+    <view class="small">{{sub}}</view>
+    <view class="statrow" wx:if="{{atlas.length}}">
+      <text class="stat" wx:if="{{kindsText}}">{{kindsText}}</text>
+      <text class="stat" wx:if="{{weekText}}">{{weekText}}</text>
+    </view>
+  </view>
+
+  <!-- 收集册 grid（3 列：thumb / emoji 兜底 + 菜名 + 次数；纯私有，只渲染不翻译） -->
+  <view class="agrid" wx:if="{{atlas.length}}">
+    <view class="acell" wx:for="{{atlas}}" wx:key="dish">
+      <image wx:if="{{item.thumb}}" class="athumb" src="{{item.thumb}}" mode="aspectFill" />
+      <view wx:else class="athumb aph" style="background: {{item.bg}}">{{item.emoji}}</view>
+      <view class="aname">{{item.dish}}</view>
+      <view class="acount">×{{item.count}}</view>
+    </view>
+  </view>
+
+  <!-- 空态 -->
+  <view wx:else class="empty">{{emptyT}}</view>
+</view>

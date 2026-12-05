@@ -1,0 +1,108 @@
+/* ============================================================
+   小食光 · 主题（慢生活清新调：清透白底 × 清新绿 × 鼠尾草）
+   page 级 CSS 变量 + 通用类（.card / .chip / .rfoot / .groupl / .hn）
+   变量名沿用旧合同（--navy 等），全部换成清新值，引用处零改动
+   ============================================================ */
+page {
+  /* —— 清新合同色板（慢生活 v1.6）—— */
+  --navy: #2f4437;   /* 深绿灰（原深藏青位）：主文字/主卡/强调 */
+  --navy2: #3d5647;  /* 深绿灰亮一档 */
+  --paper: #f5f8f4;  /* 清透白绿底：页面背景 */
+  --lilac: #e9f1e9;  /* 浅灰绿：次级卡/chip 底 */
+  --mint: #e3f2e6;   /* 浅薄荷：行动卡/chip.g 底 */
+  --green: #58b273;  /* 清新绿：按钮/达标条 */
+  --gdeep: #2f7d4a;  /* 深绿：可达性文字色 */
+  --mut: #647d6f;    /* 灰绿：辅助文字（v1.1.1 加深一档，白底对比度约 4.2:1） */
+  --line: #dfe9e1;   /* 分隔线 */
+
+  /* —— 条形/警示色（数据条保持蓝/紫区分度，见设计稿四色条口径） —— */
+  --coral: #e07856;  /* 陶土橘：超标/警示 */
+  --violet: #a48ad4; /* 淡紫：蔬果/晚间占比条 */
+  --blue: #5fa8c9;   /* 柔蓝：蛋白质条 */
+
+  background: var(--paper);
+  color: var(--navy);
+  /* v1.1.1 可读性：基准 28→30rpx，且全局 <25rpx 字号统一 +2rpx（真机反馈「字太小费劲」） */
+  font-size: 30rpx;
+  line-height: 1.6;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+/* —— 白卡：22px 圆角 + 清绿柔影 —— */
+.card {
+  background: #ffffff;
+  border-radius: 44rpx;
+  padding: 36rpx;
+  box-shadow: 0 16rpx 52rpx rgba(47, 90, 64, 0.10);
+}
+
+/* —— 胶囊标签 —— */
+.chip {
+  display: inline-block;
+  background: var(--lilac);
+  color: #3d5647;
+  border-radius: 999rpx;
+  padding: 4rpx 24rpx;
+  font-size:25rpx;
+  line-height: 1.6;
+}
+.chip.g { background: var(--mint); color: #2f7d4a; }
+.chip.w { background: #f9e2d2; color: #b3573d; }
+
+/* —— 分组小标题 —— */
+.groupl {
+  font-size:24rpx;
+  font-weight: 700;
+  color: #6f8477;
+  margin: 28rpx 4rpx 16rpx;
+}
+
+/* —— 免责微字条（证券式）：10px、灰、居中、行高 1.5 —— */
+.rfoot {
+  font-size:22rpx;       /* 10px，满足「≥10px 可读」下限 */
+  color: #7f948a;
+  text-align: center;
+  margin: 20rpx 8rpx;
+  letter-spacing: 0.4rpx;
+  line-height: 1.5;
+}
+.rfoot .di {
+  text-decoration: underline dotted;
+  text-underline-offset: 4rpx;
+}
+
+/* —— 圆形翻页箭头（历史/报告共用），边界置灰用 .is-off —— */
+.hn {
+  width: 64rpx;
+  min-width: 0; /* 基础库 button 默认 min-width≈184px 会压过 width，必须类级显式清零 */
+  height: 64rpx;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #3d5647;
+  font-size:32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2rpx 0 #dde9df;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  flex: none;
+}
+.hn.is-off { opacity: 0.25; } /* 与原型 .hn:disabled{opacity:.25} 同口径 */
+
+/* —— 按钮基线重置（小程序 button 去默认边框）——
+   基础库 button 带 min-width≈184px：会跨属性压过类里写的 width，
+   撑爆 1fr 网格/flex 行（历史页日历 7 列×184px 只有前 2 列可见就是它）。
+   必须 width:auto + min-width:0 双杀，才能让类样式接管尺寸。 */
+button {
+  padding: 0;
+  margin: 0;
+  width: auto;
+  min-width: 0;
+  background: none;
+  font-size: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+button::after { border: none; }

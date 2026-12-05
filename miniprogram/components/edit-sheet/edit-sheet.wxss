@@ -1,0 +1,156 @@
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(20, 36, 60, 0.4);
+  display: flex;
+  align-items: flex-end;
+  z-index: 20;
+}
+.sheet {
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 64rpx 64rpx 0 0;
+  padding: 24rpx 32rpx calc(36rpx + env(safe-area-inset-bottom));
+}
+.handle {
+  width: 72rpx;
+  height: 8rpx;
+  background: #dfe9e1;
+  border-radius: 8rpx;
+  margin: 0 auto 24rpx;
+}
+.st { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20rpx; }
+.st .b { font-size:34rpx; font-weight: 800; color: var(--navy, #2f4437); }
+.st .s { font-size:23rpx; color: #647d6f; }
+
+.photo {
+  position: relative;
+  height: 192rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+.photo.placeholder {
+  background: linear-gradient(135deg, #ffd9b3, #ff9e76);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size:26rpx;
+}
+.photo-img { width: 100%; height: 100%; }
+.photo-note {
+  position: absolute;
+  right: 12rpx;
+  bottom: 12rpx;
+  font-size:20rpx;
+  color: #fff;
+  background: rgba(28, 43, 65, 0.55);
+  border-radius: 999rpx;
+  padding: 2rpx 14rpx;
+}
+/* v1.2 一键存相册：note 抬一层给右下角按钮让位（两粒右下角胶囊不叠字） */
+.photo-note.lift { bottom: 68rpx; }
+/* v1.2 一键存相册：大图右下角按钮（绿底胶囊示可点，在世原图才渲染） */
+.photo-save {
+  position: absolute;
+  right: 12rpx;
+  bottom: 12rpx;
+  font-size:22rpx;
+  color: #fff;
+  background: var(--green, #58b273);
+  border-radius: 999rpx;
+  padding: 6rpx 22rpx;
+  font-weight: 600;
+}
+
+.degrade {
+  background: #f9e2d2;
+  color: #b3573d;
+  border-radius: 24rpx;
+  padding: 16rpx 20rpx;
+  font-size:25rpx;
+  margin-bottom: 16rpx;
+}
+
+.slabel { font-size:24rpx; color: #4f6a58; margin: 22rpx 0 14rpx; }
+.fchips { display: flex; flex-wrap: wrap; gap: 12rpx; }
+
+/* 餐次 pills（时段猜的默认，点改；2026-10-18 真机反馈「桔子≠晚餐」） */
+.tchips { display: flex; gap: 12rpx; }
+.tchip {
+  flex: 1;
+  text-align: center;
+  border: 3rpx solid #dcebe0;
+  color: #647d6f;
+  border-radius: 999rpx;
+  padding: 10rpx 0;
+  font-size:26rpx;
+  background: #fff;
+}
+.tchip.on {
+  border-color: var(--green, #58b273);
+  color: var(--gdeep, #2f7d4a);
+  background: #eef8f0;
+  font-weight: 600;
+}
+.fchip {
+  border: 3rpx solid var(--green, #58b273);
+  color: var(--gdeep, #2f7d4a);
+  border-radius: 999rpx;
+  padding: 8rpx 22rpx;
+  font-size:26rpx;
+  background: #fff;
+}
+.fchip .conf { color: #647d6f; font-size:22rpx; margin-left: 6rpx; }
+.fchip.off { border-color: #dcebe0; color: #647d6f; text-decoration: line-through; }
+.fchip.add { border-color: var(--lilac, #e9f1e9); color: #3d5647; }
+
+.searchrow { display: flex; gap: 14rpx; margin-top: 4rpx; }
+/* 云端食物库搜索：搜索中 / 空结果提示（搜不到可手写，设计好的兜底） */
+.search-hint { font-size:24rpx; color: #647d6f; margin: 10rpx 4rpx 2rpx; }
+.search-input {
+  flex: 1;
+  background: var(--paper, #f5f8f4);
+  border-radius: 20rpx;
+  padding: 14rpx 22rpx;
+  font-size:26rpx;
+}
+.mini-add {
+  flex: none;
+  background: var(--lilac, #e9f1e9);
+  color: #3d5647;
+  border-radius: 20rpx;
+  padding: 14rpx 28rpx;
+  font-size:26rpx;
+}
+
+.srule {
+  background: var(--lilac, #e9f1e9);
+  color: #3d5647;
+  border-radius: 28rpx;
+  padding: 20rpx 24rpx;
+  font-size:24rpx;
+  margin-top: 24rpx;
+  line-height: 1.7;
+}
+.srule-src { display: block; color: #6f8477; font-size:22rpx; margin-top: 6rpx; }
+
+.btnrow { display: flex; gap: 16rpx; margin-top: 26rpx; }
+.btnp {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  border-radius: 36rpx;
+  font-size:28rpx;
+}
+.btnp.main { background: var(--green, #58b273); color: #fff; font-weight: 600; }
+.btnp.ghost { background: var(--paper, #f5f8f4); color: #4f6a58; }
+
+/* 晒这餐（v0.6）：btnrow 上方的整宽 ghost 胶囊，可晒才渲染 */
+.eshare { margin-top: 24rpx; }

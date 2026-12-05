@@ -1,0 +1,6 @@
+<!-- 出处为空 → 整卡隐藏不占位 -->
+<view wx:if="{{source}}" class="kb-card">
+  <view wx:if="{{title}}" class="kb-title">{{title}}</view>
+  <view class="kb-content">{{content}}</view>
+  <view class="kb-src">{{src}} {{source}}</view>
+</view>

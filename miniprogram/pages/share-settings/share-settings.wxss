@@ -1,0 +1,74 @@
+.page { padding: 8rpx 32rpx 80rpx; }
+
+/* ---------------- 行卡（照 me 页 pcard/prow2 口径） ---------------- */
+.pcard { border-radius: 40rpx; padding: 8rpx 30rpx; }
+.prow2 {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 26rpx 4rpx; border-bottom: 1rpx solid #e6efe8; font-size:26rpx;
+}
+.prow2:last-child { border-bottom: 0; }
+.prow2.tap:active { background: #f2f8f3; }
+.prow2 .pl { color: var(--navy); }
+.prow2 .m { color: #647d6f; font-size:24rpx; }
+.prow2 .m.danger { color: #b3573d; }
+
+/* 地图开关行右侧：状态 pill + 原生 switch */
+.row-r { display: flex; align-items: center; gap: 14rpx; }
+.pill {
+  font-size:22rpx; background: var(--lilac); color: #6f8477;
+  border-radius: 999rpx; padding: 6rpx 18rpx;
+}
+.pill.ok { background: var(--mint); color: #2f7d4a; }
+
+/* 顶部说明（照 edit-sheet .srule 口径） */
+.srule {
+  background: var(--lilac); color: #3d5647;
+  border-radius: 28rpx; padding: 20rpx 24rpx;
+  font-size:24rpx; margin-top: 20rpx; line-height: 1.7;
+}
+.srule .srule-s { display: block; color: #6f8477; font-size:22rpx; margin-top: 6rpx; }
+
+.rfoot.l { text-align: left; }
+
+/* ---------------- 底部弹层（照 me 页 sheet-lang 结构） ---------------- */
+.mask {
+  position: fixed; left: 0; right: 0; top: 0; bottom: 0;
+  background: rgba(31, 46, 36, 0.35);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.18s ease;
+  z-index: 30;
+}
+.mask.show { opacity: 1; visibility: visible; }
+.sheetp {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: #fff;
+  border-radius: 64rpx 64rpx 0 0;
+  padding: 20rpx 36rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+.sheetp .handle {
+  width: 72rpx; height: 8rpx; border-radius: 8rpx;
+  background: #dfe9e1; margin: 0 auto 28rpx;
+}
+.sheetp .st { display: flex; justify-content: space-between; align-items: baseline; }
+.sheetp .stb { font-size:32rpx; font-weight: 700; color: var(--navy); }
+.ylist { margin-top: 10rpx; }
+.ylist.scroll { max-height: 56vh; overflow-y: auto; }
+.yitem {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 26rpx 8rpx; border-bottom: 1rpx solid #e6efe8; font-size:28rpx;
+}
+.yitem:last-child { border-bottom: 0; }
+.yitem:active { background: #f2f8f3; }
+.yitem .b { color: var(--navy); font-weight: 600; }
+.yitem .s { font-size:23rpx; color: var(--mut); }
+.yitem.on .b { color: var(--gdeep); }
+
+/* ---------------- 昵称输入 ---------------- */
+.ninput {
+  background: var(--paper); border-radius: 24rpx;
+  padding: 24rpx 28rpx; font-size:27rpx; margin-top: 26rpx;
+}
+.btnrow { display: flex; gap: 16rpx; margin-top: 26rpx; }
+.btnp { flex: 1; text-align: center; border-radius: 40rpx; padding: 20rpx 0; font-size:26rpx; }
+.btnp.main { background: var(--green); color: #fff; font-weight: 600; }
+.btnp.ghost { background: var(--lilac); color: #3d5647; }

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小食光 · 产品设计文档 v0.2</title>
+<style>
+:root { color-scheme: light; --green:#2a9d8f; --orange:#e8834f; --ink:#334a4e;
+        --muted:#7b9497; --line:#dde9e5; --bg:#f2f9f6; --card:#fff; --blue:#5fa8c9; --red:#e07a7a; }
+* { box-sizing: border-box; }
+body { font: 15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+       color: var(--ink); margin: 0 auto; max-width: 74rem; padding: 2rem 1.4rem 5rem; background:#fff; }
+h1 { font-size: 1.6rem; margin:.2rem 0 .3rem; }
+h2 { font-size: 1.25rem; margin: 2.6rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--green); }
+h3 { font-size: 1.05rem; margin: 1.6rem 0 .5rem; color:#333; }
+.meta { color: var(--muted); font-size:.88rem; margin-bottom:1.5rem; }
+.meta b { color: var(--orange); }
+table { border-collapse: collapse; width:100%; margin:.8rem 0; font-size:.92rem; }
+th,td { border:1px solid var(--line); padding:.45rem .65rem; text-align:left; vertical-align:top; }
+th { background: var(--bg); }
+code { background:var(--bg); border:1px solid var(--line); border-radius:.3em; padding:0 .35em; font-size:.86em; }
+.block { border-left:4px solid var(--blue); background:#eef7fb; padding:.7rem 1rem; margin:1rem 0; border-radius:0 .5rem .5rem 0; }
+.warn  { border-left-color: var(--red); background:#fdf1ee; }
+.ok    { border-left-color: var(--green); background:#ecfaf5; }
+.small { font-size:.86rem; color:var(--muted); }
+ul { padding-left: 1.3rem; }
+
+/* ---------- phone mockups ---------- */
+.phones { display:flex; flex-wrap:wrap; gap:2rem 1.6rem; margin:1.2rem 0; }
+.pwrap { width: 288px; }
+.pwrap .cap { text-align:center; font-size:.85rem; color:var(--muted); margin-top:.5rem; }
+.phone { width:288px; height:560px; border:10px solid #6b9089; border-radius:34px;
+         background:#fff; overflow:hidden; position:relative; display:flex; flex-direction:column;
+         box-shadow: 0 10px 26px rgba(61,110,104,.20); }
+.notch { height:22px; background:#6b9089; border-radius:0 0 12px 12px; width:44%; margin:0 auto; flex:none; }
+.sbody { flex:1; overflow:hidden; padding:.7rem .85rem; display:flex; flex-direction:column; gap:.55rem; }
+.appbar { font-weight:600; font-size:.95rem; display:flex; justify-content:space-between; align-items:baseline; }
+.appbar .sub { font-weight:400; font-size:.75rem; color:var(--muted); }
+.tabbar { flex:none; border-top:1px solid var(--line); display:flex; justify-content:space-around;
+          padding:.45rem 0 .55rem; font-size:.7rem; color:var(--muted); background:#fff; }
+.tabbar .on { color:var(--green); font-weight:600; }
+.tabbar div { text-align:center; }
+
+.donut { width:118px; height:118px; border-radius:50%; margin:.2rem auto;
+  background: conic-gradient(#57c2ae 0 120deg, var(--green) 120deg 245deg, #e4f2ee 245deg 360deg);
+  display:flex; align-items:center; justify-content:center; }
+.donut .hole { width:82px; height:82px; border-radius:50%; background:#fff; display:flex;
+               flex-direction:column; align-items:center; justify-content:center; }
+.donut .hole b { font-size:1.05rem; }
+.donut .hole span { font-size:.66rem; color:var(--muted); }
+.metrics { display:flex; gap:.4rem; }
+.metric { flex:1; background:var(--bg); border-radius:.5rem; padding:.4rem .5rem; font-size:.72rem; }
+.metric b { display:block; font-size:.85rem; }
+.bar { height:5px; border-radius:3px; background:#e4f2ee; margin-top:.25rem; }
+.bar i { display:block; height:5px; border-radius:3px; background:var(--green); }
+.meal { display:flex; gap:.55rem; align-items:flex-start; background:var(--bg); border-radius:.6rem; padding:.5rem .6rem; }
+.meal .thumb { width:42px; height:42px; border-radius:.45rem; flex:none;
+               display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+.meal .t { font-size:.8rem; font-weight:600; }
+.meal .d { font-size:.7rem; color:var(--muted); }
+.shutter { margin: auto auto .2rem; width:64px; height:64px; border-radius:50%;
+           background:linear-gradient(135deg,#57c2ae,var(--green)); color:#fff; display:flex; align-items:center; justify-content:center;
+           font-size:1.5rem; box-shadow:0 6px 16px rgba(42,157,143,.35); }
+.photo { height:120px; border-radius:.6rem; background:linear-gradient(135deg,#ffdfbd,#ffab88);
+         display:flex; align-items:center; justify-content:center; color:#fff; font-size:.8rem; }
+.chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+.chip { border:1.5px solid var(--green); color:var(--green); border-radius:999px;
+        padding:.14rem .6rem; font-size:.76rem; }
+.chip i { font-style:normal; color:var(--muted); font-size:.68rem; margin-left:.25rem; }
+.chip.off { border-color:var(--line); color:var(--muted); }
+.seg { display:flex; border:1px solid var(--line); border-radius:.55rem; overflow:hidden; }
+.seg div { flex:1; text-align:center; padding:.32rem 0; font-size:.76rem; color:var(--muted);
+           border-right:1px solid var(--line); }
+.seg div:last-child { border-right:none; }
+.seg .on { background:var(--green); color:#fff; font-weight:600; }
+.btnrow { display:flex; gap:.5rem; margin-top:auto; }
+.btn { flex:1; text-align:center; padding:.5rem 0; border-radius:.6rem; font-size:.85rem; }
+.btn.main { background:var(--green); color:#fff; font-weight:600; }
+.btn.ghost { border:1.5px solid var(--line); color:var(--muted); }
+.cal { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; font-size:.68rem; text-align:center; }
+.cal .hd { color:var(--muted); }
+.cal .day { padding:.3rem 0; border-radius:.4rem; position:relative; }
+.cal .day.on { background:var(--green); color:#fff; font-weight:600; }
+.cal .day i { position:absolute; bottom:1px; left:50%; transform:translateX(-50%);
+              width:4px; height:4px; border-radius:50%; background:var(--orange); }
+.spark { display:flex; align-items:flex-end; gap:.28rem; height:64px; padding:.3rem .1rem; }
+.spark div { flex:1; background:#a9e3cf; border-radius:3px 3px 0 0; }
+.spark div.bad { background:var(--orange); }
+.rule-card { background:var(--bg); border-left:4px solid var(--green); border-radius:0 .5rem .5rem 0;
+             padding:.5rem .7rem; font-size:.76rem; }
+.rule-card .src { color:var(--muted); font-size:.68rem; }
+.ai-card { background:linear-gradient(135deg,#eef8ff,#f5f1fb); border:1px solid #cfe4f0;
+           border-radius:.7rem; padding:.6rem .75rem; font-size:.78rem; }
+.tag { display:inline-block; font-size:.64rem; border-radius:999px; padding:0 .5rem;
+       background:var(--blue); color:#fff; vertical-align:middle; }
+.row { display:flex; justify-content:space-between; align-items:center; padding:.5rem .1rem;
+       border-bottom:1px solid var(--line); font-size:.8rem; }
+.row:last-child { border-bottom:none; }
+.row .muted { color:var(--muted); font-size:.72rem; }
+
+/* ---------- architecture flow ---------- */
+.flow { display:flex; flex-wrap:wrap; gap:.5rem; align-items:stretch; margin:1rem 0; }
+.fbox { border:1.5px solid var(--line); border-radius:.6rem; padding:.5rem .8rem; font-size:.82rem;
+        background:var(--card); display:flex; flex-direction:column; justify-content:center; }
+.fbox b { font-size:.86rem; }
+.fbox .s { font-size:.7rem; color:var(--muted); }
+.fbox.hl { border-color:var(--green); background:#ecfaf5; }
+.arrow { align-self:center; color:var(--muted); font-size:1.05rem; padding:0 .15rem; }
+</style>
+</head>
+<body>
+
+<h1>小食光 <span class="small">（工作名）</span></h1>
+<p class="meta">产品设计文档 <b>v0.2</b> · 2026-10-15 · 状态：待评审<br>
+微信小程序 · 随手拍饮食 → 结构化营养记录 → 长期习惯分析与建议 · 面向大众的健康工具，非医疗产品<br>
+<span class="small">v0.2 变更（评审意见并入）：<b>拍照零追问</b>——拍了什么就是吃了什么，系统不问"主食吃了吗"；
+"3 秒确认页"降级为<b>事后编辑页</b>（不自动弹出）；手工补充入口仅存在于编辑页，不缺省显示。
+v0.1 保留作评审基线。</span></p>
+
+<div class="block"><b>一句话</b>：用户把每餐和零食随手拍一张照，<b>按一次快门就算记完</b>——程序自动识别、
+按默认份量入库，不追问任何问题；一个月后告诉用户"你的饮食习惯哪里合理、哪里不合理"，
+每条结论都能回溯到具体某天某张照片，每条建议都标出处（膳食指南）——
+<b>它做记录与参考，不做诊断，不承诺疗效</b>。</div>
+
+<h2>0 · 设计三纪律（继承自 tcm-projects）</h2>
+<table>
+<tr><th>纪律</th><th>来源</th><th>在本产品的落法</th></tr>
+<tr><td><b>规则必须带出处</b></td><td>03-taiji-coach：每条扣分挂 IWUF 2024 编号</td><td>每条饮食建议挂《中国居民膳食指南 2022》条目，页面可查原文条目号；没有出处的建议不上线</td></tr>
+<tr><td><b>测不准就说测不准</b></td><td>03：置信度低 → <code>unmeasured</code> 而不是判合格</td><td>照片估克重误差大 → 份量只记档位且默认"一份"，不追问、不拦记录；估算误差与已校对占比<b>固定写进报告</b>——不假装精确，也不因不精确而不记</td></tr>
+<tr><td><b>合规词表是代码不是口号</b></td><td>03-taiji-coach <code>wording.py</code>：三层合规表（US/EU/NMPA 取最严）+ 禁词扫描</td><td>直接移植禁词扫描到 AI 建议输出管线：治疗/降血糖/疗效/替代药物等词出现即拦截，生成端永远过不了</td></tr>
+</table>
+
+<h2>1 · 用户与场景</h2>
+<table>
+<tr><th></th><th>内容</th></tr>
+<tr><td>目标用户</td><td>30–60 岁关注健康的普通用户；调理期人群（减脂/控盐/健身）；给家人记录的"家庭营养管理员"</td></tr>
+<tr><td>核心场景</td><td>每餐/零食<b>按一次快门</b>（拍完即记、零追问）→ 周日晚上看本周小结 → 月底看习惯报告</td></tr>
+<tr><td>操作哲学</td><td><b>拍了什么就是吃了什么</b>：系统永不追问（不问"还有主食吗""份量多少"）；纠错与手工补充是<b>邀请不是要求</b>——入口收在编辑页里，不点进来永远看不到，主界面零打扰</td></tr>
+<tr><td>不是什么</td><td>不是诊断工具、不是处方/药膳推荐器、不做疾病人群的医学营养治疗（MNT）</td></tr>
+<tr><td>竞品差异</td><td>薄荷健康等以"手动搜索+称重"为主，流失在录入成本；本产品把录入压到<b>按一次快门</b>，把可信度做在<b>每条结论可溯源</b></td></tr>
+</table>
+
+<h2>2 · 核心流程</h2>
+<div class="flow">
+  <div class="fbox"><b>拍照</b><div class="s">本地压缩 1080p/约200KB</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox"><b>直传 OSS</b><div class="s">STS 临时凭证，服务端不经手原图</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox"><b>识别</b><div class="s">菜品识别 API → 菜名+每百克营养</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox hl"><b>自动入库</b><div class="s">零追问；默认份量"一份"；缩略图转存，原图 48h 销毁</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox"><b>规则层</b><div class="s">营养素 × 膳食指南 2022</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox hl"><b>报告</b><div class="s">周小结（规则）/ 月报告（规则+LLM 表达）</div></div>
+</div>
+<p class="small">关键设计：①<b>拍了什么就是吃了什么</b>——没拍到的不猜（没入镜的米饭、没拍的零食一律不算数），
+这条偏差边界固定写进报告；事后想纠错/补充，点时间轴上那一餐的卡片进编辑页（见 S2）。
+②<b>结论由规则层出，LLM 只负责把数字说成人话</b>——模型不产生新事实，只翻译。AI 生成内容页首标注"由 AI 生成"。</p>
+
+<h2>3 · 界面设计（6 屏）</h2>
+
+<div class="phones">
+
+<!-- S1 今日 -->
+<div class="pwrap">
+<div class="phone"><div class="notch"></div>
+<div class="sbody">
+  <div class="appbar">今日 · 10月15日 <span class="sub">吃什么了？拍一张，拍完即记</span></div>
+  <div class="donut"><div class="hole"><b>1420</b><span>千卡 / 1800</span></div></div>
+  <div class="metrics">
+    <div class="metric">蛋白质<b>58g</b><div class="bar"><i style="width:72%"></i></div></div>
+    <div class="metric">钠<b>3.1g</b><div class="bar"><i style="width:62%;background:#e8834f"></i></div></div>
+    <div class="metric">膳食纤维<b>16g</b><div class="bar"><i style="width:53%"></i></div></div>
+  </div>
+  <div class="meal"><div class="thumb" style="background:#ffeeda">粥</div>
+    <div><div class="t">早餐 08:12</div><div class="d">小米粥 · 水煮蛋</div></div></div>
+  <div class="meal"><div class="thumb" style="background:#ffe4e0">饭</div>
+    <div><div class="t">午餐 12:31</div><div class="d">米饭 · 番茄炒蛋 · 紫菜汤 · <span style="color:#2a9d8f">已校对</span></div></div></div>
+  <div class="meal"><div class="thumb" style="background:#e3f2ec">🌰</div>
+    <div><div class="t">加餐 15:40</div><div class="d">一把坚果 · 按默认一份记</div></div></div>
+  <div class="shutter">📷</div>
+</div>
+<div class="tabbar"><div class="on">● 今日<br>记录</div><div>📅<br>历史</div><div>📊<br>报告</div><div>👤<br>我的</div></div>
+</div>
+<div class="cap">S1 今日首页 — 营养环 + 时间轴 + 底部大快门<br>拍完即记不打扰；只有你改过的才标"已校对"，其余均为估算值（误差在报告披露）</div>
+</div>
+
+<!-- S2 编辑页（事后纠错，不自动弹出） -->
+<div class="pwrap">
+<div class="phone"><div class="notch"></div>
+<div class="sbody">
+  <div class="appbar">编辑这餐 <span class="sub">点时间轴卡片才进来 · 平时不用来</span></div>
+  <div class="photo">📷 照片缩略图（原图 48 小时后自动删除）</div>
+  <div>
+    <div class="small" style="margin:.1rem 0 .3rem">AI 认出的菜（点选去掉不对的）：</div>
+    <div class="chips">
+      <span class="chip">米饭<i>92%</i></span>
+      <span class="chip">番茄炒蛋<i>84%</i></span>
+      <span class="chip">紫菜蛋花汤<i>71%</i></span>
+      <span class="chip off">+ 手工加一样（如没入镜的汤）</span>
+    </div>
+  </div>
+  <div>
+    <div class="small" style="margin:.1rem 0 .3rem">份量不对才需要动（不改就按「一份」记）：</div>
+    <div class="seg"><div>少半碗</div><div class="on">一碗</div><div>一碗半</div><div>两碗</div></div>
+  </div>
+  <div class="rule-card">拍了什么就是吃了什么：系统不追问主食、不追问加餐，没拍到的不猜。
+    份量按"碗/掌/份"记，不假装知道克重。<span class="src">规则 R-005 · 诚实边界</span></div>
+  <div class="btnrow"><div class="btn ghost">删除这条</div><div class="btn main">保存 ✓</div></div>
+</div>
+</div>
+<div class="cap">S2 编辑页（事后纠错）— 不自动弹出；纠错、调份量、手工补充全在这<br>补充入口"有但不嚷嚷"：不点进来永远看不到</div>
+</div>
+
+<!-- S3 历史 -->
+<div class="pwrap">
+<div class="phone"><div class="notch"></div>
+<div class="sbody">
+  <div class="appbar">历史 <span class="sub">10月</span></div>
+  <div class="cal">
+    <div class="hd">一</div><div class="hd">二</div><div class="hd">三</div><div class="hd">四</div><div class="hd">五</div><div class="hd">六</div><div class="hd">日</div>
+    <div class="day">29</div><div class="day">30</div><div class="day">1<i></i></div><div class="day">2<i></i></div><div class="day">3</div><div class="day">4<i></i></div><div class="day">5<i></i></div>
+    <div class="day">6<i></i></div><div class="day">7</div><div class="day">8<i></i></div><div class="day">9<i></i></div><div class="day">10<i></i></div><div class="day">11</div><div class="day on">12<i></i></div>
+  </div>
+  <div class="small">10月12日（周一）· 3 餐 1 加餐 · 1650 千卡</div>
+  <div class="spark">
+    <div style="height:40%"></div><div style="height:55%"></div><div style="height:62%"></div>
+    <div style="height:48%"></div><div style="height:70%"></div><div style="height:58%"></div>
+    <div class="bad" style="height:92%"></div>
+  </div>
+  <div class="small" style="margin-top:-.3rem">近 7 天钠摄入（橙=超过指南 5g/日）</div>
+  <div class="rule-card">橙色的那天是周六外食——点击可回看当天的照片与记录。</div>
+</div>
+<div class="tabbar"><div>● 今日<br>记录</div><div class="on">📅<br>历史</div><div>📊<br>报告</div><div>👤<br>我的</div></div>
+</div>
+<div class="cap">S3 历史 — 日历强度点 + 选中日详情 + 周迷你图<br>异常日一眼可见，且能回溯到原始记录</div>
+</div>
+
+<!-- S4 周报 -->
+<div class="pwrap">
+<div class="phone"><div class="notch"></div>
+<div class="sbody">
+  <div class="appbar">本周小结 <span class="sub">10.8 – 10.14 · 21 餐</span></div>
+  <div class="metric">热量 · 达标 5/7 天<b style="font-weight:400;font-size:.78rem"></b><div class="bar"><i style="width:71%"></i></div></div>
+  <div class="metric" style="margin-top:.4rem">蛋白质 · 达标 4/7 天<div class="bar"><i style="width:57%;background:#5fa8c9"></i></div></div>
+  <div class="metric" style="margin-top:.4rem">钠 · <span style="color:#e8834f">超标 4/7 天</span><div class="bar"><i style="width:88%;background:#e8834f"></i></div></div>
+  <div class="metric" style="margin-top:.4rem">蔬果 · 达标 2/7 天<div class="bar"><i style="width:29%;background:#a48ad4"></i></div></div>
+  <div class="rule-card" style="margin-top:.5rem">📌 本周最该改的一件事：钠连续 4 天超 5g，主要来自外卖与酱菜。
+    <span class="src">依据：《中国居民膳食指南 2022》— 成人每日食盐不超过 5g</span></div>
+  <div class="rule-card" style="border-left-color:#e8834f">⚠ 份量说明：本周 21 餐，你校对过 3 餐，18 餐按默认份量估算，
+    千卡均值误差约 ±25%；只有拍了的才被统计。<span class="src">诚实边界 R-006</span></div>
+</div>
+<div class="tabbar"><div>● 今日<br>记录</div><div>📅<br>历史</div><div class="on">📊<br>报告</div><div>👤<br>我的</div></div>
+</div>
+<div class="cap">S4 周小结 — 规则层输出：达标天数 + 一句话结论 + 出处<br>每张卡片都能点开看"这结论算了哪些餐"</div>
+</div>
+
+<!-- S5 月报 -->
+<div class="pwrap">
+<div class="phone"><div class="notch"></div>
+<div class="sbody">
+  <div class="appbar">9月习惯报告 <span class="sub">基于 86 条拍照记录 · 9 条经校对</span></div>
+  <div class="ai-card"><span class="tag">AI 生成</span><br>
+    这个月你记录了 86 餐。规律的地方：早餐时间稳定在 7–8 点，蛋白质摄入周中明显好于周末。
+    值得留意的地方：①晚 8 点后进食 14 次，多在周五周六；②蔬菜只有 9 天达标；
+    ③钠整体偏高，与外食频率相关（外食日均钠 4.9g，自炊 2.8g）。<br>
+    <span class="small">以上数字全部来自规则层统计，AI 只负责措辞。</span></div>
+  <div class="metric" style="margin-top:.4rem">晚间进食占比 16%<div class="bar"><i style="width:16%;background:#a48ad4"></i></div></div>
+  <div class="metric" style="margin-top:.4rem">外食占比 38%<div class="bar"><i style="width:38%;background:#e8834f"></i></div></div>
+  <div class="rule-card" style="margin-top:.4rem">三条具体建议（各有出处）：晚餐提前 1 小时 · 每天多一份蔬菜 ·
+    外食时主动要求少盐。<span class="src">《膳食指南 2022》准则一/三/五</span></div>
+  <div class="small" style="color:#7b9497">本报告为饮食习惯参考，不构成医疗建议；如有疾病请遵医嘱。</div>
+</div>
+</div>
+<div class="cap">S5 月度习惯报告 — AI 只做表达，数字全部可溯源<br>免责声明固定在页尾</div>
+</div>
+
+<!-- S6 我的 -->
+<div class="pwrap">
+<div class="phone"><div class="notch"></div>
+<div class="sbody">
+  <div class="appbar">我的</div>
+  <div class="row"><span>👤 微信账号</span><span class="muted">已绑定 · 跨设备记录自动同步</span></div>
+  <div class="row"><span>🖼 原图保留期</span><span class="muted">识别后 48 小时自动销毁</span></div>
+  <div class="row"><span>📥 导出我的数据</span><span class="muted">JSON / CSV</span></div>
+  <div class="row"><span>🗑 删除全部数据</span><span class="muted">含缩略图，不可恢复</span></div>
+  <div class="row"><span>📄 隐私政策</span><span class="muted">单独同意 · 可撤回</span></div>
+  <div class="rule-card" style="margin-top:.5rem">我们保存什么：缩略图、识别出的菜名与份量档（你改过的会标注）、由公开食物数据库
+    （《中国食物成分表》标准版）换算的营养数据。<br>我们不保存什么：餐食照片原图（48 小时后销毁）、
+    位置、通讯录。<br>我们绝不做：把你的数据给任何第三方。</div>
+</div>
+<div class="tabbar"><div>● 今日<br>记录</div><div>📅<br>历史</div><div>📊<br>报告</div><div class="on">👤<br>我的</div></div>
+</div>
+<div class="cap">S6 我的与隐私 — 保存/不保存写成人话<br>导出与删除是一等公民功能（PIPL 要求）</div>
+</div>
+
+</div>
+
+<h2>4 · 数据模型（首版四张表）</h2>
+<table>
+<tr><th>表</th><th>关键字段</th><th>说明</th></tr>
+<tr><td><code>users</code></td><td>openid, 目标档位(默认1800kcal), 创建时间, 隐私同意版本号</td><td>微信 openid 天然跨设备；目标可后期填身高体重后算</td></tr>
+<tr><td><code>meals</code></td><td>user_id, 餐次, 时间, 校记(未校对/已校对), 来源(拍照/手工补充), 缩略图URL, 原图OSS键(48h后删)</td><td>一条=一次拍照；默认未校对，仍按默认份量进统计（误差由报告披露）</td></tr>
+<tr><td><code>meal_items</code></td><td>meal_id, 食物名(标准名+俗名), 份量档(默认"一份"), 换算克重区间, 营养快照(千卡/蛋白/钠/纤维/添加糖), 校对来源(AI默认/用户改)</td><td>营养快照存"入库时刻"的值，食物库后续修订不影响历史</td></tr>
+<tr><td><code>reports</code></td><td>user_id, 周期(周/月), 规则层结果JSON, LLM文稿, AI标识, 生成时间</td><td>规则层结果永久可复算（LLM 只是表达层）</td></tr>
+</table>
+<p class="small">食物营养库（食物名→每百克营养）是独立参考数据，来源《中国食物成分表》（标准版，公开数据）+ 菜品识别 API 返回值，每条带数据出处——建库纪律直接复制 04-tcm-reference 的 gather.py 出处字段模式（id/source/license/authority/date 缺一不收）。</p>
+
+<h2>5 · 规则层设计（每条建议都是一条可查的规则）</h2>
+<table>
+<tr><th>编号</th><th>规则</th><th>判定</th><th>出处（页面可查）</th></tr>
+<tr><td>R-001</td><td>热量</td><td>日摄入 vs 目标档位 ±10% 为达标</td><td>膳食指南 2022 · 能量需要量附表</td></tr>
+<tr><td>R-002</td><td>蛋白质</td><td>供能比 10–15%，或 1.0–1.2 g/kg</td><td>膳食指南 2022 · 准则三</td></tr>
+<tr><td>R-003</td><td>钠（食盐）</td><td>&lt; 5g/日（含酱油折算）</td><td>膳食指南 2022 · 准则五（少吃高盐）</td></tr>
+<tr><td>R-004</td><td>蔬果</td><td>蔬菜 300–500g/日，水果 200–350g/日</td><td>膳食指南 2022 · 准则二</td></tr>
+<tr><td>R-005</td><td>拍了就是吃了</td><td>拍了什么就是吃了什么：默认份量"一份"，系统不追问、不弹确认；用户改过的标"已校对"；没拍到的不猜</td><td>产品设计规则（2026-10-15 评审拍板）</td></tr>
+<tr><td>R-006</td><td>误差披露</td><td>每份报告注明：已校对占比、默认份量估算误差区间、"只有拍了的才被统计"</td><td>03-taiji-coach unmeasured 纪律</td></tr>
+<tr><td>R-1xx</td><td>更多规则…</td><td>添加糖/进餐规律/晚食频率/精制碳水…</td><td>逐条挂出处后上线，没有出处的规则不上线</td></tr>
+</table>
+
+<h2>6 · 技术架构（阿里云全家桶 + 无服务器）</h2>
+<div class="flow">
+  <div class="fbox"><b>小程序端</b><div class="s">拍照/压缩/时间轴/编辑页</div></div>
+  <div class="arrow">⇄</div>
+  <div class="fbox hl"><b>函数计算 FC</b><div class="s">①STS签发 ②识别编排 ③规则层 ④报告生成 ⑤数据导出/删除</div></div>
+  <div class="arrow">⇄</div>
+  <div class="fbox"><b>OSS</b><div class="s">原图桶(48h生命周期删除) + 缩略图桶</div></div>
+</div>
+<div class="flow">
+  <div class="fbox"><b>视觉智能·菜品识别</b><div class="s">菜名+置信度+每百克营养</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox"><b>食物成分库</b><div class="s">中国食物成分表（自建，带出处）</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox"><b>规则层（自研）</b><div class="s">膳食指南 2022 规则表</div></div>
+  <div class="arrow">→</div>
+  <div class="fbox"><b>通义千问</b><div class="s">已备案模型 · 只做表达 · 输出过禁词扫描</div></div>
+</div>
+<ul>
+  <li><b>原图不经服务端</b>：小程序拿 STS 临时凭证直传 OSS；原图桶配生命周期规则 48 小时自动删除（云上强制，不依赖代码自觉）</li>
+  <li><b>识别异步化</b>：上传即返回，识别完成推送轻提示（可关）——拍照路径上没有任何等待与确认</li>
+  <li><b>数据库</b>：初期用 Tablestore 或 MySQL Serverless，量小免运维</li>
+  <li><b>域名</b>：函数计算绑自定义已备案域名（小程序合法域名必须 HTTPS+ICP 备案，<b>备案最先启动，周期 1–3 周</b>）</li>
+  <li><b>成本量级</b>：1000 用户 ≈ 识别 ¥200/月 + 存储十几元 + LLM 几十元，MVP 阶段在免费额度内</li>
+  <li>冷热分层（标准→低频→归档）暂不做，等账单说话，届时一条生命周期规则即可</li>
+</ul>
+
+<h2>7 · 合规清单</h2>
+<table>
+<tr><th>项</th><th>做法</th></tr>
+<tr><td>类目</td><td>工具/生活服务类目（饮食记录+一般膳食建议），<b>避开医疗健康类目</b>；上架前核最新类目资质要求</td></tr>
+<tr><td>禁词</td><td>移植 03 <code>wording.py</code> 三层禁词扫描到建议输出管线：治疗/疗效/降血糖/替代药物/治愈等出现即拦截（NFKC 归一化，全半角通杀）</td></tr>
+<tr><td>AI 标识</td><td>所有 AI 参与生成的内容标注"由 AI 生成"（生成式 AI 服务相关规定）</td></tr>
+<tr><td>隐私</td><td>首启隐私弹窗+单独同意（饮食记录可推断健康状况）；隐私政策写明原图 48h 销毁；导出/删除入口为一等公民（S6）</td></tr>
+<tr><td>备案</td><td>自定义域名 ICP 备案（决定上线日期，最先办）；小程序主体注册与类目审核并行</td></tr>
+<tr><td>免责</td><td>固定免责句（参考 03 的"固定安全句豁免"设计）：本工具提供饮食记录与一般膳食参考，不诊断、不治疗任何疾病</td></tr>
+</table>
+
+<h2>8 · 从现有项目搬什么（复用资产清单）</h2>
+<table>
+<tr><th>来源</th><th>资产</th><th>搬法</th></tr>
+<tr><td>03-taiji-coach</td><td><code>wording.py</code> 禁词扫描（三层合规表+NFKC）</td><td>近原样移植，词表换成食品健康领域（治疗/降三高/瘦身承诺…），接进 LLM 输出管线做强制门</td></tr>
+<tr><td>03-taiji-coach</td><td>规则引擎纪律：编号+出处+<code>implemented:false</code>+低置信→unmeasured</td><td>照抄结构做膳食指南规则表（本档 §5）</td></tr>
+<tr><td>01-eval-harness</td><td><code>safety.py</code> A级/C级规则分级（药典引用 vs 教科书转述默认降级为警告）</td><td>食物安全规则分级用：药食同源目录/孕妇忌食为 A 级（卫健委目录），民间说法 C 级只提醒不阻断</td></tr>
+<tr><td>04-tcm-reference</td><td><code>gather.py</code> 出处五字段纪律（id/source/license/authority/date 缺一不收）+ fixtures 离线回放</td><td>建《中国食物成分表》食物库的入库校验器；识别→规则→报告管线全部用录制 fixtures 做离线测试（CI 不烧钱）</td></tr>
+<tr><td>04-tcm-reference</td><td><code>laymap.py</code> 通俗词→标准词映射表模式</td><td>食物俗名库：西红柿→番茄/土豆→马铃薯/西蓝花→西兰花，加一行即生效；用户改菜名时自动归一</td></tr>
+<tr><td>04-tcm-reference</td><td>科普·食疗语料（LitData 100 条中 52 条含饮食内容）</td><td>v0.3 周报"食物小知识"卡片的内容池（每条带原文出处，不做背书）</td></tr>
+<tr><td>01-eval-harness</td><td>"样本不够就说判不了"的三态统计纪律</td><td>数据不足 14 天不做月度结论，页面明说"再记 X 天出报告"</td></tr>
+</table>
+
+<h2>9 · MVP 切割</h2>
+<table>
+<tr><th>版本</th><th>范围</th><th>验收</th></tr>
+<tr><td><b>v0.1 记录闭环</b></td><td>拍照→压缩→STS直传→识别→自动入库(默认一份、零追问)→日历展示；点卡片进编辑页；原图48h删除；隐私弹窗</td><td>自己连吃 7 天，每餐录入 = <b>按一次快门（≤3 秒）</b></td></tr>
+<tr><td><b>v0.2 周小结</b></td><td>规则层 R-001~R-006 + S4 周报页（纯规则，无 LLM）</td><td>周报每个数字能点开回溯到餐</td></tr>
+<tr><td><b>v0.3 月度报告</b></td><td>通义千问表达层 + 禁词门 + AI 标识 + S5</td><td>禁词扫描 0 漏过；标注齐全</td></tr>
+<tr><td><b>v1.0 上线</b></td><td>备案完成、类目过审、隐私合规、分享卡片</td><td>微信审核通过</td></tr>
+</table>
+<div class="warn block"><b>最大风险重申</b>：份量估计与漏记。方案的回答是<b>"默认一份 + 事后可改 + 误差披露"</b>（R-005/R-006）——
+不追问、不假装精确；没拍到的（没入镜的米饭、没拍的零食）系统不猜，这条偏差固定写进报告。
+若校对率长期偏低且误差大到影响结论，先在<b>周报里</b>提示"疑似漏拍"（报告披露），而不是恢复拍照时的追问。</div>
+
+<h2>10 · 待拍板</h2>
+<div class="ok block"><b>已拍板（2026-10-15 评审）</b>：拍照零追问；默认份量"一份"；
+"3 秒确认页"降级为事后编辑页（不自动弹出）；手工补充入口仅存在于编辑页，不缺省显示。</div>
+<ul>
+  <li>产品名与小程序主体（个人主体 or 未来的个体户/公司主体——影响类目可选范围）</li>
+  <li>域名与 ICP 备案什么时候启动（它决定 v1.0 日期）</li>
+  <li>食物成分表数据源版本（标准版第6版公开数据入手，后续补 USDA）</li>
+  <li>v0.1 先做微信开发者工具里的演示版（不需要备案即可本地开发），备案与开发并行</li>
+</ul>
+
+<p class="meta" style="margin-top:3rem">小食光 · 产品设计 v0.2 · 2026-10-15 · 本文档自包含，可直接浏览器打开 · 设计纪律继承 tcm-projects（出处/边界/不装）</p>
+</body>
+</html>

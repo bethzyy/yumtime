@@ -1,0 +1,2 @@
+/* 小食光 · 全局样式：只引主题，页面样式各自携带 */
+@import "styles/theme.wxss";

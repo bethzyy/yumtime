@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/today/today",
+    "pages/history/history",
+    "pages/report/report",
+    "pages/me/me",
+    "pages/share/share",
+    "pages/share-settings/share-settings",
+    "pages/country/country",
+    "pages/atlas/atlas"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f5f8f4",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "小食光",
+    "backgroundColor": "#f5f8f4",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#88a092",
+    "selectedColor": "#58b273",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/today/today",
+        "text": "今日",
+        "iconPath": "assets/img/tab_today.png",
+        "selectedIconPath": "assets/img/tab_today_on.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "历史",
+        "iconPath": "assets/img/tab_history.png",
+        "selectedIconPath": "assets/img/tab_history_on.png"
+      },
+      {
+        "pagePath": "pages/report/report",
+        "text": "报告",
+        "iconPath": "assets/img/tab_report.png",
+        "selectedIconPath": "assets/img/tab_report_on.png"
+      },
+      {
+        "pagePath": "pages/share/share",
+        "text": "分享",
+        "iconPath": "assets/img/tab_share.png",
+        "selectedIconPath": "assets/img/tab_share_on.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "assets/img/tab_me.png",
+        "selectedIconPath": "assets/img/tab_me_on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
+
+

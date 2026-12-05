@@ -1,0 +1,9 @@
+{
+  "name": "sec_callback",
+  "version": "1.0.0",
+  "description": "diet-snap cloudfunction: sec_callback (mediaCheckAsync push receiver, v0.6)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,1063 @@
+[
+  {
+    "_id": "CN",
+    "country": "中国",
+    "country_en": "China",
+    "dishes": [
+      {
+        "zh": "米饭",
+        "en": "Rice",
+        "note_zh": "南方一日三餐的主角，餐桌上一切菜的陪衬与底色。",
+        "note_en": "The staple of southern tables, the quiet base under every dish.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "麻婆豆腐",
+        "en": "Mapo tofu",
+        "note_zh": "川菜代表，麻来自花椒、辣来自豆瓣酱，讲究麻辣烫嫩。",
+        "note_en": "Sichuan classic: numbing peppercorn, hot bean paste, silky tofu.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "饺子",
+        "en": "Dumplings",
+        "note_zh": "北方年节的仪式感，形似元宝，包的是团圆。",
+        "note_en": "Northern festival ritual, shaped like gold ingots, stuffed with reunion.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "炒饭",
+        "en": "Fried rice",
+        "note_zh": "隔夜饭的最好归宿，家家有自己的配料表。",
+        "note_en": "The best destiny of leftover rice; every family has its own mix.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "火锅",
+        "en": "Hotpot",
+        "note_zh": "围炉而坐，锅里翻滚的是热闹本身。",
+        "note_en": "Friends around a rolling pot — the dish is the gathering.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "US",
+    "country": "美国",
+    "country_en": "United States",
+    "dishes": [
+      {
+        "zh": "汉堡",
+        "en": "Burger",
+        "note_zh": "从路边摊到米其林都有它的位置，美式快餐的图腾。",
+        "note_en": "From street carts to fine dining, the icon of American fast food.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "沙拉",
+        "en": "Salad",
+        "note_zh": "健康潮流的代名词，纽约客的午餐常见选项。",
+        "note_en": "The byword for eating light; a New York lunch regular.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "贝果",
+        "en": "Bagel",
+        "note_zh": "纽约客边走边吃的早餐，先煮后烤的嚼劲是灵魂。",
+        "note_en": "The walk-and-eat breakfast of New Yorkers; boiled then baked.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烤牛排",
+        "en": "Steak",
+        "note_zh": "牛排文化的大本营，讲究部位与熟成。",
+        "note_en": "Home of steak culture, serious about cuts and aging.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "芝士通心粉",
+        "en": "Mac & cheese",
+        "note_zh": "从童年餐桌到慰藉食物的国民级存在。",
+        "note_en": "From kids' tables to comfort food, a national staple.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "JP",
+    "country": "日本",
+    "country_en": "Japan",
+    "dishes": [
+      {
+        "zh": "寿司",
+        "en": "Sushi",
+        "note_zh": "江户前的快餐出身，如今是季节与手艺的浓缩。",
+        "note_en": "Born as Edo fast food, now a distillation of season and craft.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "味噌汤",
+        "en": "Miso soup",
+        "note_zh": "日本家庭一天的开始，一碗汤看得出各家的口味。",
+        "note_en": "The start of a Japanese family's day; every household tastes different.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "玉子烧",
+        "en": "Tamagoyaki",
+        "note_zh": "便当盒里的甜咸之争，关东偏甜关西偏咸。",
+        "note_en": "Sweet in the east, salty in the west — the bento debate.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "天妇罗",
+        "en": "Tempura",
+        "note_zh": "江户庶民的外来料理，面衣薄脆才算及格。",
+        "note_en": "A foreign dish made Edo-common; thin crackling batter or nothing.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "拉面",
+        "en": "Ramen",
+        "note_zh": "一碗汤底熬一家店，排队是基本礼仪。",
+        "note_en": "One shop, one broth; queuing is part of the ritual.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "KR",
+    "country": "韩国",
+    "country_en": "South Korea",
+    "dishes": [
+      {
+        "zh": "泡菜",
+        "en": "Kimchi",
+        "note_zh": "家家有泡菜缸，越冬的智慧也是餐桌的底味。",
+        "note_en": "Every home has a crock; winter wisdom and the base note of the table.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "石锅拌饭",
+        "en": "Bibimbap",
+        "note_zh": "锅底的锅巴是精华，拌得越乱越好吃。",
+        "note_en": "The scorched rice at the bottom is the prize; mix it messy.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烤肉",
+        "en": "Korean BBQ",
+        "note_zh": "自己动手翻烤，配生菜蒜片和一杯烧酒。",
+        "note_en": "Grill it yourself; wrap in lettuce with garlic, pour some soju.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "炸鸡",
+        "en": "Korean fried chicken",
+        "note_zh": "炸鸡配啤酒（치맥）是周五夜晚的官方语言。",
+        "note_en": "Chicken and beer — 'chimaek' — is the official language of Friday night.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "GB",
+    "country": "英国",
+    "country_en": "United Kingdom",
+    "dishes": [
+      {
+        "zh": "炸鱼薯条",
+        "en": "Fish & chips",
+        "note_zh": "海边码头的国菜，醋是传统浇头。",
+        "note_en": "The seaside national dish; vinegar is the traditional topping.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "司康饼",
+        "en": "Scones",
+        "note_zh": "下午茶灵魂，先涂奶油还是先涂果酱是百年之争。",
+        "note_en": "Soul of afternoon tea; cream-first or jam-first is a century-old war.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "英式早餐",
+        "en": "Full English breakfast",
+        "note_zh": "豆子、香肠、蛋、烤番茄一套齐上，撑到下午。",
+        "note_en": "Beans, sausage, eggs and tomato — full until late afternoon.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "牧羊人派",
+        "en": "Shepherd's pie",
+        "note_zh": "土豆泥盖住炖肉，家的味道藏在烤箱里。",
+        "note_en": "Mashed potato over stewed lamb; home smells like the oven.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "FR",
+    "country": "法国",
+    "country_en": "France",
+    "dishes": [
+      {
+        "zh": "法棍",
+        "en": "Baguette",
+        "note_zh": "清晨夹在腋下带回家，脆壳是国家名片。",
+        "note_en": "Carried home under an arm each morning; the crust is a national ID.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "可颂",
+        "en": "Croissant",
+        "note_zh": "黄油折叠出千层，配咖啡就是早晨。",
+        "note_en": "Butter folded a hundred times; with coffee it is morning itself.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "红酒炖牛肉",
+        "en": "Beef bourguignon",
+        "note_zh": "勃艮第农家菜登堂入室，慢炖是唯一秘诀。",
+        "note_en": "A Burgundy farm dish gone grand; slow braising is the only secret.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "洋葱汤",
+        "en": "French onion soup",
+        "note_zh": "焦糖化洋葱熬出甜，顶上一层焗奶酪。",
+        "note_en": "Caramelized onions for sweetness, a lid of melted cheese.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "DE",
+    "country": "德国",
+    "country_en": "Germany",
+    "dishes": [
+      {
+        "zh": "德式香肠",
+        "en": "Bratwurst",
+        "note_zh": "三百种香肠各有产地规矩，配酸菜或面包。",
+        "note_en": "Three hundred sausages, each with hometown rules; sauerkraut or bread.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "椒盐卷饼",
+        "en": "Pretzel",
+        "note_zh": "碱水揉出的深色脆壳，啤酒馆的标配。",
+        "note_en": "Dark crust from lye water; the beer hall's standard companion.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烤猪肘",
+        "en": "Pork knuckle",
+        "note_zh": "外脆里嫩，巴伐利亚啤酒园的重头戏。",
+        "note_en": "Crisp outside, tender inside; the Bavarian beer garden headliner.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "黑麦面包",
+        "en": "Rye bread",
+        "note_zh": "扎实微酸，北德餐桌的日常底座。",
+        "note_en": "Dense and sourish, the daily base of northern tables.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "IT",
+    "country": "意大利",
+    "country_en": "Italy",
+    "dishes": [
+      {
+        "zh": "意面",
+        "en": "Pasta",
+        "note_zh": "形状数百种，酱与面的搭配是地方身份。",
+        "note_en": "Hundreds of shapes; sauce-pairing is local identity.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "披萨",
+        "en": "Pizza",
+        "note_zh": "那不勒斯的平民发明，玛格丽特是国旗三色。",
+        "note_en": "A Naples invention for the people; Margherita wears the flag.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "意式浓缩",
+        "en": "Espresso",
+        "note_zh": "站在吧台一口喝完，意大利人的一天从这开始。",
+        "note_en": "Downed standing at the bar; Italy starts here.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "提拉米苏",
+        "en": "Tiramisù",
+        "note_zh": "「带我走」的甜点，咖啡与马斯卡彭的和解。",
+        "note_en": "The 'pick me up' dessert; coffee meets mascarpone.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "TH",
+    "country": "泰国",
+    "country_en": "Thailand",
+    "dishes": [
+      {
+        "zh": "冬阴功",
+        "en": "Tom yum",
+        "note_zh": "酸辣虾汤，香茅柠檬叶打出热带的层次。",
+        "note_en": "Hot-sour shrimp soup; lemongrass and lime leaf build the tropics.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "泰式炒河粉",
+        "en": "Pad Thai",
+        "note_zh": "街头炒锅的国民菜，甜酸咸一味不少。",
+        "note_en": "The national street wok dish; sweet, sour, salty — all present.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "芒果糯米饭",
+        "en": "Mango sticky rice",
+        "note_zh": "椰浆糯米配熟芒果，甜点是主食的延伸。",
+        "note_en": "Coconut sticky rice with ripe mango; dessert extends the staple.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "青木瓜沙拉",
+        "en": "Som tam",
+        "note_zh": "舂出来的爽脆，辣度请提前说好。",
+        "note_en": "Pounded crisp; agree on the chili level first.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "AU",
+    "country": "澳大利亚",
+    "country_en": "Australia",
+    "dishes": [
+      {
+        "zh": "肉派",
+        "en": "Meat pie",
+        "note_zh": "加油站到面包房都卖，一只手握住的国民快餐。",
+        "note_en": "Sold at servo and bakery alike; a national snack held in one hand.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "牛油果吐司",
+        "en": "Avocado toast",
+        "note_zh": "咖啡馆文化的招牌，配一杯小白咖啡。",
+        "note_en": "Cafe culture's poster child; order it with a flat white.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "帕夫洛娃蛋糕",
+        "en": "Pavlova",
+        "note_zh": "蛋白霜的脆壳与绵心，与新西兰的百年著作权之争。",
+        "note_en": "Meringue crisp outside, marshmallow in; a century-old feud with NZ.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "小白咖啡",
+        "en": "Flat white",
+        "note_zh": "澳洲咖啡名片，奶沫比拿铁更薄更顺。",
+        "note_en": "Australia's coffee card; thinner, smoother foam than a latte.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "CA",
+    "country": "加拿大",
+    "country_en": "Canada",
+    "dishes": [
+      {
+        "zh": "枫糖浆",
+        "en": "Maple syrup",
+        "note_zh": "枫树汁熬出的国礼，煎饼的灵魂伴侣。",
+        "note_en": "Boiled-down maple sap, the national gift and pancake's soulmate.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "肉汁奶酪薯条",
+        "en": "Poutine",
+        "note_zh": "薯条+奶酪凝块+肉汁，魁北克的深夜发明。",
+        "note_en": "Fries, cheese curds, gravy — Quebec's late-night invention.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烟熏三文鱼",
+        "en": "Smoked salmon",
+        "note_zh": "西海岸原住民的烟熏手艺延续至今。",
+        "note_en": "West coast First Nations smoking craft, alive today.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "蒙特利尔贝果",
+        "en": "Montreal bagel",
+        "note_zh": "蜂蜜水里煮过再柴火烤，比纽约表亲更甜更紧。",
+        "note_en": "Boiled in honey water, wood-fired; sweeter and tighter than its NY cousin.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "NZ",
+    "country": "新西兰",
+    "country_en": "New Zealand",
+    "dishes": [
+      {
+        "zh": "烤羊排",
+        "en": "Lamb chops",
+        "note_zh": "人比羊少的国家，羊肉自有底气。",
+        "note_en": "In a country with more sheep than people, lamb needs no pitch.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "毛利窑烤",
+        "en": "Hangi feast",
+        "note_zh": "毛利传统地热窑烤，慢到需要一整个上午。",
+        "note_en": "Māori earth-oven feast; slow enough to take a whole morning.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "蜂窝太妃冰淇淋",
+        "en": "Hokey pokey ice cream",
+        "note_zh": "蜂蜜太妃脆粒拌香草冰淇淋，童年的味道。",
+        "note_en": "Vanilla with honeycomb toffee bits; the taste of childhood.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "奶油水果蛋白蛋糕",
+        "en": "Pavlova",
+        "note_zh": "与澳洲各执一词，反正好吃是真的。",
+        "note_en": "Australia disagrees about who owns it; delicious either way.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "ES",
+    "country": "西班牙",
+    "country_en": "Spain",
+    "dishes": [
+      {
+        "zh": "海鲜饭",
+        "en": "Paella",
+        "note_zh": "瓦伦西亚的稻田产物，锅底那层饭焦最抢手。",
+        "note_en": "Born in Valencia's rice fields; the bottom crust goes first.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "塔帕斯",
+        "en": "Tapas",
+        "note_zh": "小碟配酒，一晚上能吃遍半条街。",
+        "note_en": "Small plates with drinks; half a street in one evening.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "西班牙土豆饼",
+        "en": "Tortilla española",
+        "note_zh": "鸡蛋土豆洋葱三样，冷热都好吃的国民菜。",
+        "note_en": "Egg, potato, onion — three things, national dish, good hot or cold.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "伊比利亚火腿",
+        "en": "Jamón ibérico",
+        "note_zh": "橡果喂养的黑蹄猪，切薄片常温吃。",
+        "note_en": "Acorn-fed black-hoof pigs; sliced thin, served at room temperature.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "PT",
+    "country": "葡萄牙",
+    "country_en": "Portugal",
+    "dishes": [
+      {
+        "zh": "葡式蛋挞",
+        "en": "Pastéis de nata",
+        "note_zh": "里斯本修道院的遗产，焦黑的表面才正宗。",
+        "note_en": "A Lisbon monastery's legacy; the scorched spots are the real thing.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烤沙丁鱼",
+        "en": "Grilled sardines",
+        "note_zh": "六月圣安东尼节满街炭火香。",
+        "note_en": "June's St. Anthony festival fills streets with charcoal smoke.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "鳕鱼干",
+        "en": "Bacalhau",
+        "note_zh": "据说有三百种做法，国民说一年吃不重样。",
+        "note_en": "They claim 365 recipes — one for every day of the year.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "RU",
+    "country": "俄罗斯",
+    "country_en": "Russia",
+    "dishes": [
+      {
+        "zh": "罗宋汤",
+        "en": "Borscht",
+        "note_zh": "甜菜根染红的汤，配一勺酸奶油。",
+        "note_en": "Beet-red soup; finish with a spoon of sour cream.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "俄式饺子",
+        "en": "Pelmeni",
+        "note_zh": "西伯利亚冻着的储备粮，煮完连汤喝。",
+        "note_en": "Siberia's frozen reserve; eat them with their broth.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "荞麦粥",
+        "en": "Kasha",
+        "note_zh": "从小吃到大的家常底味。",
+        "note_en": "The everyday taste Russians grow up on.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "黑面包",
+        "en": "Black bread",
+        "note_zh": "微酸扎实，红菜汤的终身搭档。",
+        "note_en": "Sour, dense; borscht's partner for life.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "VN",
+    "country": "越南",
+    "country_en": "Vietnam",
+    "dishes": [
+      {
+        "zh": "河粉",
+        "en": "Phở",
+        "note_zh": "牛骨熬透的清汤，香草豆芽自己加。",
+        "note_en": "Clear beef-bone broth; herbs and sprouts added by you.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "越南三明治",
+        "en": "Bánh mì",
+        "note_zh": "法棍夹进越式馅料，殖民史的意外美味。",
+        "note_en": "A baguette stuffed Vietnamese-style; colonialism's accidental gift.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "夏卷",
+        "en": "Summer rolls",
+        "note_zh": "米纸裹鲜虾香草，蘸鱼露酸甜汁。",
+        "note_en": "Rice paper around shrimp and herbs; dip in sweet-sour fish sauce.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "滴漏咖啡",
+        "en": "Vietnamese drip coffee",
+        "note_zh": "金属滴壶慢滴，炼乳打底搅着喝。",
+        "note_en": "Slow metal filter onto condensed milk; stir and drink.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "IN",
+    "country": "印度",
+    "country_en": "India",
+    "dishes": [
+      {
+        "zh": "咖喱",
+        "en": "Curry",
+        "note_zh": "其实没有一种菜叫咖喱，每个邦都有自己的香料配比。",
+        "note_en": "No single dish called curry — every state keeps its own spice math.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "印度香饭",
+        "en": "Biryani",
+        "note_zh": "米肉分层焖蒸，开盖香气先上桌。",
+        "note_en": "Rice and meat layered and sealed; the aroma arrives first.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "印度烤饼",
+        "en": "Naan",
+        "note_zh": "泥炉贴壁烤出泡，趁热撕着蘸酱吃。",
+        "note_en": "Blistered on tandoor walls; tear it hot and dip.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "豆糊",
+        "en": "Dal",
+        "note_zh": "最朴素的国民蛋白，家家一锅。",
+        "note_en": "The humblest national protein; a pot in every home.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "PH",
+    "country": "菲律宾",
+    "country_en": "Philippines",
+    "dishes": [
+      {
+        "zh": "醋焖鸡",
+        "en": "Adobo",
+        "note_zh": "醋与酱油焖出的国菜，保存智慧变成风味。",
+        "note_en": "Vinegar and soy stew; a preservation trick became the national dish.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烤乳猪",
+        "en": "Lechon",
+        "note_zh": "节庆的排面，脆皮是全场焦点。",
+        "note_en": "The festival centerpiece; the crackling steals the show.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "酸汤",
+        "en": "Sinigang",
+        "note_zh": "罗望子打头酸的汤，酸得开胃。",
+        "note_en": "Tamarind-led sour soup; sour in the best way.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "MY",
+    "country": "马来西亚",
+    "country_en": "Malaysia",
+    "dishes": [
+      {
+        "zh": "椰浆饭",
+        "en": "Nasi lemak",
+        "note_zh": "椰奶煮的饭配辣椒酱，从早餐吃到宵夜。",
+        "note_en": "Coconut-milk rice with sambal; breakfast through midnight.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "沙嗲",
+        "en": "Satay",
+        "note_zh": "炭火烤串配花生酱，路边摊的灵魂。",
+        "note_en": "Charcoal skewers with peanut sauce; street stall soul.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "肉骨茶",
+        "en": "Bak kut teh",
+        "note_zh": "药材炖排骨汤，配油条蘸汤吃。",
+        "note_en": "Herbal pork-rib soup; dip fried dough in the broth.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "榴莲",
+        "en": "Durian",
+        "note_zh": "果王自有脾气，爱恨都很浓烈。",
+        "note_en": "The king of fruits has moods; love and hate both run strong.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "NL",
+    "country": "荷兰",
+    "country_en": "Netherlands",
+    "dishes": [
+      {
+        "zh": "生鲱鱼",
+        "en": "Herring",
+        "note_zh": "拎着尾巴仰头一口，是本地人的成人礼。",
+        "note_en": "Grab the tail, tip your head back — a local rite of passage.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "荷兰煎饼",
+        "en": "Pannenkoeken",
+        "note_zh": "大如餐盘，甜咸都行，卷起来吃。",
+        "note_en": "Plate-sized; sweet or savory, rolled up.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "炸肉卷",
+        "en": "Bitterballen",
+        "note_zh": "酒吧下酒菜，内里是浓肉酱的爆浆。",
+        "note_en": "Bar snack with a molten ragout core.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "BR",
+    "country": "巴西",
+    "country_en": "Brazil",
+    "dishes": [
+      {
+        "zh": "黑豆炖肉",
+        "en": "Feijoada",
+        "note_zh": "黑豆炖猪杂的国菜，传统上周三周六吃。",
+        "note_en": "Black beans with pork, the national dish; Wednesdays and Saturdays by tradition.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "巴西烤肉",
+        "en": "Churrasco",
+        "note_zh": "烤肉郎提着串到桌边现切，绿牌翻红牌停。",
+        "note_en": "Passadores carve at your table; green card for more, red to stop.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "巴西莓碗",
+        "en": "Açaí bowl",
+        "note_zh": "亚马孙浆果打成冰沙碗，健身房的救赎。",
+        "note_en": "Amazonian berry blended into a bowl; the gym-goer's absolution.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "MX",
+    "country": "墨西哥",
+    "country_en": "Mexico",
+    "dishes": [
+      {
+        "zh": "塔可",
+        "en": "Taco",
+        "note_zh": "玉米饼是底座，馅料是各省方言。",
+        "note_en": "The tortilla is the base; fillings are regional dialects.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "玉米粽",
+        "en": "Tamale",
+        "note_zh": "玉米面团裹馅叶蒸，街边蒸汽篮里都有。",
+        "note_en": "Masa and filling steamed in husks; find them in street steamers.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "牛油果酱",
+        "en": "Guacamole",
+        "note_zh": "石臼现捣才对，柠檬汁防氧化是常识。",
+        "note_en": "Best pounded in a molcajete; lime against browning is common sense.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "莫雷酱",
+        "en": "Mole",
+        "note_zh": "巧克力入菜不是甜点，是墨西哥的复杂与骄傲。",
+        "note_en": "Chocolate in a sauce, not dessert — Mexican complexity and pride.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "AR",
+    "country": "阿根廷",
+    "country_en": "Argentina",
+    "dishes": [
+      {
+        "zh": "阿萨多烤肉",
+        "en": "Asado",
+        "note_zh": "周末的炭火仪式，烤肉人是全场的尊敬对象。",
+        "note_en": "The weekend charcoal ritual; the asador earns the room's respect.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "馅饼",
+        "en": "Empanadas",
+        "note_zh": "褶子折法就是产地签名，一打起步。",
+        "note_en": "The fold pattern is a province's signature; start with a dozen.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "马黛茶",
+        "en": "Mate",
+        "note_zh": "一个壶一个吸管轮流喝，分享的社交货币。",
+        "note_en": "One gourd, one bombilla, shared around — social currency.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "EG",
+    "country": "埃及",
+    "country_en": "Egypt",
+    "dishes": [
+      {
+        "zh": "库莎丽",
+        "en": "Koshari",
+        "note_zh": "米饭扁豆意面一锅烩，街头国民饭。",
+        "note_en": "Rice, lentils and pasta in one bowl; the street's national plate.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "埃及皮塔饼",
+        "en": "Aish baladi",
+        "note_zh": "全麦口袋饼，名字直译是「生活」。",
+        "note_en": "Whole-wheat pocket bread; the name literally means 'life'.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "炸鹰嘴豆饼",
+        "en": "Taameya",
+        "note_zh": "埃及版法拉费，皮更酥内更绿。",
+        "note_en": "Egypt's falafel, made with fava — crisper shell, greener heart.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "ID",
+    "country": "印度尼西亚",
+    "country_en": "Indonesia",
+    "dishes": [
+      {
+        "zh": "巴东牛肉",
+        "en": "Rendang",
+        "note_zh": "椰浆慢熬到收干，曾被评为世界最美味。",
+        "note_en": "Coconut-braised until dry; once voted the world's most delicious dish.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "印尼炒饭",
+        "en": "Nasi goreng",
+        "note_zh": "甜酱油炒出焦香，配虾片和煎蛋。",
+        "note_en": "Sweet soy for wok-char; served with crackers and a fried egg.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "加多加多",
+        "en": "Gado-gado",
+        "note_zh": "花生酱拌一切时蔬，雅加达的沙拉。",
+        "note_en": "Everything-vegetable salad under peanut sauce; Jakarta's answer.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "沙嗲",
+        "en": "Satay",
+        "note_zh": "群岛通行的小串，马六甲两岸的共同语言。",
+        "note_en": "Skewers spoken across the archipelago, and the strait's shared tongue.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "BE",
+    "country": "比利时",
+    "country_en": "Belgium",
+    "dishes": [
+      {
+        "zh": "华夫饼",
+        "en": "Waffles",
+        "note_zh": "布鲁塞尔饼格深、列日饼带糖珠，各有党派。",
+        "note_en": "Brussels grids are deep, Liège carry sugar pearls; pick a side.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "淡菜薯条",
+        "en": "Moules-frites",
+        "note_zh": "一锅青口配一份薯条，海边的标配。",
+        "note_en": "A pot of mussels, a cone of fries; the seaside standard.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "果仁糖巧克力",
+        "en": "Pralines",
+        "note_zh": "夹心巧克力的发明地，礼盒比明信片体面。",
+        "note_en": "Birthplace of the filled praline; a gift box beats a postcard.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "CH",
+    "country": "瑞士",
+    "country_en": "Switzerland",
+    "dishes": [
+      {
+        "zh": "芝士火锅",
+        "en": "Cheese fondue",
+        "note_zh": "长叉子搅进面包块，掉了要请全场一杯。",
+        "note_en": "Long fork, bread cubes; drop yours and you buy the table a round.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烤奶酪",
+        "en": "Raclette",
+        "note_zh": "半轮奶酪烤化刮下，浇在土豆酸黄瓜上。",
+        "note_en": "Half a wheel melted and scraped over potatoes and pickles.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "苏黎世小牛肉",
+        "en": "Zürcher Geschnetzeltes",
+        "note_zh": "奶油白酒烩小牛肉片，配煎土豆丝饼。",
+        "note_en": "Cream-white wine veal strips with shredded potato rosti.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "PL",
+    "country": "波兰",
+    "country_en": "Poland",
+    "dishes": [
+      {
+        "zh": "波兰饺子",
+        "en": "Pierogi",
+        "note_zh": "甜咸馅都有，圣诞夜的十二道菜之一。",
+        "note_en": "Sweet or savory; one of the twelve Christmas Eve courses.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "红菜汤",
+        "en": "Barszcz",
+        "note_zh": "清亮的甜菜汤，配小饺子乌姆卡。",
+        "note_en": "Clear beet broth with tiny uszka dumplings.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "猎人炖肉",
+        "en": "Bigos",
+        "note_zh": "酸菜鲜肉炖一锅越放越香，猎人的行军粮。",
+        "note_en": "Sauerkraut and meat that improves with days; hunter's march food.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "CZ",
+    "country": "捷克",
+    "country_en": "Czechia",
+    "dishes": [
+      {
+        "zh": "奶油酱牛肉",
+        "en": "Svíčková",
+        "note_zh": "奶油酸蔓越莓酱浇牛肉，配面团子。",
+        "note_en": "Cream-cranberry sauce over beef, with bread dumplings.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "烤猪膝",
+        "en": "Roast pork knee",
+        "note_zh": "啤酒馆的巨物，一个人吃是挑战。",
+        "note_en": "The beer hall giant; soloing it is a challenge.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "面团子",
+        "en": "Knedlíky",
+        "note_zh": "不是面包不是面，专司吸汤。",
+        "note_en": "Not bread, not pasta — its whole job is soaking sauce.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  },
+  {
+    "_id": "TR",
+    "country": "土耳其",
+    "country_en": "Türkiye",
+    "dishes": [
+      {
+        "zh": "烤肉",
+        "en": "Kebab",
+        "note_zh": "旋转烤肉的故乡，从街角转到全世界。",
+        "note_en": "Home of the döner; from street corners to the whole world.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "果仁蜜饼",
+        "en": "Baklava",
+        "note_zh": "四十层酥皮浸糖浆，配一杯浓红茶。",
+        "note_en": "Forty phyllo layers in syrup; drink with strong black tea.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "土耳其早餐",
+        "en": "Kahvaltı",
+        "note_zh": "十几个小碟铺满桌，吃的是慢慢来。",
+        "note_en": "A dozen little dishes; the point is to take your time.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      },
+      {
+        "zh": "土耳其披萨",
+        "en": "Pide",
+        "note_zh": "船形薄饼烤到边上翘，蛋黄卧中央。",
+        "note_en": "Boat-shaped flatbread, edges curled, egg yolk amidships.",
+        "src": "v0.6 词典草稿 · 待人工复核（常识性饮食文化整理，未经逐条原始出处核对）"
+      }
+    ],
+    "reviewed": false,
+    "updated_at": "2026-10-24T00:00:00+08:00"
+  }
+]

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小食光 · 施工图 v1.0</title>
+<style>
+:root{ --navy:#1c2b41; --navy2:#273954; --paper:#eef0f9; --lilac:#dce1f2; --mint:#bcebcf;
+       --green:#37c86f; --gdeep:#1e8a54; --ink:#1c2b41; --mut:#748096; --line:#e1e6ef;
+       --coral:#ee6a4d; --shadow:0 8px 26px rgba(28,43,65,.08); }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:80rem;padding:0 1.5rem 5rem;color:var(--ink);background:var(--paper);
+     font:15px/1.8 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.topnav{position:sticky;top:14px;z-index:30;width:max-content;max-width:100%;margin:16px auto 0;
+        display:flex;align-items:center;gap:.15rem;background:#fff;border-radius:999px;
+        padding:.5rem 1rem;box-shadow:0 10px 30px rgba(28,43,65,.14);flex-wrap:wrap;justify-content:center}
+.topnav b{font-size:.95rem;margin-right:.6rem}
+.topnav a{padding:.18rem .8rem;border-radius:999px;color:#62728a;text-decoration:none;font-size:.85rem}
+.topnav a:hover{background:var(--lilac);color:var(--navy)}
+.topnav .v{background:var(--navy);color:#fff;border-radius:999px;padding:.05rem .6rem;font-size:.72rem}
+.hero{text-align:center;padding:3.2rem .5rem 0}
+.eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:3px;color:#68768d}
+.hero h1{font-size:3rem;font-weight:800;letter-spacing:-2px;margin:.4rem 0 .1rem;line-height:1.1}
+.hero h1 i{font-style:normal;color:var(--gdeep)}
+.hero .tag{font-size:1.15rem;font-weight:600;margin:.4rem 0 0}
+.hero .sub{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}
+.hero .sub a{color:var(--gdeep);text-decoration:none;border-bottom:1px dotted}
+.sec{margin-top:3.4rem}
+.sec-head{margin-bottom:1.2rem}
+.sec-head h2{font-size:1.7rem;font-weight:800;letter-spacing:-.5px;margin:.15rem 0 .1rem}
+.sec-head p{color:var(--mut);font-size:.9rem;margin:.1rem 0 0}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr))}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:.1rem 0 .5rem;font-size:1rem}
+.card .ico{font-size:1.35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--lilac);color:#33496b;border-radius:999px;padding:.12rem .75rem;font-size:.78rem}
+.chip.g{background:var(--mint);color:#1e6b46}
+.chip.w{background:#fdeae4;color:#b3492f}
+.chip.n{background:var(--navy);color:#fff}
+.foot-note{color:var(--mut);font-size:.8rem;margin:.7rem 0 0}
+pre{background:var(--navy);color:#d7e3f4;border-radius:18px;padding:18px 20px;font-size:.8rem;
+    line-height:1.65;overflow-x:auto;font-family:ui-monospace,Consolas,"Courier New",monospace}
+pre b{color:#8ef0bb;font-weight:700}
+pre i{color:#cdbdf0;font-style:normal}
+.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);font-size:.84rem}
+.tb th{background:var(--navy);color:#fff;text-align:left;padding:.55rem .8rem;font-weight:600;white-space:nowrap}
+.tb td{padding:.5rem .8rem;border-top:1px solid var(--line);vertical-align:top}
+.tb tr:nth-child(even) td{background:#f7f9fd}
+.tb code{background:var(--lilac);border-radius:6px;padding:.05rem .4rem;font-size:.78rem}
+.tb .ok{color:var(--gdeep);font-weight:600}
+.tb .no{color:#b3492f;font-weight:600}
+.done{background:#fff;border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--shadow);font-size:.86rem;line-height:1.9}
+.done b{color:var(--gdeep)}
+.ms{border-left:5px solid var(--mint)}
+.card .ver{display:inline-block;background:var(--navy);color:#fff;border-radius:.6rem;padding:.05rem .6rem;font-size:.75rem;margin-right:.4rem;font-weight:700}
+.card .ok2{font-size:.8rem;color:var(--gdeep);margin:.4rem 0 0}
+.card .ok2 b{font-weight:700}
+.card .mini{font-size:.8rem;color:var(--mut);margin:0}
+code.inline{background:var(--lilac);border-radius:6px;padding:.05rem .4rem;font-size:.8rem}
+a.chip{text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav class="topnav"><b>施工图</b><span class="v">v1.0</span>
+  <a href="#arch">架构</a><a href="#dirs">目录</a><a href="#db">数据</a><a href="#fn">云函数</a><a href="#brain">大脑</a>
+  <a href="#fe">前端</a><a href="#asset">数据资产</a><a href="#comp">合规</a><a href="#rain">雨天</a><a href="#perf">性能门</a>
+  <a href="#mile">里程碑</a><a href="#risk">风险</a><a href="#req">追踪矩阵</a><a href="#start">开工</a>
+</nav>
+
+<header class="hero">
+  <span class="eyebrow">DIET-SNAP · CONSTRUCTION BLUEPRINT</span>
+  <h1>小食光 · <i>施工图</i></h1>
+  <p class="tag">把产品设计 v0.4 变成可开工的模块清单 · 接口 · 验收</p>
+  <p class="sub">上游：<a href="product-design-v0.4.html">product-design-v0.4.html</a>（交互原型与设计决策正本）· 本文只管「怎么施工、怎么验收」</p>
+</header>
+
+<div class="sec" style="margin-top:2.2rem">
+  <div class="chips" style="justify-content:center">
+    <span class="chip n">已锁地基</span>
+    <span class="chip">数据层=腾讯云开发 TCB（免域名免 ICP·按量）</span>
+    <span class="chip">大脑=可插拔适配层，起步 GLM-4V-Flash（免费）</span>
+    <span class="chip">第一步=体验版（个人主体·15 体验成员·免审核免备案）</span>
+    <span class="chip">主体=按个体户准备，半年–一年后注册，上线随注册解冻</span>
+    <span class="chip">营养数据=GitHub 开源（1677+1643 条，官方平台抽查）</span>
+    <span class="chip g">纪律：出处 / 边界 / 不装 —— 未测标未测，验收分层登记</span>
+  </div>
+</div>
+
+<!-- ================= 01 架构 ================= -->
+<section class="sec" id="arch">
+  <div class="sec-head"><span class="eyebrow">01 · ARCHITECTURE</span><h2>总架构</h2>
+    <p>一部手机 + 一个云环境 + 一颗可换的大脑，没有别的活动部件</p></div>
+  <pre>
+<b>手机 · 微信小程序（前端）</b>
+ ├ pages：今日 / 历史 / 报告 / 我的        ├ components：编辑弹层 · 免责微字条 · 同意流 · 份量档位 · 知识卡
+ └ wx.cloud 直连云开发（免鉴权 · 免域名 · 免 ICP）
+      │
+<b>腾讯云开发 TCB（单环境 · 按量付费）</b>
+ ├ 云函数 ×5     <i>identify 识别</i> │ <i>today 今日</i> │ <i>report 报告</i> │ <i>user 用户</i> │ <i>ops 运维</i>
+ ├ 云数据库      私有×4（users/meals/meal_items/reports）+ 公共×6（foods/dishes/portions/kb_*）
+ └ 云存储        原图（48h 定时销毁）· 缩略图（长期）· 导出件（临时链接）
+      │  HTTPS，仅服务端调用 —— 不受小程序域名白名单限制
+<b>大脑适配层 brain.js（跑在云函数里 · 可插拔）</b>
+ ├ glm-4v-flash <i>起步 · 永久免费</i>   ├ glm-4.6v <i>升级位</i>   └ qwen-vl <i>升级位</i>
+ └ 切换 = 改 config 集合一条配置，<b>不发版</b>
+      </pre>
+  <p class="foot-note">设计依据 v0.4 §03；边界不变：前端永不接触模型密钥，永不信任前端传来的 openid（云函数从调用上下文取）。</p>
+</section>
+
+<!-- ================= 02 目录 ================= -->
+<section class="sec" id="dirs">
+  <div class="sec-head"><span class="eyebrow">02 · LAYOUT</span><h2>工程目录</h2>
+    <p>一个仓库三块：前端 / 云函数 / 数据流水线（本地跑）</p></div>
+  <pre>
+diet-snap/
+├─ <b>miniprogram/</b>                    <i># 前端</i>
+│  ├─ app.{js,json,wxss}
+│  ├─ pages/<b>{today, history, report, me}</b>/
+│  ├─ components/<b>{edit-sheet, disclaimer-foot, consent-flow, portion-picker, kb-card, ai-chip}</b>/
+│  ├─ i18n/{zh.json, en.json, index.js}   <i># v1.2 多语言，目录先占位</i>
+│  └─ styles/theme.wxss                   <i># 深藏青×薄荷×薰衣草</i>
+├─ <b>cloudfunctions/</b>
+│  ├─ {identify, today, report, user, ops}/
+│  └─ _shared/{<b>brain.js</b>, nutrition.js, rules.js, forbidden.js, db.js, meal_ops.js}   <i># 大脑适配与规则层公用；meal_ops=删餐写操作</i>
+├─ <b>scripts/</b>                        <i># 数据资产流水线，本地 Python</i>
+│  ├─ import_foods.py      <i># Sanotsu 成分表 1677 → foods（含抽查比对）</i>
+│  ├─ import_dishes.py     <i># foodwake 1643 → dishes 草稿 → 人工筛 top 300–500</i>
+│  ├─ build_portions.py    <i># 「一份」基准表（碗径/筷长参照）</i>
+│  ├─ build_solar.py       <i># 24 节气 × 气候区 → kb_solar</i>
+│  └─ import_corpus.py     <i># 食养指南 6 部 + 语料 52 条 → kb_corpus（五字段缺一不收）</i>
+├─ <b>tests/</b>                          <i># 规则层单测：R-001~006 复算、禁词扫描</i>
+└─ docs/                                 <i># 本图 + 产品设计 v0.4</i>
+      </pre>
+</section>
+
+<!-- ================= 03 数据模型 ================= -->
+<section class="sec" id="db">
+  <div class="sec-head"><span class="eyebrow">03 · DATA MODEL</span><h2>集合与安全规则</h2>
+    <p>私有数据仅创建者可读写；公共内容全员可读；营养快照冻结入库时刻</p></div>
+  <table class="tb">
+    <tr><th>集合</th><th>关键字段</th><th>安全规则</th><th>施工注记</th></tr>
+    <tr><td><code>users</code></td>
+        <td>_openid · targets{kcal} · city · lang · consent{privacy_v, ai_v, sensitive_v?} · constitution? · health_tags? · cycle?</td>
+        <td class="ok">仅创建者读写</td>
+        <td>敏感字段（constitution/health_tags/cycle）只在 sensitive_v 同意后写入，一键清除即整字段删除</td></tr>
+    <tr><td><code>meals</code></td>
+        <td>_openid · ts(本地时刻) · tz_offset · meal_type · source{photo|manual} · status{ok|待补|待核实} · photo_exp(48h) · thumb_fileID · ai_meta</td>
+        <td class="ok">仅创建者读写</td>
+        <td>索引 (_openid, ts)；计数未知保留 null，<b>不显示 0</b></td></tr>
+    <tr><td><code>meal_items</code></td>
+        <td>_openid · meal_id · dish · portion_tier{半份|一份|两份} · grams_est · nutrients{快照} · verified · corrected_from</td>
+        <td class="ok">仅创建者读写</td>
+        <td>营养按入库时刻的 foods/dishes 快照冻结，后改库不影响历史（v0.4 §04）</td></tr>
+    <tr><td><code>reports</code></td>
+        <td>_openid · kind{week|month|quarter|year|all} · period · metrics · ai_text · ai_meta</td>
+        <td class="ok">仅创建者读写</td>
+        <td>规则层随时可重算复算；ai_text 仅是表达层</td></tr>
+    <tr><td><code>foods</code></td>
+        <td>code · name · name_en? · per100g{energy,protein,fat,cho,fiber,na,…}</td>
+        <td>全员读 · 管理写</td>
+        <td>Sanotsu 增强版 1677 条；抽查 30 条对官方平台，错则记录并回修</td></tr>
+    <tr><td><code>dishes</code></td>
+        <td>dish · recipe[{food_code, grams_per_份}] · gi? · tags</td>
+        <td>全员读 · 管理写</td>
+        <td>foodwake 1643 条做草稿，人工筛出常见 top 300–500 落地；未覆盖菜走 AI 估+标「待核实」</td></tr>
+    <tr><td><code>portions</code></td>
+        <td>dish_class · grams · ref（碗径/筷长/盘径参照）</td>
+        <td>全员读 · 管理写</td>
+        <td>「一份」基准，档位制的锚点（v0.4 §05±）</td></tr>
+    <tr><td><code>kb_solar</code></td>
+        <td>term · climate_zone · entry_ids[]</td>
+        <td>全员读</td>
+        <td>只是索引 → 指向 kb_corpus，自己不编建议</td></tr>
+    <tr><td><code>kb_corpus</code></td>
+        <td>id · content · source · category · tags</td>
+        <td>全员读</td>
+        <td>五字段缺一不收；来源=食养指南 6 部 + 语料 52 条；出处必标</td></tr>
+    <tr><td><code>kb_safety</code></td>
+        <td>item · level{A|C} · source</td>
+        <td>全员读</td>
+        <td>命中即亮警告，优先级高于一切建议</td></tr>
+    <tr><td><code>config</code></td>
+        <td>brains{active, providers{glm_flash, glm_46v, qwen_vl}}</td>
+        <td class="no">仅云函数可读写</td>
+        <td>大脑切换开关；密钥放云函数环境变量，不进库</td></tr>
+  </table>
+</section>
+
+<!-- ================= 04 云函数 ================= -->
+<section class="sec" id="fn">
+  <div class="sec-head"><span class="eyebrow">04 · CLOUD FUNCTIONS</span><h2>云函数 ×5 · 接口契约</h2>
+    <p>输入输出即合同；错误码先行；每个函数都有降级路径</p></div>
+  <div class="grid g2">
+    <div class="card"><span class="ico">📸</span><h3><code>identify</code> · 识别一餐</h3>
+      <div class="chips"><span class="chip">IN {fileID, tz_offset}</span><span class="chip">OUT {ok, meal_id, items[], warnings[], degraded}</span></div>
+      <p class="mini" style="margin-top:.5rem">流程：云存储取图（前端已压缩）→ brain.identify → 命中 kb_safety 则挂警告 → 查 dishes/foods 算营养快照 → 写 meals+meal_items → 返回。<br>
+      超时：函数 30s / 模型 20s，重试 1 次。失败 = <code>degraded:true</code> + meals.status=待补 → 前端转手动选菜，<b>照片不丢、记录不丢</b>。<br>
+      低置信菜品 items[].confidence &lt; 阈值 → status=待核实（黄标进编辑弹层，不静默入库）。</p></div>
+    <div class="card"><span class="ico">☀️</span><h3><code>today</code> · 今日页聚合 + 删餐</h3>
+      <div class="chips"><span class="chip">IN {date?}</span><span class="chip">IN {action:'delete_meal', meal_id}</span><span class="chip">OUT {meals[], sum, trend, solar_card, alerts[]}</span><span class="chip">OUT {items_removed, files_removed}</span></div>
+      <p class="mini" style="margin-top:.5rem">当日聚合 + 时令卡（kb_solar × users.city）+ 叠层卡与提醒（规则层）。聚合纯读无 LLM；<b>delete_meal</b>（2026-10-17 用户需求：照片要能删）= 唯一写动作：assertOwner 只删本人的 → 删 meal_items → 删 meals → 云存储原图+缩略图即时删（失败不回滚）→ 当日缓存失效。缓存 5 分钟。识别进行中返回骨架占位（照片+默认一份档）。</p></div>
+    <div class="card"><span class="ico">📊</span><h3><code>report</code> · 周期报告</h3>
+      <div class="chips"><span class="chip">IN {kind, index}</span><span class="chip">OUT {metrics, breakdown, ai_text|template_text, err_note}</span></div>
+      <p class="mini" style="margin-top:.5rem">两段式：<b>规则层</b>（R-001~006，每个数字可回溯到餐，纯本地计算）+ <b>表达层</b>（brain.compose，禁词门必过 + AI 双标识；LLM 失败 → 模板文案顶上，报告照出）。结果落 reports 缓存，改数据自动失效重算。</p></div>
+    <div class="card"><span class="ico">👤</span><h3><code>user</code> · 账号与设置</h3>
+      <div class="chips"><span class="chip">首启三件事</span><span class="chip">档位/城市/语言</span><span class="chip">敏感单独同意</span><span class="chip">注销级联删</span></div>
+      <p class="mini" style="margin-top:.5rem">首启 = 同意书（privacy_v）+ 三问定档位 + 手选城市，全部可跳过后补。体质与健康关注（v1.3）单开 sensitive_v 同意门。注销 = 删 users/meals/meal_items/reports + 存储文件，幂等可重发。</p></div>
+    <div class="card"><span class="ico">🧹</span><h3><code>ops</code> · 运维定时器</h3>
+      <div class="chips"><span class="chip">每小时：原图清理</span><span class="chip">每日：报告预生成</span><span class="chip">按需：导出</span></div>
+      <p class="mini" style="margin-top:.5rem">定时触发器扫描 photo_exp &lt; now 的 meals → 删云存储原图，留缩略图，写清理日志（可审计「48h 销毁」承诺）。导出 = 全量 JSON/CSV 落云存储临时链接，24h 过期。</p></div>
+  </div>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip w">所有函数统一错误码：E_AUTH / E_INPUT / E_BRAIN / E_DB / E_INTERNAL，前端按码分流雨天界面</span>
+    <span class="chip">函数自身开销预算 p95 &lt; 1s（模型耗时另计，见 §性能门）</span>
+  </div>
+</section>
+
+<!-- ================= 05 大脑 ================= -->
+<section class="sec" id="brain">
+  <div class="sec-head"><span class="eyebrow">05 · BRAIN ADAPTER</span><h2>大脑适配层</h2>
+    <p>可插拔的唯一定义：换模型 = 改一条配置，其余代码零改动</p></div>
+  <div class="grid g3">
+    <div class="card"><span class="ico">🔌</span><h3>provider 表</h3>
+      <table class="tb" style="box-shadow:none;font-size:.8rem">
+        <tr><th>槽位</th><th>模型</th><th>用途</th></tr>
+        <tr><td class="ok">active</td><td>glm-4v-flash</td><td>识别 + 表达 · 免费</td></tr>
+        <tr><td>升级位</td><td>glm-4.6v</td><td>识别精度升级</td></tr>
+        <tr><td>升级位</td><td>qwen-vl</td><td>横评替换</td></tr>
+      </table>
+      <p class="foot-note">密钥=云函数环境变量；切换=config.brains.active</p></div>
+    <div class="card"><span class="ico">📜</span><h3>识别契约</h3>
+      <p class="mini">prompt 要求 <b>strict JSON</b>：[{dish, grams_est, confidence}]。<br>输出修复链：剥 markdown 围栏 → JSON.parse → schema 校验失败带错误重问 1 次 → 仍失败走降级。<br>prompt 内置参照物提示（碗径/筷长/盘径先验，v0.4 §05±）。</p></div>
+    <div class="card"><span class="ico">🏷</span><h3>双标识 · 降级链</h3>
+      <p class="mini">显式 = 界面 ai-chip「AI 生成」；隐式 = ai_meta{provider, model, req_id, ts} 入库、随导出带出。<br>降级链：识别失败 → 手动选菜；表达失败 → 模板文案。<b>任何降级都在界面上说人话，不静默</b>。</p></div>
+  </div>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip w">M0 勘探（半天）：20 张真实餐照 × 3 轮 → 延迟 p50/p95、JSON 一次成功率、限额与 QPS、断流重试 —— 出勘探报告前，一切性能门标「未测」</span>
+  </div>
+</section>
+
+<!-- ================= 06 前端 ================= -->
+<section class="sec" id="fe">
+  <div class="sec-head"><span class="eyebrow">06 · FRONTEND</span><h2>页面与组件</h2>
+    <p>四页一弹层，视觉走 v0.4 原型（深藏青×薄荷×薰衣草），不另起炉灶</p></div>
+  <table class="tb">
+    <tr><th>单元</th><th>职责</th><th>关键交互与状态</th></tr>
+    <tr><td><code>pages/today</code></td><td>时间轴 + 叠层卡（热量/节奏/时令/行动）</td>
+        <td>拍照主按钮 = 一次快门 ≤3 秒；<b>卡片骨架先上</b>（照片+默认一份档，不等识别），识别结果异步填充；低置信黄标待核实</td></tr>
+    <tr><td><code>pages/history</code></td><td>月 / 年双视图 · 跨年跳转</td>
+        <td>绿点=有记录，橙点=折盐超标；按月分页加载，长列表虚拟化</td></tr>
+    <tr><td><code>pages/report</code></td><td>周 / 月 / 季 / 年 / 全部</td>
+        <td>数据驱动渲染（照 v0.4 原型 WD/MD/QD/YD 模式）；左右箭头到边界置灰；每份报告尾部必有免责微字条</td></tr>
+    <tr><td><code>pages/me</code></td><td>档位 / 城市 / 语言 / 体质与关注 / 隐私与数据</td>
+        <td>导出与删除一等公民入口；注销二次确认；敏感设置入口挂「单独同意」门</td></tr>
+    <tr><td><code>components/edit-sheet</code></td><td>事后编辑弹层</td>
+        <td>纠错 / 调份量（半份·一份·两份+参照物提示）/ 手工补充；「有但不嚷嚷」——入口不缺省显示</td></tr>
+    <tr><td><code>components/disclaimer-foot</code></td><td>免责微字条（证券式）</td>
+        <td>位置固定 · 每份报告必有 · ≥10px 可读可点 ⓘ 展开完整版</td></tr>
+    <tr><td><code>components/consent-flow</code></td><td>同意流</td>
+        <td>两段式：一般隐私（首启）+ 敏感信息（体质/生理期，用前单弹，可撤回可清除）</td></tr>
+    <tr><td><code>components/kb-card</code></td><td>知识卡</td>
+        <td>出处必标（指南条款 / 语料条目 / 节气索引）；无匹配条目时整卡隐藏不占位</td></tr>
+    <tr><td><code>components/ai-chip</code></td><td>AI 显式标识</td>
+        <td>所有 AI 参与内容旁常驻；点击说明模型与标识办法依据</td></tr>
+  </table>
+</section>
+
+<!-- ================= 07 数据资产 ================= -->
+<section class="sec" id="asset">
+  <div class="sec-head"><span class="eyebrow">07 · DATA ASSETS</span><h2>数据资产施工</h2>
+    <p>六条流水线，条条有验收——数据是这产品的半条命</p></div>
+  <div class="grid g3">
+    <div class="card"><span class="ico">🥗</span><h3>foods · 成分表</h3>
+      <p class="mini">Sanotsu 增强版 1677 条（含 GI 与 74% 英文名）→ import_foods.py。<br><b>验收</b>：随机抽 30 条对官方查询平台，差异记录回修；数值保真不四舍五入。</p></div>
+    <div class="card"><span class="ico">🍜</span><h3>dishes · 菜品映射</h3>
+      <p class="mini">foodwake 1643 条做草稿 → 筛常见 top 300–500 → 每道菜=食材配方+克重。<br><b>M0 实勘</b>：该源实为食材表，关键词仅命中 57 道候选——300–500 凑不满，<b>换源或扩词表待 M1 拍板</b>（备选：菜谱数据集 / 自建 + AI 配方生成）。<br><b>验收</b>：您抽查 30 道，错 1 修 1；未覆盖菜走 AI 估+待核实。</p></div>
+    <div class="card"><span class="ico">🍚</span><h3>portions · 一份基准</h3>
+      <p class="mini">每类菜定「一份」克重与参照物（碗径/筷长）。<br><b>验收</b>：档位三档覆盖 90% 常见场景；参照物提示能被普通人看懂。</p></div>
+    <div class="card"><span class="ico">🍂</span><h3>kb_solar · 节气映射</h3>
+      <p class="mini">24 节气 × 气候区 → 语料条目 id，只做索引。<br><b>验收</b>：每格至少 1 条可指向，无则留空不硬凑。</p></div>
+    <div class="card"><span class="ico">📚</span><h3>kb_corpus · 语料入库</h3>
+      <p class="mini">卫健委食养指南 6 部提炼 + 原语料 52 条，五字段缺一不收。<br><b>验收</b>：出处 100% 可回溯到指南页码/条目；敏感表述过禁词门。</p></div>
+    <div class="card"><span class="ico">⚠️</span><h3>kb_safety · 安全库</h3>
+      <p class="mini">药食同源 A 级 / 药典警示 / CDR 快讯。<br><b>验收</b>：命中测试集 0 漏报——安全库漏一个比建议少十条严重。</p></div>
+  </div>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip w">授权线：Sanotsu 与 foodwake 均为社区数据，体验版（个人研究）期内可用；正式商用前买书比对录入或谈授权——上线解冻前的硬性事项</span>
+  </div>
+</section>
+
+<!-- ================= 08 合规施工 ================= -->
+<section class="sec" id="comp">
+  <div class="sec-head"><span class="eyebrow">08 · COMPLIANCE BUILD</span><h2>合规施工项</h2>
+    <p>合规是代码不是口号——每条承诺都有一个组件或函数对应</p></div>
+  <div class="grid g4">
+    <div class="card"><span class="ico">✍️</span><h3>隐私政策文案</h3>
+      <p class="mini">条款清单：收集什么（照片/菜名/份量/城市/可选敏感）/ 为什么 / 存多久（原图 48h）/ 第三方（仅模型接口，不留存）/ 权利（导出·删除·撤回·注销）。<b>初稿我写，您终审</b>。</p></div>
+    <div class="card"><span class="ico">🔐</span><h3>单独同意门</h3>
+      <p class="mini">敏感信息（体质/生理期/健康关注）独立弹层：用途说明+单独「同意」按钮，不与一般隐私捆绑；撤回=一键清除字段。</p></div>
+    <div class="card"><span class="ico">🏷</span><h3>双标识实现</h3>
+      <p class="mini">显式=ai-chip 组件；隐式=ai_meta 元数据写入每条 AI 参与记录（GB 45438-2025 口径）。</p></div>
+    <div class="card"><span class="ico">🧾</span><h3>免责三层</h3>
+      <p class="mini">微字条（每份报告必有）+ 随文标注（传统食养参考）+ ⓘ 完整版——组件化，一处改处处改。</p></div>
+  </div>
+</section>
+
+<!-- ================= 09 雨天 ================= -->
+<section class="sec" id="rain">
+  <div class="sec-head"><span class="eyebrow">09 · RAIN PATHS</span><h2>七态 · 雨天矩阵</h2>
+    <p>商用的最低门槛：失败也要体面，未知不许装成 0</p></div>
+  <table class="tb">
+    <tr><th>场景 ＼ 状态</th><th>加载</th><th>空</th><th>不可用/失败</th><th>待核实</th><th>无权限</th></tr>
+    <tr><td><b>拍照识别</b></td><td>骨架卡「识别中」（照片已上，可先关屏）</td><td>—</td><td>降级手动选菜，照片保留 status=待补</td><td>低置信黄标，进编辑弹层确认</td><td>相机权限被拒 → 指引去设置，可手记录</td></tr>
+    <tr><td><b>今日页</b></td><td>骨架屏</td><td>新手引导卡（非空白屏）</td><td>展示本地缓存并注明「离线，截至 xx:xx」</td><td>—</td><td>—</td></tr>
+    <tr><td><b>报告</b></td><td>生成进度提示</td><td>「记录满 7 天出首份周报」+距今天数</td><td>表达层失败 → 模板文案照出（标注降级）</td><td>部分餐待核实时，指标旁注「含未核实 n 餐」</td><td>—</td></tr>
+    <tr><td><b>知识卡</b></td><td>骨架</td><td>无匹配条目 → 整卡隐藏不占位</td><td>藏卡（知识是加分项不是依赖项）</td><td>出处缺失的条目根本不上线</td><td>—</td></tr>
+    <tr><td><b>导出/删除</b></td><td>进度条</td><td>「还没有可导出的记录」</td><td>断点重试幂等，绝不产生重复记录</td><td>—</td><td>仅本人数据，天然隔离</td></tr>
+  </table>
+  <p class="foot-note">「过期」「部分」两态融入各场景：过期=报告缓存失效重算提示；部分=识别只回部分菜品先入库其余待补。计数未知一律显示「—」，<b>不显示 0</b>。</p>
+</section>
+
+<!-- ================= 10 性能门 ================= -->
+<section class="sec" id="perf">
+  <div class="sec-head"><span class="eyebrow">10 · PERFORMANCE GATES</span><h2>性能门与观测</h2>
+    <p>先定口径再定数字；未测必须标「未测」</p></div>
+  <table class="tb">
+    <tr><th>指标</th><th>口径（先说清楚测什么）</th><th>门</th><th>现状</th></tr>
+    <tr><td>拍照 → 卡片可编辑</td><td>照片上传成功 → 卡片骨架出现（照片+默认一份档，不等识别结果）</td><td>p95 &lt; 2s</td><td class="no">未测</td></tr>
+    <tr><td>识别结果填充</td><td>骨架出现 → 菜品清单回填（含模型耗时）</td><td>p95 ≤ 10s，勘探后收紧</td><td class="ok">模型侧已测：真图 60/60 成功，p95=4.6s（勘探 2026-10-17）✓；端到端待部署后测</td></tr>
+    <tr><td>云函数自身开销</td><td>函数入口 → 返回（剔除模型外部调用）</td><td>p95 &lt; 1s</td><td class="no">未测</td></tr>
+    <tr><td>今日页冷启动</td><td>杀进程 → 首屏数据可见</td><td>p95 &lt; 1.5s</td><td class="no">未测</td></tr>
+    <tr><td>报告生成 / 命中缓存</td><td>点开周期 → 报告可读</td><td>生成 p95 &lt; 3s；缓存命中 &lt; 300ms</td><td class="no">未测</td></tr>
+  </table>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip">观测：云函数日志 + metrics 打点 {fn, phase, ms, ok} 入库，M1 起每周跑一次分位数</span>
+    <span class="chip w">口径修订记录：设计 v0.4「拍照→可编辑 p95&lt;2s」在施工图细化为「骨架出现」口径，识别另设 ≤10s 门——这是口径细化，不是放松目标</span>
+  </div>
+</section>
+
+<!-- ================= 11 里程碑 ================= -->
+<section class="sec" id="mile">
+  <div class="sec-head"><span class="eyebrow">11 · MILESTONES</span><h2>里程碑 · 依赖排序</h2>
+    <p>不排日期，只排顺序；每步可独立验收，验不过不进下一步</p></div>
+  <div class="grid g3">
+    <div class="card ms"><span class="ver">M0</span>地基与勘探 <span class="chip g" style="font-size:.7rem">施工中 2026-10-17</span>
+      <p class="mini" style="margin:.25rem 0 0">仓库 ✓ · 5 云函数+共享层 ✓（<b>53 单测全绿</b>）· 前端骨架 ✓ · 数据流水线 7 脚本全跑通 ✓（foods 1677/1677 · dishes 草稿 1643 · portions 41 · 节气 120 格·霜降 2026-10-23 已核 · 语料起步 3 条）· AppID 已到手 ✓（wxfdfebe0e999bfce6，旧号复用）· TCB 环境（开发者工具内开云开发，待环境 ID）· <b>正式勘探 ✓</b>（2026-10-17，20 真图 × 3 轮 = 60/60 成功，0 错误；p50=2.4s / p95=4.6s；首解析 0% / 剥围栏后 100%——修复链必要性实证；质量抽查 5 张：包子/粥/牛肉面准确，复杂餐盘 5 项拆分且置信分层合理，牛肉饼 0.6 正落「待核实」阈值）· 删餐功能 ✓（today.delete_meal：照片+记录+子项+缓存一条龙，6 条单测）</p>
+      <p class="ok2"><b>验收</b> 单测 53/53 ✓ · 全部 dist JSON 校验过 ✓ · 30 条抽查清单已生成（data/dist/foods_sample30.json）待人工对官方平台 · 勘探报告 ✓（data/dist/probe_report.md）</p></div>
+    <div class="card ms"><span class="ver">M1</span>记录闭环 <span class="chip" style="font-size:.7rem">=v0.1</span>
+      <p class="mini" style="margin:.25rem 0 0">拍照→识别→时间轴→编辑弹层→48h 清理定时器 · <b>删餐（含照片）后端+前端已施工 ✓（2026-10-17）</b></p>
+      <p class="ok2"><b>验收</b> 连续 7 天每餐 = 按一次快门 ≤3 秒 · 原图销毁有日志</p></div>
+    <div class="card ms"><span class="ver">M2</span>周小结 <span class="chip" style="font-size:.7rem">=v0.2</span>
+      <p class="mini" style="margin:.25rem 0 0">规则层 R-001~006 · 纯规则无 LLM · 误差披露</p>
+      <p class="ok2"><b>验收</b> 每个数字可回溯到餐 · 单测覆盖规则层</p></div>
+    <div class="card ms"><span class="ver">M3</span>月报+表达层 <span class="chip" style="font-size:.7rem">=v0.3</span>
+      <p class="mini" style="margin:.25rem 0 0">brain.compose · 禁词门 · 双标识 · 分享卡片</p>
+      <p class="ok2"><b>验收</b> 禁词扫描 0 漏过 · LLM 失败时模板文案照出</p></div>
+    <div class="card ms"><span class="ver">M4</span>知识层 <span class="chip" style="font-size:.7rem">=v1.1</span>
+      <p class="mini" style="margin:.25rem 0 0">时令卡 · 语料入库（食养指南 6 部+52 条）· 安全库警告 · 城市手选</p>
+      <p class="ok2"><b>验收</b> 传统内容 100% 带出处 · 安全库命中测试 0 漏报</p></div>
+    <div class="card ms"><span class="ver">M5</span>体验版发布
+      <p class="mini" style="margin:.25rem 0 0">上传体验版 · 拉 15 体验成员 · 家人灰度</p>
+      <p class="ok2"><b>验收</b> 家人 3 人连用 7 天无阻断性 bug · 每人数据互相隔离抽查通过</p></div>
+    <div class="card ms"><span class="ver">M6</span>体验版长期运营窗口
+      <p class="mini" style="margin:.25rem 0 0">多语言 v1.2（zh+en+守卫测试）→ 因人制宜 v1.3（GB/T 46939—2025 体质自评+提醒个性化）→ 周报推送（订阅攒授权）</p>
+      <p class="ok2"><b>验收</b> 按各版本卡验收 · 同时攒真实记录与误差数据</p></div>
+    <div class="card ms"><span class="ver">M↑</span>正式上线 <span class="chip" style="font-size:.7rem">=v1.0 · 外部解冻</span>
+      <p class="mini" style="margin:.25rem 0 0">个体户注册 → 小程序备案 → 深度合成类目 → 双标识核验 → 审核提审</p>
+      <p class="ok2"><b>验收</b> 微信审核通过 · 授权线三件套（备案合同/算法备案号/授权书）齐</p></div>
+    <div class="card ms"><span class="ver">M!</span>商用前清单
+      <p class="mini" style="margin:.25rem 0 0">数据授权线（买书比对或谈授权）· 隐私政策终稿 · 单价成本表（按用户/月）</p>
+      <p class="ok2"><b>验收</b> 您签字，才对外</p></div>
+  </div>
+</section>
+
+<!-- ================= 12 风险 ================= -->
+<section class="sec" id="risk">
+  <div class="sec-head"><span class="eyebrow">12 · RISKS</span><h2>风险登记</h2>
+    <p>已知风险先上桌，各配一条缓解</p></div>
+  <table class="tb">
+    <tr><th>风险</th><th>影响</th><th>缓解</th></tr>
+    <tr><td>GLM-4V-Flash 限额/QPS 未知</td><td>高峰识别排队或拒绝</td><td>M0 半天勘探量出来；攒额度策略（错峰、失败退避）；超限即切升级位（可插拔就是为这天）</td></tr>
+    <tr><td>模型 JSON 输出不稳定</td><td>识别解析失败率偏高</td><td>修复链（剥围栏/校验/重问 1 次）+ 失败率打点；持续 &gt;5% 换模型</td></tr>
+    <tr><td>份量估计误差大</td><td>热量数字失真</td><td>档位制+参照物先验；校对飞轮（每次改份量=校准数据）；报告披露误差带（v0.4 §05±）</td></tr>
+    <tr><td>社区数据授权线</td><td>商用合规瑕疵</td><td>体验版期（个人研究）内用；M! 商用前买书比对录入或谈授权——已在里程碑挂账</td></tr>
+    <tr><td>体验版运营越界</td><td>平台处置风险</td><td>红线写死：不公开撒码、仅 15 名体验成员、不收费</td></tr>
+    <tr><td>单人施工节奏</td><td>烂尾风险</td><td>里程碑小步可验收；每步产物（代码+测试+日志）落仓库，随时可停可续</td></tr>
+  </table>
+</section>
+
+<!-- ================= 13 追踪矩阵 ================= -->
+<section class="sec" id="req">
+  <div class="sec-head"><span class="eyebrow">13 · TRACEABILITY</span><h2>需求追踪矩阵</h2>
+    <p>一行一档：需求 → 设计 → 模块 → 验收；改需求先改矩阵</p></div>
+  <table class="tb">
+    <tr><th>ID</th><th>需求</th><th>设计（v0.4）</th><th>施工模块</th><th>验收口径</th><th>状态</th></tr>
+    <tr><td>R01</td><td>拍照零追问</td><td>§01/§02</td><td>today + identify</td><td>连 7 天每餐 ≤3s</td><td class="no">待施</td></tr>
+    <tr><td>R02</td><td>默认份量「一份」</td><td>§05±</td><td>portions + edit-sheet</td><td>档位三档覆盖 90% 场景</td><td class="no">待施</td></tr>
+    <tr><td>R03</td><td>事后编辑弹层</td><td>§02</td><td>edit-sheet</td><td>纠错/档位/补充三入口可用</td><td class="no">待施</td></tr>
+    <tr><td>R04</td><td>原图 48h 销毁</td><td>§03/§06</td><td>ops + photo_exp</td><td>清理日志可审计</td><td class="no">待施</td></tr>
+    <tr><td>R05</td><td>营养快照冻结</td><td>§04</td><td>meal_items.nutrients</td><td>改 foods 后历史记录不变</td><td class="no">待施</td></tr>
+    <tr><td>R06</td><td>周报数字可复算</td><td>§05</td><td>report 规则层 + tests</td><td>单测全绿</td><td class="no">待施</td></tr>
+    <tr><td>R07</td><td>免责三层常驻</td><td>§06</td><td>disclaimer-foot</td><td>每份报告必有 · ≥10px 可点</td><td class="no">待施</td></tr>
+    <tr><td>R08</td><td>AI 双标识</td><td>§06</td><td>ai-chip + ai_meta</td><td>AI 内容 100% 带显式+隐式</td><td class="no">待施</td></tr>
+    <tr><td>R09</td><td>免登录·数据隔离</td><td>§04</td><td>user + 安全规则</td><td>仅创建者读写抽查通过</td><td class="no">待施</td></tr>
+    <tr><td>R10</td><td>导出/删除一等公民</td><td>§06</td><td>ops + pages/me</td><td>导出幂等 · 注销级联删净</td><td class="no">待施</td></tr>
+    <tr><td>R11</td><td>时令卡带出处</td><td>§05+</td><td>kb-card + kb_solar</td><td>传统内容出处 100%</td><td class="no">待施</td></tr>
+    <tr><td>R12</td><td>禁词门</td><td>§06</td><td>forbidden.js</td><td>扫描 0 漏过（含养生话术）</td><td class="no">待施</td></tr>
+    <tr><td>R13</td><td>误差披露</td><td>§05±</td><td>report err_note</td><td>周报起每份带误差说明</td><td class="no">待施</td></tr>
+    <tr><td>R14</td><td>大脑可插拔</td><td>§03</td><td>brain.js + config</td><td>切模型零代码改动</td><td class="no">待施</td></tr>
+    <tr><td>R15</td><td>多语言 zh+en</td><td>§06++</td><td>i18n/ + 守卫测试</td><td>四重守卫 0 红 · 缺翻译回落中文</td><td class="no">待施（M6）</td></tr>
+    <tr><td>R16</td><td>因人制宜·敏感单独同意</td><td>§05+/§06</td><td>user + consent-flow</td><td>清除体质立即回退默认</td><td class="no">待施（M6）</td></tr>
+    <tr><td>R17</td><td>周报推送（攒授权）</td><td>§08</td><td>订阅消息 + ops</td><td>攒 1 授权发 1 条，不超发</td><td class="no">待施（M6）</td></tr>
+    <tr><td>R18</td><td>计数未知不显示 0</td><td>§06+ 七态</td><td>全局约定</td><td>未知字段抽查无「0 假装知道」</td><td class="no">待施</td></tr>
+  </table>
+</section>
+
+<!-- ================= 14 开工 ================= -->
+<section class="sec" id="start">
+  <div class="sec-head"><span class="eyebrow">14 · KICKOFF</span><h2>开工清单</h2>
+    <p>您三件五分钟的事，我一份 M0 清单——互不阻塞</p></div>
+  <div class="grid g2">
+    <div class="card"><span class="ico">🙋‍♀️</span><h3>您侧（各 5 分钟）</h3>
+      <p class="mini" style="line-height:2">1️⃣ 注册小程序（<b>个人主体</b>）：未占用邮箱 + 身份证 + 手机号<br>
+      2️⃣ 注册智谱开放平台 → 建 API Key（GLM-4V-Flash 免费）<br>
+      3️⃣ 电脑装「微信开发者工具」<br>
+      <span class="foot-note">三件事随时办，办好把小程序 AppID 和智谱 Key 给我（Key 只进云函数环境变量，不进代码不进库）</span></p></div>
+    <div class="card"><span class="ico">🧑‍💻</span><h3>我侧 · M0 第一天</h3>
+      <p class="mini" style="line-height:2">1. git 仓库初始化（目录照 §02）<br>
+      2. TCB 环境 + 5 云函数空壳 + 安全规则草稿<br>
+      3. import_foods.py 跑通，foods 1677 入库 + 抽查 30 条<br>
+      4. 勘探脚本：20 张真实餐照 × 3 轮打 GLM-4V-Flash，出勘探报告<br>
+      <span class="foot-note">勘探用的餐照需要真实样本——就是您今天午饭拍一张这种水平即可</span></p></div>
+  </div>
+  <div class="done" style="margin-top:1rem">
+    <b>修订日志</b>　v1.0（2026-10-17）初版：架构/数据/函数/前端/数据资产/合规/雨天/性能门/里程碑/风险/追踪矩阵/开工清单。<br>
+    口径细化记录：性能门「拍照→可编辑 p95&lt;2s」细化为骨架出现口径，识别另设 ≤10s 门（勘探后收紧）——细化非变更。<br>
+      v1.1（2026-10-17）当日修订：①AppID 到手（旧号复用）记入 M0；②正式勘探完成：60/60 成功、p95=4.6s、围栏 100%（性能门「识别填充」模型侧转已测）；③新增 today.delete_meal 契约与 _shared/meal_ops.js（用户需求：照片要能删），单测 47→53。<br>
+      勘探遗留：识别质量为 5 张人工抽查（肉眼判对），系统性准确度基线（≥100 张标注集）未建——M1 观测期顺带积累。
+  </div>
+  <p class="foot-note" style="text-align:center;margin-top:3rem">
+    小食光 · 施工图 v1.1 · 2026-10-17 · 单文件自包含 · 上游 <a href="product-design-v0.4.html" style="color:var(--gdeep)">product-design-v0.4.html</a> · 纪律：出处 / 边界 / 不装</p>
+</section>
+
+</body>
+</html>

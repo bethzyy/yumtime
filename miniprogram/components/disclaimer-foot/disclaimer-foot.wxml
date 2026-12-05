@@ -1,0 +1,3 @@
+<view class="rfoot {{align === 'left' ? 'left' : ''}}">
+  {{short}}<text class="di" catchtap="onTapInfo"> ⓘ</text>
+</view>

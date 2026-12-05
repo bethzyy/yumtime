@@ -1,0 +1,29 @@
+<view class="page">
+  <!-- 国家头卡：国名 + 记录者数 -->
+  <view class="hcard">
+    <view class="top">{{name}}</view>
+    <view class="small">{{usersText}}</view>
+  </view>
+
+  <!-- TOP 菜聚合 -->
+  <view class="groupl">{{topTitle}}</view>
+  <view class="fcard" wx:if="{{foods.length}}">
+    <view class="frow" wx:for="{{foods}}" wx:key="name">
+      <text class="fn">{{index + 1}}. {{item.name}}</text>
+      <text class="fc">×{{item.count}}</text>
+    </view>
+  </view>
+
+  <!-- 文化小注（人工编审 · 条条挂出处；reviewed=false 如实标「草稿·待复核」） -->
+  <view class="groupl">{{noteTitle}}</view>
+  <block wx:if="{{notes.length}}">
+    <view class="ncard" wx:for="{{notes}}" wx:key="dish">
+      <view class="nt">{{item.dish}}</view>
+      <view class="nx">{{item.text}}</view>
+      <view class="src">{{srcT}} {{item.src}}<text wx:if="{{item.draft}}" class="draft"> · {{draftT}}</text></view>
+    </view>
+  </block>
+
+  <!-- 零值态（<50 位记录者或聚合未生成：不假装有数据） -->
+  <view wx:if="{{empty}}" class="rfoot l">{{emptyT}}</view>
+</view>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小食光 Yumtime · 产品设计 v0.7 · 轻松全球篇</title>
+<style>
+:root{--bg:#F3F0FB;--card:#fff;--ink:#1F2A44;--sub:#5B6580;--mint:#6FD3B0;--mintd:#1E8F6E;--peach:#FFD9C2;--butter:#FFF0B8;--line:#DDD7EE;--sky:#D9ECFF}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171A2B;--card:#222742;--ink:#ECEFFA;--sub:#A5ADC8;--mintd:#6FD3B0;--peach:#4A3A3A;--butter:#4A4630;--line:#3A4064;--sky:#26384F}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:0 20px 80px}
+header{padding:56px 0 24px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.25;margin:8px 0 12px;letter-spacing:.02em}
+h2{font-size:24px;margin:56px 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:6px 0}.sub{color:var(--sub)}
+.tag{display:inline-block;background:var(--mint);color:#0E3B2C;border-radius:99px;padding:2px 14px;font-size:14px;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}
+.c{background:var(--card);border-radius:20px;padding:18px 20px;border:1px solid var(--line)}
+.c.p{background:var(--peach)}.c.b{background:var(--butter)}.c.s{background:var(--sky)}
+.c .e{font-size:28px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--mint);color:#0E3B2C}
+.sc{overflow-x:auto;margin-top:14px;border-radius:16px}
+.old{color:var(--sub);text-decoration:line-through}
+.demo{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:16px}
+.ph{width:300px;max-width:100%;background:var(--card);border:2px solid var(--line);border-radius:32px;padding:20px 18px;min-height:330px}
+.sw{display:flex;background:var(--bg);border-radius:99px;padding:3px;margin-bottom:14px}
+.sw button{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:6px 0;border-radius:99px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--mint);color:#0E3B2C;font-weight:600}
+button:focus-visible{outline:3px solid var(--mintd);outline-offset:2px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.dots i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:3px 0 10px}.bar b{display:block;height:100%;background:var(--mintd)}
+.row{display:flex;gap:12px;margin:8px 0}
+.row>span:first-child{flex:0 0 auto}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.note{background:var(--butter);border-radius:16px;padding:12px 16px;margin-top:14px;font-size:15px}
+footer{margin-top:60px;color:var(--sub);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar b{transition:width .5s}}
+</style></head><body><div class="w">
+
+<header>
+<span class="tag">v0.7 · 轻松全球篇</span>
+<h1>好好吃饭，<br>慢慢过日子。</h1>
+<p class="sub">小食光 Yumtime 产品设计 · 在 v0.6 基础上重构 · 2026-10-25<br>一句话：拍一下，就把手机放下，剩下的交给时间。</p>
+<div class="note">📝 v0.7 不推翻 v0.6 的核心（一次快门、零追问、规则出数字、LLM 只措辞、原图 48h 销毁），改的是三件事：<b>让它真的放松</b>、<b>让全球化真的落地</b>、<b>让诚实不吓人</b>。九屏交互原型沿用 v0.6，本版用文档与一个小演示说明改动。</div>
+</header>
+
+<h2>1 · 五条让人放松的原则</h2>
+<div class="grid">
+<div class="c"><div class="e">🫧</div><h3>拍一下，就放下</h3><p class="sub">记录只占 3 秒。不弹窗、不催、不追问，拍完这顿饭就还给用户。</p></div>
+<div class="c p"><div class="e">🎨</div><h3>没有红色</h3><p class="sub">不出现「超标」「失败」「不达标」。偏多就说「今天偏咸一点点」，颜色一律温和。</p></div>
+<div class="c b"><div class="e">🙈</div><h3>数字可以藏起来</h3><p class="sub">默认「轻松模式」不显示热量。想看数字的人自己打开。</p></div>
+<div class="c s"><div class="e">🌈</div><h3>夸，不催</h3><p class="sub">只庆祝：吃了几种颜色、尝了新食物、记了第 100 碗饭。不做排行、不比较。</p></div>
+<div class="c"><div class="e">🌍</div><h3>口味很多，餐桌不同</h3><p class="sub">没有「标准吃法」。营养参考、份量、时令都跟着你所在的地方走。</p></div>
+</div>
+
+<h2>2 · 同一个首页，两种心情</h2>
+<p class="sub">点一点切换，看 v0.6 的「数字盘」怎么变成「今日餐桌」。</p>
+<div class="demo">
+<div class="ph" id="ph" aria-live="polite">
+<div class="sw" role="group" aria-label="显示模式">
+<button id="m1" aria-pressed="true">🌿 轻松模式</button><button id="m2" aria-pressed="false">📊 数字模式</button></div>
+<div id="v"></div></div>
+<div style="flex:1;min-width:240px">
+<h3>怎么设计的</h3>
+<ul>
+<li><b>轻松模式（默认）</b>：今日餐桌 = 每顿饭变成一枚小贴纸；今天的颜色 = 吃到的食物色块；只有一句话，不报数字。</li>
+<li><b>数字模式</b>：数字改成区间，盐改为三档，并显示「今天记了几餐」。覆盖不足时不下结论。</li>
+<li>首页永远只讲一件事，不并排塞热量、蛋白、盐、纤维。</li>
+<li>两种模式可随时切，切换不丢任何数据。</li></ul></div></div>
+
+<h2>3 · 好玩的小设计</h2>
+<div class="grid">
+<div class="c"><h3>🍙 小饭团 Yumi（可选吉祥物）</h3><p class="sub">只在记录成功、周日小信、里程碑时冒头，一句话，不说教。可在设置里关闭。</p></div>
+<div class="c"><h3>📖 食物贴纸簿</h3><p class="sub">v0.6 的图鉴改成贴纸。每吃一种新食物，贴一枚；当季食物有限定贴纸。没有「集齐」压力。</p></div>
+<div class="c"><h3>✉️ 周日小信</h3><p class="sub">周报改成一封短信：一个亮点、一个轻轻的小主意。没有清单，没有红字。</p></div>
+<div class="c"><h3>🏖 今天放假</h3><p class="sub">一键「今天不记录」，不算断，不提醒。旅行、聚餐、生病都值得放假。</p></div>
+<div class="c"><h3>🫖 饭前一口气（可选）</h3><p class="sub">拍照时可开启 3 秒呼吸动画，拍完说「慢慢吃」。默认关闭，不打扰。</p></div>
+<div class="c"><h3>🎉 小彩蛋</h3><p class="sub">「第 100 碗米饭」「这周吃了 6 种颜色」「第一次尝了秋葵」。只在你自己的页面出现。</p></div>
+</div>
+<h3 style="margin-top:28px">文案语气：前后对照</h3>
+<div class="sc"><table>
+<tr><th>场景</th><th>v0.6</th><th>v0.7</th></tr>
+<tr><td>盐偏多</td><td class="old">盐连续 4 天超 5g</td><td>这几天口味偏重一点，周末来碗清淡的汤？</td></tr>
+<tr><td>晚进食</td><td class="old">晚 8 点后进食 14 次</td><td>（删除。不评判进食时间）</td></tr>
+<tr><td>打卡</td><td class="old">第 421 天（断签不清零）</td><td>已经一起吃过 1,622 餐啦</td></tr>
+<tr><td>蔬菜</td><td class="old">蔬果仅 2/7 天达标</td><td>这周蔬菜出场 4 天，比上周多 2 天 🥬</td></tr>
+<tr><td>漏记</td><td class="old">只有拍了的才被统计</td><td>今天记了 2 餐，其余的就当是秘密吧</td></tr>
+</table></div>
+
+<h2>4 · 真正的全球化</h2>
+<p class="sub">v0.6 的底座（微信小程序、腾讯云、中国食物成分表、PIPL）实际面向中国。v0.7 先定顺序，再改架构。</p>
+<div class="grid">
+<div class="c"><h3>阶段 G0：华人与中英用户</h3><p class="sub">微信小程序，中文＋英文。验证核心体验。</p></div>
+<div class="c"><h3>阶段 G1：真正全球</h3><p class="sub">PWA 或原生 App，独立于微信。数据按地区存放。</p></div>
+</div>
+<h3 style="margin-top:22px">区域 Profile：换地区，不换产品</h3>
+<div class="sc"><table>
+<tr><th>层</th><th>v0.6</th><th>v0.7</th></tr>
+<tr><td>营养参考</td><td>仅中国膳食指南与 DRIs</td><td>WHO 基线＋各国指南，按所在地切换</td></tr>
+<tr><td>食物库</td><td>中国成分表</td><td>中国＋USDA＋日本等，按用户地区优先</td></tr>
+<tr><td>份量参照</td><td>碗：少半/一/一碗半</td><td>碗 / 盘 / 手掌，用户选一种习惯</td></tr>
+<tr><td>单位</td><td>未说明</td><td>kcal/kJ、g/oz 可选</td></tr>
+<tr><td>时令</td><td>24 节气（北半球东亚）</td><td>「当地当季」为通用层；24 节气作为可选文化包</td></tr>
+<tr><td>传统食养</td><td>中西医结合为主叙事</td><td>中医食养是文化包之一，用户自选</td></tr>
+<tr><td>合规</td><td>PIPL</td><td>PIPL＋GDPR＋CCPA＋未成年人年龄线；各语言各地区各自一份禁词与健康宣称表</td></tr>
+</table></div>
+
+<h2>5 · 不扫兴的安全网</h2>
+<p class="sub">放松不等于没底线。这些都在后台，用户几乎感觉不到。</p>
+<div class="grid">
+<div class="c"><h3>🛟 进食障碍防护</h3><ul><li>不提供极低热量目标，设档位下限</li><li>检测长期极低记录、频繁删除，只给温和问候与求助入口，不说教</li></ul></div>
+<div class="c"><h3>🧒 未成年与特殊人群</h3><ul><li>注册先做年龄档，未成年人无减重目标</li><li>孕期、慢病：只提示「请问医生」，不做建议</li></ul></div>
+<div class="c"><h3>🔤 语言禁令</h3><ul><li>不使用：超标、罪恶、作弊餐、必须、失败</li><li>禁词门并入这份清单，且按语言分别维护</li></ul></div>
+</div>
+
+<h2>6 · 诚实，但不吓人</h2>
+<ul>
+<li><b>数字改区间</b>：「约 1300–1700 千卡」。单餐误差 ±25–50%，就不假装精确到个位。</li>
+<li><b>盐改三档</b>：偏清淡 / 适中 / 偏重。照片估不准盐，不再给「5.8g」。</li>
+<li><b>覆盖率</b>：当天记录餐数不足，不判定「达标」，也不判定「不足」。避免 R-005「没拍不猜」造成系统性低估。</li>
+<li><b>低置信度识别</b>：照样入库（保持零追问），卡片挂一个轻标记「这个我不太确定，点一下告诉我」。统一 R-005 与「待核实」的矛盾。</li>
+<li><b>不收性别</b>：R-002 蛋白按性别 65/55g 的做法删除，改用「参考档位」（偏小/适中/偏大）；v1.3 生理期加权相应改为用户自愿填写。</li>
+<li>「样本越大误差越小」改为「记录越多，参考越稳」。</li></ul>
+
+<h2>7 · 分享：先慢慢来</h2>
+<ul>
+<li><b>P0 地图</b>改为「世界餐桌小故事」：人工编审的文化内容，当地人审校，避免刻板印象。统计一律标「小食光用户」，不写「美国人常吃」。</li>
+<li><b>P1 广场整体后置</b>，核心验证通过后再决定。上线时也不显示点赞数，晒卡时间粗化为「今天午餐」，城市可选。</li>
+<li>冷启动期地图不靠数字撑场，靠内容撑场。</li></ul>
+
+<h2>8 · 数据与第三方：说实话</h2>
+<ul>
+<li>隐私页改写：「识别时，照片会交给 AI 服务商处理」，并写明留存与是否训练。承诺从「绝不给第三方」改为「不卖数据，不用于广告」。</li>
+<li>体质、健康关注等敏感字段不送入 LLM。</li>
+<li>免费模型不作为长期依赖：保留可插拔，上线前评估限额、商用条款，识别延迟「待实测」，不预先承诺 p95。</li>
+<li>食物库授权列为<b>上线阻塞项</b>。</li></ul>
+
+<h2>9 · 怎么算成功</h2>
+<div class="sc"><table>
+<tr><th>指标</th><th>含义</th></tr>
+<tr><td>放松度</td><td>每月一问：「记录让我更轻松还是更有压力？」目标：轻松占多数</td></tr>
+<tr><td>每周来 3 次</td><td>周回访优先于日活。不鼓励天天打开</td></tr>
+<tr><td>30 天留存</td><td>核心验证指标</td></tr>
+<tr><td>识别修改率</td><td>用户改动识别结果的比例，衡量识别是否够用</td></tr>
+<tr><td>轻松模式占比</td><td>过低说明设计不够轻</td></tr>
+<tr><td>安全触发率</td><td>防护被触发的比例，只做内部监测</td></tr>
+</table></div>
+<div class="note">商业原则（先定原则再谈模式）：<b>不投广告、不卖数据</b>。收费模式待拍板，需先算「每人每天 3 餐 × AI 成本」。</div>
+
+<h2>10 · 路线图（重排）</h2>
+<div class="grid">
+<div class="c"><h3>A · 验证核心（先做）</h3><p class="sub">拍照入库、今日餐桌、轻松模式、周日小信、今天放假。验收：连吃七天感觉轻松。</p></div>
+<div class="c"><h3>B · 诚实与安全</h3><p class="sub">区间显示、覆盖率、低置信度标记、安全网、文案语气表。</p></div>
+<div class="c"><h3>C · 全球底座</h3><p class="sub">区域 Profile、多食物库、单位、合规矩阵、G1 平台选择。</p></div>
+<div class="c"><h3>D · 有趣与分享</h3><p class="sub">贴纸簿、小彩蛋、世界餐桌小故事；广场视验证结果决定。</p></div>
+</div>
+
+<h2>11 · 待拍板</h2>
+<ul>
+<li>市场顺序：先华人，还是直接全球？</li>
+<li>收费模式（订阅 / 买断 / 其他）？</li>
+<li>广场：后置还是取消？</li>
+<li>吉祥物 Yumi：做不做？形象如何？</li>
+<li>性别与参考档位：确认删除 R-002 的性别分档。</li></ul>
+
+<footer>小食光 Yumtime · 产品设计 v0.7 · 2026-10-25 · 本版新增：五条放松原则、轻松模式、区域 Profile、安全网、区间显示、分享后置、成功指标。示例数据均为演示。</footer>
+</div>
+<script>
+var v=document.getElementById('v'),a=document.getElementById('m1'),b=document.getElementById('m2');
+var L='<p class="sub">早上好，今天吃了什么？</p><h3>今日餐桌</h3><div class="dots" aria-label="今天的餐桌贴纸"><i style="background:var(--butter)">🥣</i><i style="background:var(--peach)">🍚</i><i style="background:var(--sky)">🥗</i><i style="background:var(--butter)">🌰</i></div><h3>今天的颜色</h3><div class="dots"><i style="background:#F6D67A"></i><i style="background:#8ED6A6"></i><i style="background:#F2A28B"></i><i style="background:#C9B6F0"></i></div><p>今天的餐桌很有颜色，已经很棒啦。🍙</p>';
+var N='<p class="sub">今天记了 3 餐 · 1 加餐</p><h3>能量 约 1300–1700 千卡</h3><div class="bar"><b style="width:78%"></b></div><h3>盐 适中</h3><div class="bar"><b style="width:50%"></b></div><h3>食物多样性 本周 31 种</h3><div class="bar"><b style="width:100%"></b></div><p class="sub">估算有误差，记录越多，参考越稳。</p><p>这周蔬菜出场 4 天，比上周多 2 天 🥬</p>';
+function s(n){v.innerHTML=n?N:L;a.setAttribute('aria-pressed',String(!n));b.setAttribute('aria-pressed',String(n))}
+a.onclick=function(){s(0)};b.onclick=function(){s(1)};s(0);
+</script></body></html>

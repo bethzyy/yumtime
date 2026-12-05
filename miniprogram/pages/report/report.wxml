@@ -1,0 +1,91 @@
+<view class="page">
+  <!-- 周期切换：‹ [周|月|季|年|全部] › -->
+  <view class="rbar">
+    <view class="hn {{prevOff ? 'is-off' : ''}}" bindtap="onPrevTap">‹</view>
+    <view class="rperiods">
+      <view
+        wx:for="{{kinds}}" wx:key="k"
+        class="rp {{kind === item.k ? 'on' : ''}}"
+        data-k="{{item.k}}" bindtap="onKindTap">{{item.name}}</view>
+    </view>
+    <view class="hn {{nextOff ? 'is-off' : ''}}" bindtap="onNextTap">›</view>
+  </view>
+
+  <view class="rlab">{{label}}</view>
+
+  <!-- 不足出报天数（设计：不假装有报告）；云失败时给重试入口 -->
+  <view wx:if="{{emptyMsg}}" class="rcard empty-report" bindtap="onRetry">
+    <image class="empty-img" src="/assets/img/empty_report.jpg" mode="aspectFit" />
+    <view>{{emptyMsg}}</view>
+    <view wx:if="{{loadErr}}" class="src">↻ {{retryTxt}}</view>
+    <view wx:else class="src">{{gateT}}</view>
+  </view>
+
+  <block wx:if="{{report}}">
+    <!-- AI 表达卡（月报及以后）：数字来自规则层，AI 只措辞 -->
+    <view wx:if="{{report.ai}}" class="aicard">
+      <ai-chip />
+      <view class="ai-text">{{report.ai.text}}</view>
+      <view class="ai-note">{{report.ai.note}}</view>
+    </view>
+
+    <!-- 指标行 + 条形宽度 -->
+    <view class="rm" wx:for="{{report.metrics}}" wx:key="label" wx:for-item="mt">
+      <view class="rrow">
+        <view class="ml {{mt.warn ? 'warn' : ''}}">{{mt.label}}</view>
+        <view class="mv">{{mt.value}}</view>
+      </view>
+      <view class="bar">
+        <view class="fill c-{{mt.color}}" style="width: {{mt.pct}}%"></view>
+      </view>
+    </view>
+
+    <!-- 逐周/逐月 spark（季/年报） -->
+    <view wx:if="{{report.spark}}" class="rm">
+      <view class="rrow">
+        <view class="ml">{{report.spark.title}}</view>
+        <view class="mv">{{report.spark.note}}</view>
+      </view>
+      <view class="spark">
+        <view
+          wx:for="{{report.spark.data}}" wx:key="*this"
+          class="sbar {{item > 80 ? 'bad' : ''}}" style="height: {{item}}%"></view>
+      </view>
+    </view>
+
+    <!-- 建议回头看（v0.6：上周建议本周自动复算，纯规则层零新增输入；云端没给就不渲染） -->
+    <view wx:if="{{report.lookback}}" class="rcard lookback">🔁 {{report.lookback.text}}
+      <view class="src">{{report.lookback.src}}</view>
+    </view>
+
+    <!-- 洞察/结论卡（带出处） -->
+    <view wx:if="{{report.top}}" class="rcard">📌 {{report.top.text}}
+      <view class="src">{{srcT}} {{report.top.src}}</view>
+    </view>
+
+    <!-- 建议（中西医结合，并列出处各说各话） -->
+    <view wx:if="{{report.sug}}" class="rcard">{{report.sug.text}}
+      <view class="src">{{srcT}} {{report.sug.src}}</view>
+    </view>
+
+    <!-- 知识卡（出处为空则组件整卡隐藏） -->
+    <kb-card
+      wx:if="{{report.kb}}"
+      title="{{report.kb.title}}"
+      content="{{report.kb.content}}"
+      source="{{report.kb.source}}" />
+
+    <!-- 结论卡 -->
+    <view wx:if="{{report.conc}}" class="rcard">{{report.conc.text}}
+      <view class="src">{{srcT}} {{report.conc.src}}</view>
+    </view>
+
+    <!-- 误差披露（R-006：每份报告必带） -->
+    <view wx:if="{{report.err}}" class="rcard warn">⚠ {{report.err.text}}
+      <view class="src">{{srcT}} {{report.err.src}}</view>
+    </view>
+
+    <!-- 尾部免责微字条：每份报告必有 -->
+    <disclaimer-foot />
+  </block>
+</view>

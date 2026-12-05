@@ -1,0 +1,76 @@
+.page { padding: 8rpx 32rpx 80rpx; }
+
+/* ---------------- 慢生活横幅（v1.5） ---------------- */
+.mehero {
+  border-radius: 44rpx;
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+.mehero-img { width: 100%; height: 260rpx; display: block; }
+.mehero-copy { padding: 24rpx 32rpx 28rpx; }
+.mehero-copy .b { font-size:30rpx; font-weight: 700; color: var(--navy); }
+.mehero-copy .s { font-size:24rpx; color: var(--mut); margin-top: 6rpx; }
+
+.pcard { border-radius: 40rpx; padding: 8rpx 30rpx; }
+
+.prow2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 4rpx;
+  border-bottom: 1rpx solid #e6efe8;
+  font-size:26rpx;
+}
+.prow2:last-child { border-bottom: 0; }
+.prow2.tap:active { background: #f2f8f3; }
+.prow2 .pl { color: var(--navy); }
+.prow2 .m { color: #647d6f; font-size:24rpx; }
+.prow2 .m.danger { color: #b3573d; }
+
+/* 承诺微字条（左对齐两行；设计稿 rfoot 口径） */
+.promise {
+  font-size:22rpx;
+  color: #7f948a;
+  line-height: 1.7;
+  margin: 0 8rpx;
+}
+.promise .di {
+  text-decoration: underline dotted;
+  text-underline-offset: 4rpx;
+}
+
+/* ---------------- 界面语言底部弹层（设计稿 sheet-lang） ---------------- */
+.mask {
+  position: fixed; inset: 0;
+  background: rgba(31, 46, 36, 0.35);
+  opacity: 0; visibility: hidden;
+  transition: opacity .18s ease;
+  z-index: 30;
+}
+.mask.show { opacity: 1; visibility: visible; }
+.sheet-lang {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: #fff;
+  border-radius: 64rpx 64rpx 0 0;
+  padding: 20rpx 36rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+.sheet-lang .handle {
+  width: 72rpx; height: 8rpx; border-radius: 8rpx;
+  background: #dfe9e1; margin: 0 auto 28rpx;
+}
+.sheet-lang .st { display: flex; justify-content: space-between; align-items: baseline; }
+.sheet-lang .stb { font-size:32rpx; font-weight: 700; color: var(--navy); }
+.sheet-lang .sts { font-size:23rpx; color: var(--mut); }
+.ylist { margin-top: 20rpx; }
+.yitem {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28rpx 8rpx;
+  border-bottom: 1rpx solid #e6efe8;
+  font-size:28rpx;
+}
+.yitem:last-child { border-bottom: 0; }
+.yitem:active { background: #f2f8f3; }
+.yitem .b { color: var(--navy); font-weight: 600; }
+.yitem .s { font-size:23rpx; color: var(--mut); }
+.yitem.on .b { color: var(--gdeep); }

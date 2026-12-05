@@ -1,0 +1,22 @@
+.kb-card {
+  background: #fff;
+  border-left: 8rpx solid var(--green, #58b273);
+  border-radius: 28rpx;
+  padding: 20rpx 24rpx;
+  font-size:25rpx;
+  margin: 16rpx 0;
+}
+.kb-title {
+  font-weight: 700;
+  color: var(--navy, #2f4437);
+  margin-bottom: 6rpx;
+}
+.kb-content {
+  color: #2f4437;
+  line-height: 1.7;
+}
+.kb-src {
+  color: #647d6f;
+  font-size:22rpx;
+  margin-top: 8rpx;
+}

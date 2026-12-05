@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小食光 · 产品设计 v0.4</title>
+<style>
+:root{ --navy:#1c2b41; --navy2:#273954; --paper:#eef0f9; --lilac:#dce1f2; --mint:#bcebcf;
+       --green:#37c86f; --gdeep:#1e8a54; --ink:#1c2b41; --mut:#748096; --line:#e1e6ef;
+       --coral:#ee6a4d; --shadow:0 8px 26px rgba(28,43,65,.08); }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:80rem;padding:0 1.5rem 5rem;color:var(--ink);background:var(--paper);
+     font:15px/1.8 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+
+/* ---------- top pill nav ---------- */
+.topnav{position:sticky;top:14px;z-index:30;width:max-content;max-width:100%;margin:16px auto 0;
+        display:flex;align-items:center;gap:.15rem;background:#fff;border-radius:999px;
+        padding:.5rem 1rem;box-shadow:0 10px 30px rgba(28,43,65,.14)}
+.topnav b{font-size:.95rem;margin-right:.6rem}
+.topnav a{padding:.18rem .8rem;border-radius:999px;color:#62728a;text-decoration:none;font-size:.85rem}
+.topnav a:hover{background:var(--lilac);color:var(--navy)}
+.topnav .v{background:var(--navy);color:#fff;border-radius:999px;padding:.05rem .6rem;font-size:.72rem}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:3.6rem .5rem 0}
+.eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:3px;color:#68768d}
+.hero h1{font-size:3.3rem;font-weight:800;letter-spacing:-2px;margin:.4rem 0 .1rem;line-height:1.1}
+.hero h1 i{font-style:normal;color:var(--gdeep)}
+.hero .tag{font-size:1.15rem;font-weight:600;margin:.4rem 0 0}
+.hero .sub{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}
+
+.deck{max-width:620px;margin:2.4rem auto 0;text-align:left}
+.scard{border-radius:28px;padding:22px 22px 28px;position:relative}
+.scard .top{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.scard .sym{width:38px;height:38px;background:#fff;color:var(--navy);border-radius:50%;
+            display:grid;place-items:center;font-size:19px;flex:none}
+.scard h2{font-size:1.5rem;margin:.7rem 0 .25rem;letter-spacing:-.5px;font-weight:800;line-height:1.25}
+.scard p{margin:0;font-size:.85rem;opacity:.78}
+.scard .meta{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.scard .meta span{font-size:.72rem;background:#ffffff70;border-radius:999px;padding:.24rem .7rem}
+.scard.s1{background:var(--navy);color:#fff}
+.scard.s1 .meta span{background:#ffffff18}
+.scard.s2{background:var(--lilac);margin-top:-18px}
+.scard.s3{background:var(--mint);margin-top:-18px;padding-bottom:22px}
+.band{background:var(--navy);color:#fff;border-radius:26px;padding:1.25rem 1.2rem;text-align:center;
+      margin:2.2rem auto 0;max-width:620px;box-shadow:var(--shadow)}
+.band b{font-size:1.32rem;letter-spacing:.04em}
+.band span{display:block;font-size:.83rem;color:#aebad0;margin-top:.28rem}
+
+/* ---------- sections ---------- */
+.sec{margin-top:3.6rem}
+.sec-head{margin-bottom:1.3rem}
+.sec-head h2{font-size:1.75rem;font-weight:800;letter-spacing:-.5px;margin:.15rem 0 .1rem}
+.sec-head p{color:var(--mut);font-size:.9rem;margin:.1rem 0 0}
+.grid{display:grid;gap:.9rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr))}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:.1rem 0 .5rem;font-size:1rem}
+.card .ico{font-size:1.35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--lilac);color:#33496b;border-radius:999px;padding:.12rem .75rem;font-size:.78rem}
+.chip.g{background:var(--mint);color:#1e6b46}
+.chip.w{background:#fdeae4;color:#b3492f}
+.chip.n{background:var(--navy);color:#fff}
+.foot-note{color:var(--mut);font-size:.8rem;margin:.7rem 0 0}
+
+/* ---------- 01 compare ---------- */
+.cmp{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+.cmp .row{display:grid;grid-template-columns:8.5rem 1fr 4.2rem;gap:.8rem;align-items:center;font-size:.86rem;margin-bottom:.6rem}
+.cmp .track{height:14px;border-radius:8px;background:var(--paper);overflow:hidden}
+.cmp .fill{height:100%;border-radius:8px}
+.cmp .val{color:var(--mut);font-size:.8rem;text-align:right}
+
+/* ---------- 02 stage / interactive device ---------- */
+.stage{display:flex;gap:2.6rem;flex-wrap:wrap;align-items:flex-start;justify-content:center;margin-top:1.4rem}
+.notes{flex:1;min-width:300px;max-width:540px}
+.tryrow{display:flex;gap:.8rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.tryrow:last-child{border-bottom:0}
+.tryrow .k{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--navy);color:#fff;
+           display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:.15rem}
+.snote{display:flex;gap:.7rem;align-items:baseline}
+.snote b{flex:none;background:var(--lilac);color:var(--navy);border-radius:.5rem;padding:0 .5rem;font-size:.75rem}
+.snote span{font-size:.86rem;color:#3c4d66}
+
+/* device frame */
+.device{width:394px;flex:none;border-radius:56px;padding:12px;position:relative;
+        background:linear-gradient(100deg,#25344b,#0c1522 12%,#111c2d 88%,#30425a);
+        box-shadow:0 26px 60px rgba(16,27,43,.35)}
+.device:before{content:'';position:absolute;top:16px;left:50%;transform:translateX(-50%);
+               width:56px;height:4px;border-radius:4px;background:#05090f;z-index:6}
+.dscreen{width:370px;height:780px;border-radius:46px;overflow:hidden;position:relative;
+         background:var(--paper);display:flex;flex-direction:column;font-size:13px}
+.dhead{padding:20px 20px 10px;flex:none}
+.dhead .prow{display:flex;align-items:center;gap:11px}
+.dhead .ava{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;
+            font-weight:800;font-size:20px;display:grid;place-items:center;flex:none}
+.dhead .copy{flex:1;min-width:0}
+.dhead .copy b{display:block;font-size:14.5px}
+.dhead .copy small{color:#748096;font-size:11px}
+.dhead .bell{width:40px;height:40px;border:1px solid #cbd2df;border-radius:50%;position:relative;
+             display:grid;place-items:center;flex:none;background:#fff}
+.dhead .bell:after{content:'';position:absolute;right:2px;top:3px;width:8px;height:8px;border-radius:50%;
+                   background:var(--coral);border:2px solid #fff}
+.dbody{flex:1;overflow:auto;padding:2px 18px 118px;scrollbar-width:none}
+.dbody::-webkit-scrollbar{display:none}
+.dnav{position:absolute;bottom:14px;left:16px;right:16px;background:#fff;border-radius:40px;
+      padding:7px;display:flex;gap:2px;box-shadow:0 10px 30px rgba(28,43,65,.18);z-index:4}
+.dnav button{flex:1;border-radius:32px;color:#788295;font-size:9px;padding:5px 0;min-width:0}
+.dnav button span{display:block;font-size:20px;line-height:24px;margin-bottom:2px}
+.fab{position:absolute;right:24px;bottom:98px;width:58px;height:58px;border-radius:50%;z-index:4;
+     background:var(--green);color:#fff;font-size:25px;display:grid;place-items:center;
+     border:4px solid var(--paper);box-shadow:0 12px 26px rgba(55,200,111,.5)}
+.dtoast{position:absolute;bottom:110px;left:26px;right:26px;background:#17273eee;color:#fff;
+        padding:12px 16px;border-radius:14px;text-align:center;font-size:12.5px;z-index:9;
+        opacity:0;transition:opacity .25s;pointer-events:none}
+.dtoast.show{opacity:1}
+
+/* phone pages */
+.dpage{display:none}
+.dscreen[data-page=home] .dpage[data-p=home]{display:block}
+.dscreen[data-page=hist] .dpage[data-p=hist]{display:block}
+.dscreen[data-page=rep]  .dpage[data-p=rep]{display:block}
+.dscreen[data-page=me]   .dpage[data-p=me]{display:block}
+.dscreen[data-page=home] .dnav button[data-go=home],
+.dscreen[data-page=hist] .dnav button[data-go=hist],
+.dscreen[data-page=rep]  .dnav button[data-go=rep],
+.dscreen[data-page=me]   .dnav button[data-go=me]{background:var(--navy);color:#fff}
+.groupl{font-size:11px;font-weight:700;color:#7e8a9d;margin:14px 2px 8px}
+
+/* stacked cards in home */
+.hcard{border-radius:24px;padding:16px 16px 18px;margin-bottom:10px}
+.hcard .top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
+.hcard .sym{width:30px;height:30px;background:#fff;color:var(--navy);border-radius:50%;
+            display:grid;place-items:center;font-size:15px;flex:none}
+.hcard h4{font-size:21px;font-weight:800;letter-spacing:-.5px;margin:10px 0 2px;line-height:1.2}
+.hcard small{font-size:11px;opacity:.75;display:block}
+.hcard.navy{background:var(--navy);color:#fff}
+.hcard.lilac{background:var(--lilac)}
+.hcard.mint{background:var(--mint)}
+.mini3{display:flex;gap:6px;margin-top:11px}
+.mini3 div{flex:1;background:#ffffff17;border-radius:12px;padding:6px 8px;font-size:9.5px;color:#fff}
+.mini3 b{display:block;font-size:12.5px}
+.mini3 .bad{color:#ffb9a5}
+.mrow{display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:11px 12px;
+      margin-bottom:8px;width:100%;text-align:left}
+.mrow .th{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:18px;flex:none}
+.mrow b{display:block;font-size:13px}
+.mrow small{color:#748096;font-size:11px}
+.mrow .chev{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;background:var(--paper);
+            display:grid;place-items:center;color:#8b96a6;font-size:13px}
+.pill-ok{background:var(--mint);color:#1e6b46;border-radius:999px;padding:0 .5rem;font-size:10px;margin-left:4px}
+
+/* history */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .hd{color:#8390a1;font-size:10px;padding:4px 0}
+.cal button{height:38px;border-radius:12px;font-size:12px;position:relative;background:#fff}
+.cal button.on{background:var(--green);color:#fff;font-weight:700}
+.cal button.has:after{content:'';width:4px;height:4px;background:var(--green);border-radius:100%;
+                      position:absolute;bottom:3px;left:calc(50% - 2px)}
+.cal button.warn:after{background:var(--coral)}
+.daycard{background:#fff;border-radius:20px;padding:14px;margin-top:10px}
+.daycard b{font-size:13.5px}
+.daycard small{color:#748096;display:block;font-size:11px;margin:2px 0 0}
+.spark{display:flex;align-items:flex-end;gap:5px;height:56px;margin:12px 0 2px}
+.spark div{flex:1;background:var(--mint);border-radius:4px 4px 0 0}
+.spark div.bad{background:var(--coral)}
+.rcard{background:#fff;border-left:4px solid var(--green);border-radius:14px;padding:10px 12px;
+       font-size:11.5px;margin:8px 0}
+.rcard .src{color:#8b96a6;font-size:10px;display:block;margin-top:4px}
+.rcard.warn{border-left-color:var(--coral)}
+
+/* report — flexible periods */
+.rbar{display:flex;align-items:center;gap:6px;margin:2px 0 6px}
+.rperiods{flex:1;display:flex;background:#fff;border-radius:20px;padding:3px;box-shadow:0 1px 0 #d8dde8}
+.rperiods button{flex:1;padding:7px 0;border-radius:15px;font-size:12px;color:#62728a;min-width:0}
+.dscreen[data-rep=week] .rperiods [data-rp=week],
+.dscreen[data-rep=month] .rperiods [data-rp=month],
+.dscreen[data-rep=quarter] .rperiods [data-rp=quarter],
+.dscreen[data-rep=year] .rperiods [data-rp=year],
+.dscreen[data-rep=all] .rperiods [data-rp=all]{background:var(--navy);color:#fff;font-weight:600}
+.rlab{font-size:11px;color:#748096;margin:0 2px 10px}
+.rfoot{font-size:10px;color:#8a93a6;text-align:center;margin:10px 0 2px;letter-spacing:.2px;line-height:1.5}
+.rfoot i{font-style:normal;text-decoration:underline dotted;text-underline-offset:2px}
+.hn:disabled{opacity:.25;pointer-events:none}
+.rview{display:none}
+.dscreen[data-rep=week] .rweek{display:block}
+.dscreen[data-rep=month] .rmonth{display:block}
+.dscreen[data-rep=quarter] .rquarter{display:block}
+.dscreen[data-rep=year] .ryear{display:block}
+.dscreen[data-rep=all] .rall{display:block}
+/* history — month/year navigation */
+.hbar{display:flex;align-items:center;gap:6px;margin:2px 0 10px}
+.hn{width:32px;height:32px;border-radius:50%;background:#fff;color:#52647b;font-size:16px;flex:none;
+    display:grid;place-items:center;box-shadow:0 1px 0 #d8dde8}
+.ht{flex:1;min-width:0;background:#fff;border-radius:12px;padding:6px 10px;text-align:left;
+    box-shadow:0 1px 0 #d8dde8;display:flex;align-items:baseline;gap:6px}
+.ht b{font-size:13px;color:var(--navy)}
+.ht small{color:#8b96a6;font-size:10px;margin-left:auto}
+.hseg{display:flex;background:#fff;border-radius:12px;padding:3px;flex:none;box-shadow:0 1px 0 #d8dde8}
+.hseg button{padding:5px 12px;border-radius:9px;font-size:11px;color:#62728a}
+.hseg button.on{background:var(--navy);color:#fff}
+.ygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ymon{background:#fff;border-radius:16px;padding:10px 12px;text-align:left}
+.ymon b{display:block;font-size:13px}
+.ymon small{color:#748096;font-size:10px;display:block;margin-top:2px}
+.ymon.none{opacity:.45}
+.empty{background:#fff;border-radius:18px;padding:24px 14px;text-align:center;color:#8b96a6;font-size:12px;line-height:1.7}
+.ylist button{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:13px 4px;
+              border-bottom:1px solid var(--line);font-size:14px;color:var(--navy)}
+.ylist button:last-child{border-bottom:0}
+.ylist small{color:#8b96a6;font-size:11px}
+.rm{background:#fff;border-radius:16px;padding:11px 13px;margin-bottom:8px;font-size:11px;color:#748096}
+.rm .rrow{display:flex;justify-content:space-between;align-items:baseline}
+.rm b{color:var(--navy);font-size:12.5px}
+.rm .bar{height:6px;border-radius:4px;background:var(--lilac);margin-top:7px}
+.rm .bar i{display:block;height:6px;border-radius:4px;background:var(--green)}
+.aicard{background:linear-gradient(135deg,#e8eefb,#e6f4ec);border:1px solid #d5dcea;border-radius:18px;
+        padding:12px 14px;font-size:11.5px;margin-bottom:8px}
+.atag{display:inline-block;font-size:9.5px;border-radius:999px;padding:0 .5rem;background:var(--navy);
+      color:#fff;vertical-align:middle;margin-bottom:6px}
+
+/* me */
+.prow2{display:flex;justify-content:space-between;align-items:center;padding:11px 2px;
+       border-bottom:1px solid #e7eaf0;font-size:12.5px}
+.prow2:last-child{border-bottom:0}
+.prow2 .m{color:#8b96a6;font-size:11px}
+
+/* edit sheet */
+.dsheet{position:absolute;inset:0;background:#14243c66;display:none;align-items:flex-end;z-index:8}
+.dscreen[data-sheet=open] .sheet-edit{display:flex}
+.dscreen[data-sheet=year] .sheet-year{display:flex}
+.dscreen[data-sheet=lang] .sheet-lang{display:flex}
+.sheet{background:#fff;border-radius:32px 32px 0 0;padding:20px 18px 28px;width:100%;max-height:86%;overflow:auto}
+.handle{width:36px;height:4px;background:#dfe4eb;border-radius:4px;margin:0 auto 14px}
+.sheet .st{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sheet .st b{font-size:16px}
+.sheet .st small{color:#8b96a6;font-size:10.5px}
+.photo{height:96px;border-radius:16px;background:linear-gradient(135deg,#ffd9b3,#ff9e76);
+       display:grid;place-items:center;color:#fff;font-size:12px;margin-bottom:12px}
+.slabel{font-size:11px;color:#68768a;margin:10px 0 7px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{border:1.5px solid var(--green);color:var(--gdeep);border-radius:999px;padding:4px 11px;
+       font-size:12px;background:#fff}
+.fchip i{font-style:normal;color:#8b96a6;font-size:10px;margin-left:3px}
+.fchip.off{border-color:#d5dcea;color:#8b96a6}
+.seg{display:flex;background:var(--paper);border-radius:14px;padding:3px;margin-top:2px}
+.seg button{flex:1;padding:8px 0;border-radius:11px;font-size:12px;color:#62728a}
+.seg button.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 4px rgba(28,43,65,.14)}
+.srule{background:var(--lilac);color:#33496b;border-radius:14px;padding:10px 12px;font-size:11px;margin-top:12px}
+.srule small{display:block;color:#7d8ba3;font-size:10px;margin-top:3px}
+.btnrow{display:flex;gap:8px;margin-top:14px}
+.btnp{flex:1;text-align:center;padding:12px 0;border-radius:18px;font-size:14px}
+.btnp.main{background:var(--green);color:#fff;font-weight:600}
+.btnp.ghost{background:var(--paper);color:#62728a}
+
+/* ---------- 03 pipeline ---------- */
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem}
+.step{background:#fff;border-radius:22px;padding:15px;box-shadow:var(--shadow);position:relative}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;
+         place-items:center;font-weight:700;font-size:15px}
+.step .ico{position:absolute;top:14px;right:15px;font-size:1.25rem}
+.step b{display:block;margin:.55rem 0 .1rem;font-size:.95rem}
+.step .s{font-size:.76rem;color:var(--mut)}
+
+/* ---------- 04 entities ---------- */
+.ent{display:flex;flex-wrap:wrap;gap:.8rem;align-items:stretch}
+.ent .card{flex:1;min-width:14rem}
+.ent .rel{align-self:center;background:var(--navy);color:#fff;border-radius:999px;padding:.1rem .7rem;
+          font-size:.78rem;font-weight:700;white-space:nowrap}
+.ent code{display:inline-block;background:var(--mint);color:#1e6b46;border-radius:.45em;
+          padding:.05rem .55rem;font-size:.85em;margin-bottom:.4rem}
+.mini{font-size:.78rem;color:var(--mut)}
+
+/* ---------- 05 rules ---------- */
+.rule{position:relative}
+.rule .rid{position:absolute;top:15px;right:16px;font-size:.68rem;color:#33496b;background:var(--lilac);
+           border-radius:.45em;padding:0 .5em}
+.rule.hl{background:var(--navy);color:#fff;border:0}
+.rule.hl h3{color:#fff}
+.rule.hl .rid{background:#ffffff22;color:#cfe0d8}
+.rule .src{display:block;margin-top:.5rem;color:var(--mut);font-size:.72rem}
+.rule .src:before{content:'出处 · '}
+
+/* ---------- 07 roadmap ---------- */
+.road{position:relative;margin-top:.4rem}
+.road:before{content:'';position:absolute;top:.6rem;left:2%;right:2%;height:3px;border-radius:2px;
+             background:linear-gradient(90deg,#bcebcf,#37c86f,#1e8a54)}
+.road .grid{position:relative}
+.ms{padding-top:1.5rem;position:relative}
+.ms:before{content:'';position:absolute;top:.28rem;left:18px;width:.8rem;height:.8rem;border-radius:50%;
+           background:var(--green);box-shadow:0 0 0 4px #d9f2e4}
+.ms .ver{font-weight:800;color:var(--gdeep)}
+.ms .ok{color:var(--mut);font-size:.78rem;margin:.3rem 0 0}
+.ms .ok b{color:#1e6b46;font-weight:600}
+
+/* ---------- 08 done ---------- */
+.done{background:var(--mint);border-radius:22px;padding:.9rem 1.2rem;color:#14532d;font-size:.9rem}
+.done b{margin-right:.4rem}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <b>小食光</b>
+  <a href="#why">为什么</a><a href="#proto">原型</a><a href="#flow">流程</a><a href="#data">数据</a>
+  <a href="#rules">规则</a><a href="#comp">合规</a><a href="#biz">商用</a><a href="#i18n">多语言</a><a href="#road">路线</a><a href="#todo">待拍板</a>
+  <span class="v">v0.4</span>
+</div>
+
+<div class="hero">
+  <span class="eyebrow">DIET-SNAP · 产品设计文档</span>
+  <h1>随手<i>食记</i></h1>
+  <p class="tag">按一次快门，剩下的交给时间</p>
+  <p class="sub">微信小程序 · 随手拍饮食 → 结构化营养记录 → 长期习惯建议 · 健康工具，非医疗</p>
+
+  <div class="deck">
+    <div class="scard s1">
+      <div class="top"><span class="sym">📷</span>好记</div>
+      <h2>1 次快门 = 1 餐</h2>
+      <p>拍完即记 · 系统零追问 · 默认份量「一份」——想改再点卡片，不想改就当没这事</p>
+      <div class="meta"><span>≈3 秒/餐</span><span>0 个弹窗</span><span>识别异步完成</span></div>
+    </div>
+    <div class="scard s2">
+      <div class="top"><span class="sym">🌿</span>有用</div>
+      <h2>中西医结合 · 跟着节气走</h2>
+      <p>现代营养出数字，传统食养出参考，绝不混判；霜降前后，它会端上百合银耳羹这种时令提醒</p>
+      <div class="meta"><span>知识四库</span><span>24 节气 × 城市</span><span>条条有出处</span></div>
+    </div>
+    <div class="scard s3">
+      <div class="top"><span class="sym">🔒</span>可信</div>
+      <h2>结论可溯源 · 原图即焚</h2>
+      <p>规则层出数字，LLM 只说人话；建议挂《膳食指南 2022》条目可查；照片识别后 48h 云上销毁</p>
+      <div class="meta"><span>R-001~006</span><span>误差固定披露</span><span>PIPL 一等公民</span></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <b>拍了什么，就是吃了什么。</b>
+    <span>没入镜的米饭不猜 · 手工补充入口只藏在编辑页 —— 有，但不嚷嚷</span>
+  </div>
+</div>
+
+<!-- ================= 01 为什么 ================= -->
+<section class="sec" id="why">
+  <div class="sec-head"><span class="eyebrow">01 · WHY</span><h2>为什么做</h2>
+    <p>录入成本，是饮食记录 App 被弃用的头号原因</p></div>
+
+  <div class="cmp">
+    <div class="row"><span>传统记录 App</span><div class="track"><div class="fill" style="width:100%;background:var(--coral)"></div></div><span class="val">≈60 秒/餐</span></div>
+    <div class="row"><span>小食光</span><div class="track"><div class="fill" style="width:7%;background:var(--green)"></div></div><span class="val">≈3 秒/餐</span></div>
+    <p class="foot-note" style="padding:0 .2rem">搜索食物 → 选条目 → 称重 → 手动输入 vs 按一次快门（典型操作路径估算）</p>
+  </div>
+
+  <div class="grid g3" style="margin-top:1rem">
+    <div class="card"><span class="ico">🎯</span><h3>给谁用</h3>
+      <div class="chips"><span class="chip">30–60 关注健康</span><span class="chip">减脂/控盐调理期</span><span class="chip">家庭营养管理员</span></div></div>
+    <div class="card"><span class="ico">🧭</span><h3>凭什么留下</h3>
+      <div class="chips"><span class="chip g">录入 = 一次快门</span><span class="chip g">结论可溯源到照片</span><span class="chip g">建议带指南出处</span><span class="chip g">节气时令提醒</span></div></div>
+    <div class="card"><span class="ico">⛔</span><h3>不是什么</h3>
+      <div class="chips"><span class="chip w">不诊断</span><span class="chip w">不开方</span><span class="chip w">不做医学营养治疗</span></div></div>
+  </div>
+</section>
+
+<!-- ================= 02 可交互原型 ================= -->
+<section class="sec" id="proto">
+  <div class="sec-head"><span class="eyebrow">02 · PROTOTYPE</span><h2>可交互原型 · 六屏</h2>
+    <p>下面这台手机是真的能点的 —— 操作哲学直接演示给你看</p></div>
+
+  <div class="stage">
+    <div class="device">
+      <div class="dscreen" id="ds" data-page="home" data-rep="week">
+        <div class="dhead">
+          <div class="prow">
+            <div class="ava">食</div>
+            <div class="copy"><b id="htitle">早上好，今天吃了什么？</b><small>10月17日 · 连续记录 12 天</small></div>
+            <div class="bell">🔔</div>
+          </div>
+        </div>
+
+        <div class="dbody">
+          <!-- ===== 今日 ===== -->
+          <div class="dpage" data-p="home">
+            <div class="hcard navy">
+              <div class="top"><span class="sym">🔥</span>今日</div>
+              <h4>1420 <small style="display:inline">/ 1800 千卡</small></h4>
+              <div class="mini3">
+                <div>蛋白质<b>58g</b></div>
+                <div>盐<b class="bad">5.8g</b></div>
+                <div>膳食纤维<b>16g</b></div>
+              </div>
+            </div>
+            <div class="hcard lilac">
+              <div class="top"><span class="sym">📈</span>本周节奏</div>
+              <h4>达标 5 / 7 天</h4>
+              <small>最该改的一件事：盐连续 4 天超 5g，多来自外卖与酱菜</small>
+            </div>
+            <div class="hcard" style="background:#e9e2f7">
+              <div class="top"><span class="sym">🍂</span>时令 · 霜降将至（10.23）</div>
+              <h4>深秋干燥 · 润燥家常</h4>
+              <small>传统食养参考：梨 · 百合 · 银耳粥 —— 摘自食养语料，出处可查 · 北京已入干季 · 因人：痰湿质，条目排序侧重化湿</small>
+            </div>
+            <div class="hcard mint">
+              <div class="top"><span class="sym">💡</span>现在</div>
+              <h4>拍一张，就记完了</h4>
+              <small>零追问 · 默认一份 · 事后可点卡片修改</small>
+            </div>
+            <div class="groupl">今天 · 3 餐 1 加餐</div>
+            <button class="mrow" type="button" onclick="openSheet()">
+              <span class="th" style="background:#fde9d9">粥</span>
+              <span style="flex:1"><b>早餐 08:12</b><small>小米粥 · 水煮蛋</small></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="mrow" type="button" onclick="openSheet()">
+              <span class="th" style="background:#ffe3df">饭</span>
+              <span style="flex:1"><b>午餐 12:31<span class="pill-ok">已校对</span></b><small>米饭 · 番茄炒蛋 · 紫菜汤</small></span>
+              <span class="chev">›</span>
+            </button>
+            <button class="mrow" type="button" onclick="openSheet()">
+              <span class="th" style="background:#dff2e9">🌰</span>
+              <span style="flex:1"><b>加餐 15:40</b><small>一把坚果 · 按默认一份记</small></span>
+              <span class="chev">›</span>
+            </button>
+          </div>
+
+          <!-- ===== 历史（月/年视图 · 可跨年跳转） ===== -->
+          <div class="dpage" data-p="hist">
+            <div class="hbar">
+              <button class="hn" type="button" onclick="histShift(-1)">‹</button>
+              <button class="ht" type="button" onclick="openYear()"><b id="histTitle">2026年10月</b><small>▾ 跳转</small></button>
+              <button class="hn" type="button" onclick="histShift(1)">›</button>
+              <div class="hseg">
+                <button id="hm-month" type="button" class="on" onclick="histModeSet('month')">月</button>
+                <button id="hm-year" type="button" onclick="histModeSet('year')">年</button>
+              </div>
+            </div>
+            <div id="histBody"></div>
+          </div>
+
+          <!-- ===== 报告 ===== -->
+          <div class="dpage" data-p="rep">
+            <div class="rbar">
+              <button class="hn" id="rp-prev" type="button" onclick="repShift(-1)">‹</button>
+              <div class="rperiods">
+                <button type="button" data-rp="week" onclick="setRep('week')">周</button>
+                <button type="button" data-rp="month" onclick="setRep('month')">月</button>
+                <button type="button" data-rp="quarter" onclick="setRep('quarter')">季</button>
+                <button type="button" data-rp="year" onclick="setRep('year')">年</button>
+                <button type="button" data-rp="all" onclick="setRep('all')">全部</button>
+              </div>
+              <button class="hn" id="rp-next" type="button" onclick="repShift(1)">›</button>
+            </div>
+            <div class="rlab" id="repLabel">2026年 · 第42周（10.12–10.18）</div>
+            <div class="rview rweek">
+              <div class="rm"><div class="rrow"><span id="w1l">热量 · 达标 5/7 天</span><b id="w1v">1420/1800</b></div>
+                <div class="bar"><i id="w1b" style="width:71%"></i></div></div>
+              <div class="rm"><div class="rrow"><span id="w2l">蛋白质 · 达标 4/7 天</span><b id="w2v">58g/日均值</b></div>
+                <div class="bar"><i id="w2b" style="width:57%;background:#5fa8c9"></i></div></div>
+              <div class="rm"><div class="rrow"><span id="w3l" style="color:var(--coral)">盐 · 超 5g 4/7 天</span><b id="w3v">5.4g/日均值</b></div>
+                <div class="bar"><i id="w3b" style="width:88%;background:var(--coral)"></i></div></div>
+              <div class="rm"><div class="rrow"><span id="w4l">蔬果 · 达标 2/7 天</span><b id="w4v">310g/日均值</b></div>
+                <div class="bar"><i id="w4b" style="width:29%;background:#a48ad4"></i></div></div>
+              <div class="rcard">📌 <span id="w-top">盐连续 4 天超 5g，主要来自外卖与酱菜。</span>
+                <span class="src">《膳食指南 2022》食盐 &lt;5g/日</span></div>
+              <div class="rcard warn">⚠ <span id="w-err">21 餐你校对过 3 餐，18 餐按默认份量估算，误差约 ±25%；只有拍了的才被统计。</span>
+                <span class="src">诚实边界 R-006</span></div>
+              <div class="rfoot">饮食记录与习惯参考 · 不构成医疗建议 · 如有疾病请遵医嘱<i> ⓘ</i></div>
+            </div>
+            <div class="rview rmonth">
+              <div class="aicard"><span class="atag">AI 生成</span><br>
+                <span id="m-ai">规律：早餐稳定 7–8 点，蛋白质周中好于周末。留意：①晚 8 点后进食 14 次；②蔬菜仅 9 天达标；③盐偏高与外食相关（外食日均折盐 5.4g，自炊 3.2g）。</span>
+                <span class="mini" style="display:block;margin-top:6px">数字全部来自规则层，AI 只负责措辞。</span></div>
+              <div class="rm"><div class="rrow"><span>晚间进食占比</span><b id="m1v">16%</b></div>
+                <div class="bar"><i id="m1b" style="width:16%;background:#a48ad4"></i></div></div>
+              <div class="rm"><div class="rrow"><span>外食占比</span><b id="m2v">38%</b></div>
+                <div class="bar"><i id="m2b" style="width:38%;background:var(--coral)"></i></div></div>
+              <div class="rcard">建议（中西医结合）：<span id="m-sug">① 晚餐提前 1 小时 ② 每天多一份蔬菜 —— 以上出自指南；③ 深秋加一份百合银耳羹当加餐 —— 传统食养参考。</span>
+                <span class="src" id="m-sugsrc">指南 2022 准则三/六 · 食养语料（霜降条）</span></div>
+              <div class="rcard">📖 小知识：黑豆枸杞茶是科普语料里的常见家膳 —— 原文转载、带出处，不做背书。
+                <span class="src">科普·食疗语料 LitData</span></div>
+              <div class="rfoot">饮食记录与习惯参考 · 不构成医疗建议 · 如有疾病请遵医嘱<i> ⓘ</i></div>
+            </div>
+            <div class="rview rquarter">
+              <div class="rm"><div class="rrow"><span>热量达标</span><b id="q1v">12 / 17 天</b></div><div class="bar"><i id="q1b" style="width:71%"></i></div></div>
+              <div class="rm"><div class="rrow"><span style="color:var(--coral)">盐超标（&gt;5g）</span><b id="q2v">6 / 17 天</b></div><div class="bar"><i id="q2b" style="width:35%;background:var(--coral)"></i></div></div>
+              <div class="rm"><div class="rrow"><span>蔬果达标</span><b id="q3v">5 / 17 天</b></div><div class="bar"><i id="q3b" style="width:29%;background:#a48ad4"></i></div></div>
+              <div class="rm"><div class="rrow"><span>周均折盐摄入</span><b>橙 = 超 5g</b></div>
+                <div class="spark" style="margin:8px 0 0" id="q-spark"></div></div>
+              <div class="rcard"><span id="q-conc">季度结论：外食占比 35%，盐仅 6 天超标 —— 自炊变多，继续保持。</span>
+                <span class="src">趋势由规则层逐周复算</span></div>
+              <div class="rcard warn">⚠ <span id="q-err">68 餐中 9 餐经校对，季度均值误差约 ±18% —— 样本越大，误差越小。</span><span class="src">R-006</span></div>
+              <div class="rfoot">饮食记录与习惯参考 · 不构成医疗建议 · 如有疾病请遵医嘱<i> ⓘ</i></div>
+            </div>
+            <div class="rview ryear">
+              <div class="rm"><div class="rrow"><span>全年记录</span><b id="y1v">187 天 · 760 餐</b></div><div class="bar"><i id="y1b" style="width:65%"></i></div></div>
+              <div class="rm"><div class="rrow"><span id="y2l">盐 · 年均（去年 4.7 ↓）</span><b id="y2v">4.3 g/日</b></div><div class="bar"><i id="y2b" style="width:72%"></i></div></div>
+              <div class="rm"><div class="rrow"><span>月均盐</span><b>橙 = 超标月</b></div>
+                <div class="spark" style="margin:8px 0 0" id="y-spark"></div></div>
+              <div class="rcard"><span id="y-conc">年度最佳变化：外食折盐 5.1 → 4.4g；年度最该改：蔬菜仅 61/187 天达标。</span>
+                <span class="src">指南 2022 准则三/五</span></div>
+              <div class="rfoot">饮食记录与习惯参考 · 不构成医疗建议 · 如有疾病请遵医嘱<i> ⓘ</i></div>
+            </div>
+            <div class="rview rall">
+              <div class="rm"><div class="rrow"><span>累计记录</span><b>1,622 餐 · 421 天 · 3.4 年</b></div><div class="bar"><i style="width:87%"></i></div></div>
+              <div class="rm"><div class="rrow"><span>盐 · 长期趋势</span><b>5.2 → 4.3 g/日</b></div><div class="bar"><i style="width:78%;background:#a48ad4"></i></div></div>
+              <div class="rcard">长期结论：三年日均折盐持续下降，已接近指南 5g；下一个目标是蔬菜达标天数的拐点。
+                <span class="src">所有历史周期均可复算、可导出</span></div>
+              <div class="rfoot">饮食记录与习惯参考 · 不构成医疗建议 · 如有疾病请遵医嘱<i> ⓘ</i></div>
+            </div>
+          </div>
+
+          <!-- ===== 我的 ===== -->
+          <div class="dpage" data-p="me">
+            <div class="groupl" style="margin-top:2px">账号</div>
+            <div class="card" style="border-radius:20px;padding:6px 14px">
+              <div class="prow2"><span>👤 微信账号</span><span class="m">跨设备自动同步</span></div>
+              <div class="prow2"><span>🎯 目标档位</span><span class="m">1800 千卡/日</span></div>
+              <div class="prow2"><span>🔥 连续记录</span><span class="m">12 天</span></div>
+              <div class="prow2"><span>📍 时令参考城市</span><span class="m">北京 · 深秋干季</span></div>
+              <button class="prow2" type="button" style="width:100%;background:none;border:none;text-align:left;cursor:pointer" onclick="showToast('体质与关注：敏感信息 · 单独同意后开启 · 可一键清除')">
+                <span>🧬 体质与关注</span><span class="m">痰湿质 · 血糖关注 ›</span></button>
+              <button class="prow2" type="button" style="width:100%;background:none;border:none;text-align:left;cursor:pointer" onclick="openLang()">
+                <span>🌐 语言 Language</span><span class="m">简体中文 ›</span></button>
+            </div>
+            <div class="groupl">隐私与数据</div>
+            <div class="card" style="border-radius:20px;padding:6px 14px">
+              <div class="prow2"><span>🖼 原图保留期</span><span class="m">识别后 48h 自动销毁</span></div>
+              <div class="prow2"><span>📥 导出我的数据</span><span class="m">JSON / CSV</span></div>
+              <div class="prow2"><span>🗑 删除全部数据</span><span class="m">含缩略图 · 不可恢复</span></div>
+              <div class="prow2"><span>📄 隐私政策</span><span class="m">单独同意 · 可撤回</span></div>
+            </div>
+            <div class="rfoot" style="text-align:left;margin-top:10px">保存：缩略图、菜名与份量档、营养换算 · 不保存：原图、位置、通讯录<i> ⓘ</i><br>
+              绝不做：数据给第三方 · AI 参与内容均带标识</div>
+          </div>
+        </div>
+
+        <!-- edit sheet -->
+        <div class="dsheet sheet-edit" onclick="if(event.target===this)closeSheet()">
+          <div class="sheet">
+            <div class="handle"></div>
+            <div class="st"><b>编辑这餐</b><small>点时间轴卡片才进来 · 平时不用来</small></div>
+            <div class="photo">📷 照片缩略图（原图 48 小时后自动删除）</div>
+            <div class="slabel">AI 认出的菜（点掉不对的）</div>
+            <div class="fchips">
+              <span class="fchip">米饭<i>92%</i></span>
+              <span class="fchip">番茄炒蛋<i>84%</i></span>
+              <span class="fchip">紫菜蛋花汤<i>71%</i></span>
+              <span class="fchip off">＋ 手工加一样</span>
+            </div>
+            <div class="slabel">份量不对才需要动（不改就按「一份」记）</div>
+            <div class="seg">
+              <button type="button">少半碗</button><button type="button" class="on">一碗</button>
+              <button type="button">一碗半</button><button type="button">两碗</button>
+            </div>
+            <div class="srule">拍了什么就是吃了什么：不追问主食、不追问加餐，没拍到的不猜。
+              <small>规则 R-005 · 诚实边界</small></div>
+            <div class="btnrow">
+              <button type="button" class="btnp ghost" onclick="closeSheet()">删除这条</button>
+              <button type="button" class="btnp main" onclick="closeSheet()">保存 ✓</button>
+            </div>
+            <div class="snote" style="margin-top:.4rem">「删除这条」= 这一餐的记录和照片一起删（原图不必等 48h，删了立即没）· 点了会先弹确认，防手滑。已施工：today.delete_meal（施工图 v1.1）</div>
+          </div>
+        </div>
+
+        <div class="dsheet sheet-year" onclick="if(event.target===this)closeSheet()">
+          <div class="sheet">
+            <div class="handle"></div>
+            <div class="st"><b>跳到哪一年？</b><small>首次记录 2023年3月 · 至今 3.4 年</small></div>
+            <div class="ylist">
+              <button type="button" onclick="pickYear(2026)"><b>2026 年</b><small>记录 187 天</small></button>
+              <button type="button" onclick="pickYear(2025)"><b>2025 年</b><small>记录 64 天</small></button>
+              <button type="button" onclick="pickYear(2024)"><b>2024 年</b><small>记录 112 天</small></button>
+              <button type="button" onclick="pickYear(2023)"><b>2023 年</b><small>记录 58 天 · 3月起步</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dsheet sheet-lang" onclick="if(event.target===this)closeSheet()">
+          <div class="sheet">
+            <div class="handle"></div>
+            <div class="st"><b>界面语言 · Language</b><small>只换界面文案 · 你的菜名与记录保持原样</small></div>
+            <div class="ylist">
+              <button type="button" onclick="pickLang('简体中文')"><b>简体中文</b><small>✓ 当前</small></button>
+              <button type="button" onclick="pickLang('English')"><b>English</b><small>界面文案全部切换 · 菜名不机翻</small></button>
+              <button type="button" onclick="pickLang('跟随系统')"><b>跟随系统</b><small>微信语言变 · 界面跟着变</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dtoast" id="toast">已记录 ✓ 拍完即记 · 不用确认，点卡片可修改</div>
+
+        <button class="fab" type="button" onclick="snap()" aria-label="拍照">📷</button>
+        <div class="dnav">
+          <button type="button" data-go="home" onclick="go('home')"><span>●</span>今日</button>
+          <button type="button" data-go="hist" onclick="go('hist')"><span>📅</span>历史</button>
+          <button type="button" data-go="rep"  onclick="go('rep')"><span>📊</span>报告</button>
+          <button type="button" data-go="me"   onclick="go('me')"><span>👤</span>我的</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="card">
+        <h3>🕹 怎么玩</h3>
+        <div class="tryrow"><span class="k">1</span><span>点手机底部<b>胶囊导航</b>切换 今日 / 历史 / 报告 / 我的</span></div>
+        <div class="tryrow"><span class="k">2</span><span>点任意一<b>餐卡</b>（如「加餐 15:40」）→ 编辑页从底部滑出 —— 这就是「事后编辑」，它永不自动弹出</span></div>
+        <div class="tryrow"><span class="k">3</span><span>点右下角绿色<b>快门</b> → 「已记录 ✓」—— 拍完即记，没有任何确认步骤</span></div>
+        <div class="tryrow"><span class="k">4</span><span>报告页时间轴弹性伸缩：<b>周 / 月 / 季 / 年 / 全部</b>，‹ › 翻周期——记录用上几十年也撑得住</span></div>
+        <div class="tryrow"><span class="k">5</span><span>历史页有<b>月 / 年</b>双视图：‹ › 翻月翻年，点标题<b>跳任意年份</b>；年视图一眼看全年，空月不假装有数据</span></div>
+      </div>
+      <div class="card" style="margin-top:.9rem">
+        <h3>📑 六屏速览</h3>
+        <div class="snote"><b>S1</b><span>今日 — 叠层卡（热量/节奏/时令/行动）+ 时间轴；只有改过的标「已校对」</span></div>
+        <div class="snote"><b>S2</b><span>编辑页 — 底部弹层；纠错、调份量、手工补充全在这，「有但不嚷嚷」</span></div>
+        <div class="snote"><b>S3</b><span>历史 — 月/年双视图、跨年跳转；绿点=有记录、橙点=折盐超标</span></div>
+        <div class="snote"><b>S4</b><span>报告 — 周/月/季/年/全部五个周期，样本越大误差越小</span></div>
+        <div class="snote"><b>S5</b><span>月报 — 洞察占比 + 中西医结合建议（指南+时令食养）+ 小知识 + 免责</span></div>
+        <div class="snote"><b>S6</b><span>我的 — 档位/时令城市/语言（多语言弹层）、体质与关注（敏感·单独同意）、原图保留期、导出/删除（PIPL 一等公民）；底部承诺走微字条</span></div>
+      </div>
+      <div class="chips" style="margin-top:1rem">
+        <span class="chip w">没拍到的不猜</span><span class="chip w">估算误差固定披露</span>
+        <span class="chip n">LLM 只措辞 · 不产生新事实</span><span class="chip">记录不足 14 天不出月报</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 流程 ================= -->
+<section class="sec" id="flow">
+  <div class="sec-head"><span class="eyebrow">03 · FLOW</span><h2>一张照片的旅程</h2>
+    <p>拍照路径上没有任何等待与确认 · 识别异步完成</p></div>
+
+  <div class="pipe">
+    <div class="step"><div class="n">1</div><span class="ico">📷</span><b>拍照</b><div class="s">本地压缩 1080p</div></div>
+    <div class="step"><div class="n">2</div><span class="ico">☁️</span><b>直传云存储</b><div class="s">wx.cloud 直连 · 原图不经服务端</div></div>
+    <div class="step"><div class="n">3</div><span class="ico">🤖</span><b>识别</b><div class="s">菜名+置信度+营养</div></div>
+    <div class="step"><div class="n">4</div><span class="ico">✅</span><b>自动入库</b><div class="s">默认「一份」· 原图48h销毁</div></div>
+    <div class="step"><div class="n">5</div><span class="ico">📊</span><b>规则层</b><div class="s">营养素 × 指南 2022</div></div>
+    <div class="step"><div class="n">6</div><span class="ico">📝</span><b>报告</b><div class="s">周=纯规则 · 月=+LLM</div></div>
+  </div>
+
+  <div class="grid g4" style="margin-top:1rem">
+    <div class="card"><span class="ico">⚙️</span><h3>架构 · 腾讯云开发</h3>
+      <div class="chips"><span class="chip">云函数 ×5</span><span class="chip">云数据库</span><span class="chip">云存储</span><span class="chip">免域名·免 ICP</span></div>
+      <p class="foot-note">wx.cloud 直连免鉴权 · 底座 ¥20/月起 + AI 按张计费</p></div>
+    <div class="card"><span class="ico">🧠</span><h3>大脑 · 可插拔</h3>
+      <div class="chips"><span class="chip g">起步：GLM-4V-Flash（免费）</span><span class="chip">升级位：GLM-4.6V / qwen-vl</span><span class="chip">配置切换 · 不发版</span></div>
+      <p class="foot-note">识别与文案同走适配层 · 免费版不够准就升级，代码不动</p></div>
+    <div class="card"><span class="ico">🗂</span><h3>原图的归宿</h3>
+      <div class="chips"><span class="chip g">云存储 48h 定时清理</span><span class="chip g">只留缩略图+结构化数据</span></div>
+      <p class="foot-note">定时触发器云上强制删，不依赖人自觉</p></div>
+    <div class="card"><span class="ico">🧊</span><h3>刻意不做</h3>
+      <div class="chips"><span class="chip w">冷热分层（等账单说话）</span><span class="chip w">跨云厂商</span><span class="chip w">拍照时任何弹窗</span></div>
+      <p class="foot-note">YAGNI — 需要时一条生命周期规则即可</p></div>
+    <div class="card"><span class="ico">📚</span><h3>知识层 · 四库</h3>
+      <div class="chips"><span class="chip">指南+成分表</span><span class="chip">食养语料</span><span class="chip">时令节气</span><span class="chip w">安全库</span></div>
+      <p class="foot-note">建议内容的全部出处 → 见 §05+</p></div>
+  </div>
+</section>
+
+<!-- ================= 04 数据 ================= -->
+<section class="sec" id="data">
+  <div class="sec-head"><span class="eyebrow">04 · DATA</span><h2>数据怎么存</h2>
+    <p>四张表 · 营养快照冻结入库时刻</p></div>
+
+  <div class="ent">
+    <div class="card"><code>users</code>
+      <div class="chips"><span class="chip">openid + unionid</span><span class="chip">目标档位/城市/语言</span><span class="chip">体质·健康关注（敏感）</span><span class="chip">同意版本</span></div>
+      <p class="foot-note">免登录 · openid 静默识别 · 天然跨设备 · 换手机不丢数据 · 敏感字段单独同意、可一键清除</p></div>
+    <span class="rel">1 ⟶ N</span>
+    <div class="card"><code>meals</code>
+      <div class="chips"><span class="chip">餐次/时间</span><span class="chip">校记</span><span class="chip">缩略图</span><span class="chip">来源</span></div>
+      <p class="foot-note">一条=一次拍照 · 默认未校对仍进统计</p></div>
+    <span class="rel">1 ⟶ N</span>
+    <div class="card"><code>meal_items</code>
+      <div class="chips"><span class="chip">标准名+俗名</span><span class="chip">份量档</span><span class="chip">营养快照</span></div>
+      <p class="foot-note">食物库修订不影响历史</p></div>
+    <span class="rel">汇总</span>
+    <div class="card"><code>reports</code>
+      <div class="chips"><span class="chip">周期(周/月/季/年/全部)</span><span class="chip">规则层 JSON</span><span class="chip">LLM 文稿</span><span class="chip">AI 标识</span></div>
+      <p class="foot-note">规则结果永久可复算 · 任意历史周期可重算</p></div>
+  </div>
+
+  <div class="chips" style="margin-top:1rem">
+    <span class="chip">食物库 =《中国食物成分表》标准版</span>
+    <span class="chip">入库五字段缺一不收（gather.py 纪律）</span>
+    <span class="chip">俗名归一：西红柿→番茄</span>
+    <span class="chip w">不足 14 天不出月报</span>
+  </div>
+</section>
+
+<!-- ================= 05 规则 ================= -->
+<section class="sec" id="rules">
+  <div class="sec-head"><span class="eyebrow">05 · RULES</span><h2>每条结论都有出处</h2>
+    <p>规则层出数字 · LLM 说人话 · 没有出处的规则不上线</p></div>
+
+  <div class="grid g3">
+    <div class="card rule"><span class="rid">R-001</span><span class="ico">🔥</span><h3>热量</h3>
+      日摄入 vs 目标档位 ±10% 为达标<span class="src">膳食指南 2022 · 能量附表</span></div>
+    <div class="card rule"><span class="rid">R-002</span><span class="ico">🥚</span><h3>蛋白质</h3>
+      供能比 10–20%，或 ≈1.0 g/kg（男 65 / 女 55 g）<span class="src">DRIs 2023 · 蛋白质 RNI/AMDR</span></div>
+    <div class="card rule"><span class="rid">R-003</span><span class="ico">🧂</span><h3>盐（按钠折算）</h3>
+      &lt; 5g/日（含酱油等隐形盐）<span class="src">膳食指南 2022 · 准则五</span></div>
+    <div class="card rule"><span class="rid">R-004</span><span class="ico">🥬</span><h3>蔬果</h3>
+      蔬菜 300–500g/日 · 水果 200–350g/日<span class="src">膳食指南 2022 · 准则三 · 平衡膳食宝塔</span></div>
+    <div class="card rule hl"><span class="rid">R-005</span><span class="ico">📷</span><h3>拍了就是吃了</h3>
+      默认份量「一份」· 不追问不弹确认 · 没拍到的不猜<span class="src">2026-10-15 评审拍板</span></div>
+    <div class="card rule"><span class="rid">R-006</span><span class="ico">📏</span><h3>误差披露</h3>
+      已校对占比 + 估算误差区间，写进每份报告<span class="src">taiji unmeasured 纪律</span></div>
+  </div>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip">R-1xx 添加糖 / 进餐规律 / 晚食频率 / 时令食养卡… 逐条挂出处后上线</span>
+  </div>
+
+  <div class="sec-head" style="margin-top:2.4rem"><span class="eyebrow">05± · ESTIMATION</span><h2>一张照片怎么算大卡</h2>
+    <p>不假装精确 · 用统计把估算变可信</p></div>
+  <div class="grid g4">
+    <div class="card"><span class="ico">🔬</span><h3>单餐误差 · 说实话</h3>
+      <div class="chips"><span class="chip w">单餐估算 ±25–50%</span><span class="chip">行业诚实值 ±25%</span></div>
+      <p class="foot-note">识别菜品（准）+ 估份量（难）——份量是最大误差源，绝不报「精确到十位」的假数</p></div>
+    <div class="card"><span class="ico">📉</span><h3>长期均值 · 收敛</h3>
+      <div class="chips"><span class="chip g">随机误差 ~1/√n 抵消</span><span class="chip g">周均值 ±6% · 月均值更小</span></div>
+      <p class="foot-note">真正的敌人是系统性偏差（总往高估）→ 用已校对餐反推个人校正系数</p></div>
+    <div class="card"><span class="ico">🍚</span><h3>份量 · 档位制</h3>
+      <div class="chips"><span class="chip">参照物先验：碗径/筷子/盘径</span><span class="chip">只给半份/一份/一份半</span></div>
+      <p class="foot-note">把「猜 217g」降维成「猜档位」——分类比回归稳，且用户一键可纠</p></div>
+    <div class="card"><span class="ico">🔁</span><h3>越用越准</h3>
+      <div class="chips"><span class="chip g">每次改份量=校准数据</span><span class="chip">常吃店/自家碗先验</span></div>
+      <p class="foot-note">校对率 &gt;20% 时月报显著收敛 · v2 加参照物引导拍摄（筷子入镜）</p></div>
+  </div>
+
+  <div class="sec-head" style="margin-top:2.4rem"><span class="eyebrow">05+ · KNOWLEDGE</span><h2>建议内容从哪来 · 知识四库</h2>
+    <p>中西医结合 = 并列出处 · 各说各话 · 绝不混判</p></div>
+  <div class="grid g4">
+    <div class="card"><span class="ico">📊</span><h3>营养规则库 · 现代</h3>
+      <div class="chips"><span class="chip">膳食指南 2022</span><span class="chip">中国食物成分表</span><span class="chip">食物 GI 表</span></div>
+      <p class="foot-note">出数字、可复算 —— 一切结论的底座（R-001~006 由此出）</p></div>
+    <div class="card"><span class="ico">🌿</span><h3>食养语料库 · 传统</h3>
+      <div class="chips"><span class="chip">科普食疗 52 条</span><span class="chip">卫健委食养指南 ×6</span><span class="chip">调护医嘱</span><span class="chip">古籍养生条目</span></div>
+      <p class="foot-note">04-tcm-reference 语料 · 入库五字段缺一不收 · 只引用不背书</p></div>
+    <div class="card"><span class="ico">🍂</span><h3>时令节气库</h3>
+      <div class="chips"><span class="chip">24 节气</span><span class="chip">气候区映射</span><span class="chip">城市手选</span></div>
+      <p class="foot-note">节气×地域只是索引 → 指向语料库条目，不自己编建议</p></div>
+    <div class="card"><span class="ico">🧬</span><h3>因人制宜</h3>
+      <div class="chips"><span class="chip">九种体质 · 国标自评</span><span class="chip">健康关注标签</span><span class="chip">生理期（可选）</span></div>
+      <p class="foot-note">只调提醒优先级与知识卡排序，不出诊疗结论 —— 血糖关注者看到的是「精制糖提醒升级 + GI 知识卡」，不是控糖方案</p></div>
+    <div class="card"><span class="ico">⚠️</span><h3>安全库</h3>
+      <div class="chips"><span class="chip w">药食同源 A 级</span><span class="chip w">药典警示表</span><span class="chip w">CDR 快讯</span></div>
+      <p class="foot-note">safety.py A/C 分级 · 命中即亮警告，优先级高于一切建议</p></div>
+  </div>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip g">并列呈现：指南出数字，食养出参考</span>
+    <span class="chip w">体质自评（国标量表）≠ 辨证论治 · 不做诊疗建议</span>
+    <span class="chip">传统内容必标传统出处</span>
+    <span class="chip">示例：霜降 × 北京干季 → 语料库「润燥」条目（梨 · 百合 · 银耳）</span>
+  </div>
+</section>
+
+<!-- ================= 06 合规 ================= -->
+<section class="sec" id="comp">
+  <div class="sec-head"><span class="eyebrow">06 · COMPLIANCE</span><h2>合规与隐私 · 四道门</h2>
+    <p>合规是代码不是口号</p></div>
+
+  <div class="grid g4">
+    <div class="card"><span class="ico">🚫</span><h3>禁词门</h3>
+      <div class="chips"><span class="chip w">治疗</span><span class="chip w">疗效</span><span class="chip w">降三高</span><span class="chip w">瘦身承诺</span></div>
+      <p class="foot-note">wording.py 移植 · NFKC 归一化 · 养生话术（清热/祛湿/降火）同样拦</p></div>
+    <div class="card"><span class="ico">🏷</span><h3>AI 标识 · 双标识</h3>
+      <div class="chips"><span class="chip n">显式：界面标「AI 生成」</span><span class="chip n">隐式：元数据嵌入</span></div>
+      <p class="foot-note">《AI 生成合成内容标识办法》2025-09-01 施行 · GB 45438-2025</p></div>
+    <div class="card"><span class="ico">🔒</span><h3>隐私</h3>
+      <div class="chips"><span class="chip g">原图 48h 销毁</span><span class="chip g">单独同意·可撤回</span><span class="chip g">导出/删除一等公民</span><span class="chip g">体质/生理期再单独同意</span></div>
+      <p class="foot-note">饮食记录可推断健康状况 → PIPL 从严；体质/生理期属敏感信息，再走一次单独同意、可一键清除、不进任何聚合</p></div>
+    <div class="card"><span class="ico">📋</span><h3>类目与主体</h3>
+      <div class="chips"><span class="chip w">AI 内容 ⇒ 非个人主体</span><span class="chip">个体工商户 + 深度合成类目</span><span class="chip">第三方模型授权路径</span><span class="chip">两步走：体验版先行 6–12 个月（15 名体验成员）</span></div>
+      <p class="foot-note">调智谱已备案模型：备案合同+算法备案号+授权书即可过审 · 避开医疗健康类目</p></div>
+    <div class="card"><span class="ico">🪧</span><h3>免责的呈现 · 三层</h3>
+      <div class="chips"><span class="chip g">页底常驻微字条（证券式）</span><span class="chip">随文标注「传统食养参考」</span><span class="chip">ⓘ 展开完整版</span></div>
+      <p class="foot-note">微字 ≠ 藏起来：位置固定 · 每份报告必有 · ≥10px 可读可点</p></div>
+  </div>
+  <div class="chips" style="margin-top:1rem">
+    <span class="chip">页底微字条：饮食记录与习惯参考 · 不构成医疗建议 —— 像证券 App「股市有风险」常驻一行，不占内容卡</span>
+    <span class="chip">完整免责句收进 ⓘ 与隐私政策页：提供饮食记录与一般膳食参考，不诊断、不治疗任何疾病</span>
+    <span class="chip">中医内容免责：传统食养仅供参考，不替代医师意见 · 出处必标 · 随文标注</span>
+  </div>
+</section>
+
+<!-- ================= 06+ 商用门槛 ================= -->
+<section class="sec" id="biz">
+  <div class="sec-head"><span class="eyebrow">06+ · COMMERCIAL</span><h2>商用门槛</h2>
+    <p>按商用软件标准要求自己 · 借鉴 New Colleague 工程纪律</p></div>
+
+  <div class="grid g4">
+    <div class="card"><span class="ico">7️⃣</span><h3>七态覆盖</h3>
+      <div class="chips"><span class="chip">加载/空/部分</span><span class="chip">过期/不可用</span><span class="chip">无权限/待核实</span></div>
+      <p class="foot-note">识别失败 ≠ 无记录 · 计数未知保留未知，不显示 0</p></div>
+    <div class="card"><span class="ico">📐</span><h3>量化性能门</h3>
+      <div class="chips"><span class="chip">拍照→卡片可编辑 p95 &lt; 2s</span><span class="chip">识别接口 p95 &lt; 1s</span></div>
+      <p class="foot-note">冷/热分开测 · 未测必须标「未测」· 不许写「性能已通过」</p></div>
+    <div class="card"><span class="ico">🧾</span><h3>需求追踪矩阵</h3>
+      <div class="chips"><span class="chip">需求→设计→源码→验收→结果</span></div>
+      <p class="foot-note">一行一档 · 防文档与实现脱节 · 改需求先改矩阵</p></div>
+    <div class="card"><span class="ico">🚢</span><h3>验收分层 + 发版基线</h3>
+      <div class="chips"><span class="chip">构建/自动测试/真机/签字</span><span class="chip">CHANGELOG+SHA</span></div>
+      <p class="foot-note">四层分开登记，不许一个「通过」打包 · 每版冻结源码清单</p></div>
+  </div>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip w">低置信度识别 → 标「待核实」，不静默入库</span>
+    <span class="chip w">上传失败重试必须幂等 · 绝不产生重复记录</span>
+    <span class="chip">修订日志纪律：每次改文档记录订正了什么事实</span>
+  </div>
+</section>
+
+<!-- ================= 06++ 国际化 ================= -->
+<section class="sec" id="i18n">
+  <div class="sec-head"><span class="eyebrow">06++ · I18N</span><h2>国际化 · 换语言不换架构</h2>
+    <p>用户手选优先 · 菜名永不机翻 · 缺翻译回落中文</p></div>
+
+  <div class="grid g4">
+    <div class="card"><span class="ico">🌐</span><h3>语言档位</h3>
+      <div class="chips"><span class="chip g">首发 zh-CN + en</span><span class="chip">目录平铺 · 加语言=加目录</span></div>
+      <p class="foot-note">后续按用户分布扩展（ja/ko/…）· 不改一行代码</p></div>
+    <div class="card"><span class="ico">🧭</span><h3>语言从哪来</h3>
+      <div class="chips"><span class="chip">① 手选（跟账号走）</span><span class="chip">② 本地缓存</span><span class="chip">③ 微信语言</span><span class="chip">④ zh 兜底</span></div>
+      <p class="foot-note">不猜 —— 海外华人手机是英文，不代表想看英文界面</p></div>
+    <div class="card"><span class="ico">🔑</span><h3>文案纪律</h3>
+      <div class="chips"><span class="chip">key 平铺两级 模块.语义名</span><span class="chip">插值 {n} 两边同名</span></div>
+      <p class="foot-note">例：home.greeting / rep.na.warn / hist.empty · 永不显示键名</p></div>
+    <div class="card"><span class="ico">🛡</span><h3>自动守卫</h3>
+      <div class="chips"><span class="chip">中英 key 完全一致</span><span class="chip">目标语言无中文残留</span><span class="chip">禁硬编码中文扫描</span></div>
+      <p class="foot-note">四重一致性测试进 CI · 语言名用自名：中文 / English</p></div>
+  </div>
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip w">用户内容不翻译：菜名、AI 识别结果、备注保持原样</span>
+    <span class="chip">跨语食物名走食物库多语字段：番茄 / tomato · 不机翻</span>
+    <span class="chip">日期与数字用系统 Intl · 跟语言走</span>
+    <span class="chip">时令节气按所选城市计算，不随语言变</span>
+  </div>
+</section>
+
+<!-- ================= 07 路线 ================= -->
+<section class="sec" id="road">
+  <div class="sec-head"><span class="eyebrow">07 · ROADMAP</span><h2>路线图</h2>
+    <p>先让自己连吃七天</p></div>
+
+  <div class="road">
+    <div class="grid g4">
+      <div class="card ms"><span class="ver">v0.1</span> 记录闭环
+        <p class="mini" style="margin:.25rem 0 0">拍照→自动入库→日历 · 编辑弹层 · 原图48h删除</p>
+        <p class="ok"><b>验收</b> 连吃 7 天，每餐 = 按一次快门 ≤3 秒</p></div>
+      <div class="card ms"><span class="ver">v0.2</span> 周小结
+        <p class="mini" style="margin:.25rem 0 0">规则层 R-001~006 · 纯规则无 LLM</p>
+        <p class="ok"><b>验收</b> 每个数字可回溯到餐</p></div>
+      <div class="card ms"><span class="ver">v0.3</span> 月度报告
+        <p class="mini" style="margin:.25rem 0 0">通义表达层 · 禁词门 · AI 标识</p>
+        <p class="ok"><b>验收</b> 禁词扫描 0 漏过</p></div>
+      <div class="card ms"><span class="ver">v1.0</span> 上线
+        <p class="mini" style="margin:.25rem 0 0">备案过审 · 类目审核 · 分享卡片 · 个体户注册后启动</p>
+        <p class="ok"><b>验收</b> 微信审核通过</p></div>
+      <div class="card ms"><span class="ver">v1.1</span> 知识层
+        <p class="mini" style="margin:.25rem 0 0">时令节气卡 · 食养语料（逐条出处）· 城市手选 · 安全库警告 · 周报推送（订阅攒授权）</p>
+        <p class="ok"><b>验收</b> 传统内容 100% 带出处 · 禁词门拦住养生话术</p></div>
+      <div class="card ms"><span class="ver">v1.2</span> 多语言
+        <p class="mini" style="margin:.25rem 0 0">zh + en 目录 · 语言跟账号走 · 四重一致性守卫进 CI</p>
+        <p class="ok"><b>验收</b> 守卫测试 0 红 · 缺翻译回落中文不露键名</p></div>
+      <div class="card ms"><span class="ver">v1.3</span> 因人制宜
+        <p class="mini" style="margin:.25rem 0 0">体质自评（GB/T 46939—2025）· 健康关注标签 · 生理期提醒加权 · 单独同意</p>
+        <p class="ok"><b>验收</b> 同一餐不同体质 → 不同提醒侧重 · 清除体质立即回退默认</p></div>
+    </div>
+  </div>
+
+  <div class="chips" style="margin-top:1rem">
+    <span class="chip w">最大风险 = 份量与漏记 → 默认一份 + 事后可改 + 误差披露 · 不追问</span>
+    <span class="chip w">疑似漏拍只提示在周报里，绝不恢复拍照追问</span>
+  </div>
+</section>
+
+<!-- ================= 08 待拍板 ================= -->
+<section class="sec" id="todo">
+  <div class="sec-head"><span class="eyebrow">08 · OPEN</span><h2>待拍板</h2>
+    <p>四件事，定了就开工</p></div>
+
+  <div class="grid g4">
+    <div class="card"><span class="ico">📖</span><h3>营养数据源 ✓</h3><p class="foot-note">GitHub 实搜已定：成分表第 6 版 1677 条 JSON（Sanotsu，双模型交叉+人工复核，含 GI 与中英文名）+ 菜品 1643 条（foodwake）· 官方平台抽查 · 商用前核授权线</p></div>
+    <div class="card"><span class="ico">🌿</span><h3>知识库 ✓ 能收尽收</h3><p class="foot-note">卫健委食养指南 6 部（官方免费·中西医结合）+ 24 节气映射 + 语料 52 条 · 五字段质量门不变</p></div>
+    <div class="card"><span class="ico">⏳</span><h3>时间窗</h3><p class="foot-note">按个体工商户准备 · 半年–一年内不注册 → 体验版长期运营：攒记录 · 建数据 · 勘探 · 上线随注册解冻</p></div>
+    <div class="card"><span class="ico">🏷</span><h3>产品名</h3><p class="foot-note">「小食光」已定名(2026-10-18) · 英文名 Yumtime（2026-10-24 拍板，SnapBite 弃用：词典/俚语库/AppStore 三查干净）· 微信全名「小食光Yumtime」待 mp 后台改名</p></div>
+  </div>
+
+  <div class="chips" style="margin-top:.9rem">
+    <span class="chip g">默认项（可否决）：时区=手机本地时刻 · AI 失败→手动选菜+模板文案</span>
+    <span class="chip">推送=订阅攒授权：记录后顺手攒一次授权，周报推送 v1.1 开（可否决）</span>
+    <span class="chip">备案与类目：随个体户注册解冻（半年–一年），不阻塞开发</span>
+    <a class="chip n" href="build-plan-v1.html" style="text-decoration:none">施工图 v1 已出 →（模块·接口·验收）</a>
+  </div>
+
+  <div class="done" style="margin-top:1rem">
+    <b>已拍板 ✓</b>拍照零追问 · 默认份量「一份」 · 确认页降级为事后编辑弹层 · 补充入口不缺省显示 · 视觉走深藏青×薄荷×薰衣草纸（New Colleague 语言） · 数据层=腾讯云开发（免域名免 ICP） · 大脑可插拔（配置切换不发版） · 起步大脑=智谱 GLM-4V-Flash（永久免费，限额/QPS 实测后定） · 自用阶段单环境按量付费 · 因人制宜=国标体质自评+提醒个性化（不做诊疗） · 第一步=体验版先行（免审核免备案） · 营养数据=GitHub 开源（成分表第 6 版 1677 条 + 菜品 1643 条，官方平台抽查） · 知识库=能收尽收（食养指南 6 部打底） · 主体=按个体户准备、半年–一年后注册
+  </div>
+</section>
+
+<p class="foot-note" style="text-align:center;margin-top:4rem">
+小食光 · 产品设计 v0.4 · 2026-10-17 · 单文件自包含（原型可交互）· 设计纪律：出处 / 边界 / 不装</p>
+
+<script>
+var ds = document.getElementById('ds');
+var toastTimer = null;
+function go(p){
+  ds.dataset.page = p;
+  var titles = {home:'早上好，今天吃了什么？', hist:'历史 · 10月', rep:'报告', me:'我的'};
+  document.getElementById('htitle').textContent = titles[p] || '';
+}
+var REP = {kind:'week', i:1};
+var RLABEL = {
+  week:['2026年 · 第41周（10.5–10.11）','2026年 · 第42周（10.12–10.18）','2026年 · 第43周（10.19–10.25）'],
+  month:['2026年9月','2026年10月','2026年11月（进行中）'],
+  quarter:['2026 Q3（7–9月）','2026 Q4（10–12月 · 进行中）'],
+  year:['2025 年','2026 年'],
+  all:['2023.3 – 至今 · 共 3.4 年']
+};
+var RSTART = {week:1, month:1, quarter:1, year:1, all:0};
+function setRep(v){ ds.dataset.rep = v; REP.kind = v; REP.i = RSTART[v]; renderRep(); }
+function repShift(d){
+  if(REP.kind === 'all') return;
+  REP.i += d;
+  if(REP.i < 0) REP.i = 0;
+  if(REP.i > RLABEL[REP.kind].length - 1) REP.i = RLABEL[REP.kind].length - 1;
+  renderRep();
+}
+
+/* ---- 报告：每个周期有自己的数据，箭头翻页即换内容 ---- */
+var WD = [
+  {r:[['热量 · 达标 4/7 天','1655/1800',92],['蛋白质 · 达标 3/7 天','54g/日均值',54],['盐 · 超 5g 6/7 天','6.1g/日均值',100],['蔬果 · 达标 1/7 天','260g/日均值',30]],
+   top:'国庆假期外食扎堆，盐连续 6 天超 5g，蔬果几乎断档。',
+   err:'21 餐你校对过 2 餐，19 餐按默认份量估算，误差约 ±25%；只有拍了的才被统计。'},
+  {r:[['热量 · 达标 5/7 天','1420/1800',71],['蛋白质 · 达标 4/7 天','58g/日均值',57],['盐 · 超 5g 4/7 天','5.4g/日均值',88],['蔬果 · 达标 2/7 天','310g/日均值',29]],
+   top:'盐连续 4 天超 5g，主要来自外卖与酱菜。',
+   err:'21 餐你校对过 3 餐，18 餐按默认份量估算，误差约 ±25%；只有拍了的才被统计。'},
+  {r:[['热量 · 达标 3/4 天','1505/1800',75],['蛋白质 · 达标 2/4 天','60g/日均值',60],['盐 · 超 5g 1/4 天','4.9g/日均值',78],['蔬果 · 达标 2/4 天','340g/日均值',34]],
+   top:'本周自炊变多，盐首次回落到 5g 以内。',
+   err:'12 餐你校对过 1 餐，本周进行中，误差约 ±25%；只有拍了的才被统计。'}
+];
+var MD = [
+  {ai:'规律：早餐稳定 7–8 点，蛋白质达标 22 天。留意：①外食占比 45%（假期聚餐多）②盐月均 5.6g ③蔬菜仅 11 天达标。', n:18, o:45,
+   sug:'① 外食点餐备注「少盐」② 每天多一份蔬菜 —— 以上出自指南；③ 秋分前后煮梨百合粥 —— 传统食养参考。',
+   src:'指南 2022 准则三/五 · 食养语料（秋分条）'},
+  {ai:'规律：早餐稳定 7–8 点，蛋白质周中好于周末。留意：①晚 8 点后进食 14 次；②蔬菜仅 9 天达标；③盐偏高与外食相关（外食日均折盐 5.4g，自炊 3.2g）。', n:16, o:38,
+   sug:'① 晚餐提前 1 小时 ② 每天多一份蔬菜 —— 以上出自指南；③ 深秋加一份百合银耳羹当加餐 —— 传统食养参考。',
+   src:'指南 2022 准则三/六 · 食养语料（霜降条）'},
+  {ai:'本月进行中（至 11.17）：早餐规律保持。留意：①晚 8 点后进食 6 次；②蔬菜 5 天达标。', n:21, o:33,
+   sug:'① 晚餐提前 1 小时 ② 每天多一份蔬菜 —— 以上出自指南；③ 立冬后萝卜白菜炖汤当家常 —— 传统食养参考。',
+   src:'指南 2022 准则三/六 · 食养语料（立冬条）'}
+];
+var QD = [
+  {a:'55 / 92 天', aw:60, s:'41 / 92 天', sw:45, v:'33 / 92 天', vw:36,
+   sp:[62,58,88,85,90,72,68,55,60,84,78,52,66],
+   conc:'季度结论：暑期外食占比 45%，盐超标 41 天 —— Q4 已开始回落。',
+   err:'276 餐中 52 餐经校对，季度均值误差约 ±13% —— 样本越大，误差越小。'},
+  {a:'12 / 17 天', aw:71, s:'6 / 17 天', sw:35, v:'5 / 17 天', vw:29,
+   sp:[70,82,58],
+   conc:'季度结论：外食占比 35%，盐仅 6 天超标 —— 自炊变多，继续保持。',
+   err:'68 餐中 9 餐经校对，季度均值误差约 ±18% —— 样本越大，误差越小。'}
+];
+var YD = [
+  {rec:'64 天 · 245 餐', rw:22, lab:'盐 · 年均（前年 5.0 ↓）', val:'4.7 g/日', vw:78,
+   sp:[92,78,72,68,75,70,65,72,84,90,80,70],
+   conc:'年度结论：记录断续（64 天），但 11–12 月连上 60 天 —— 习惯在 2026 年成型。'},
+  {rec:'187 天 · 760 餐', rw:65, lab:'盐 · 年均（去年 4.7 ↓）', val:'4.3 g/日', vw:72,
+   sp:[88,72,66,60,55,62,58,52,56,92],
+   conc:'年度最佳变化：外食折盐 5.1 → 4.4g；年度最该改：蔬菜仅 61/187 天达标。'}
+];
+function setTxt(id, v){ document.getElementById(id).textContent = v; }
+function setBar(id, w){ document.getElementById(id).style.width = w + '%'; }
+function mkSpark(id, arr){
+  document.getElementById(id).innerHTML = arr.map(function(h){
+    return '<div' + (h > 80 ? ' class="bad"' : '') + ' style="height:' + h + '%"></div>';
+  }).join('');
+}
+function rWeek(i){
+  var d = WD[i], ids = [['w1l','w1v','w1b'],['w2l','w2v','w2b'],['w3l','w3v','w3b'],['w4l','w4v','w4b']];
+  for(var k = 0; k < 4; k++){
+    setTxt(ids[k][0], d.r[k][0]); setTxt(ids[k][1], d.r[k][1]); setBar(ids[k][2], d.r[k][2]);
+  }
+  setTxt('w-top', d.top); setTxt('w-err', d.err);
+}
+function rMonth(i){
+  var d = MD[i];
+  setTxt('m-ai', d.ai); setTxt('m1v', d.n + '%'); setBar('m1b', d.n);
+  setTxt('m2v', d.o + '%'); setBar('m2b', d.o);
+  setTxt('m-sug', d.sug); setTxt('m-sugsrc', d.src);
+}
+function rQuarter(i){
+  var d = QD[i];
+  setTxt('q1v', d.a); setBar('q1b', d.aw); setTxt('q2v', d.s); setBar('q2b', d.sw);
+  setTxt('q3v', d.v); setBar('q3b', d.vw); mkSpark('q-spark', d.sp);
+  setTxt('q-conc', d.conc); setTxt('q-err', d.err);
+}
+function rYear(i){
+  var d = YD[i];
+  setTxt('y1v', d.rec); setBar('y1b', d.rw); setTxt('y2l', d.lab); setTxt('y2v', d.val); setBar('y2b', d.vw);
+  mkSpark('y-spark', d.sp); setTxt('y-conc', d.conc);
+}
+var RFN = {week:rWeek, month:rMonth, quarter:rQuarter, year:rYear};
+function renderRep(){
+  setTxt('repLabel', RLABEL[REP.kind][REP.i]);
+  var n = RLABEL[REP.kind].length;
+  document.getElementById('rp-prev').disabled = REP.i <= 0;
+  document.getElementById('rp-next').disabled = REP.i >= n - 1;
+  RFN[REP.kind](REP.i);
+}
+function openSheet(){ ds.dataset.sheet = 'open'; }
+function closeSheet(){ ds.dataset.sheet = ''; }
+function showToast(msg){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+}
+function snap(){
+  showToast('已记录 ✓ 拍完即记 · 不用确认，点卡片可修改');
+}
+function openLang(){ ds.dataset.sheet = 'lang'; }
+function pickLang(l){
+  closeSheet();
+  showToast('界面语言：' + l + ' · 界面文案切换，菜名与记录保持原样');
+}
+
+/* ---- 历史：月/年双视图，跨年翻页与跳转 ---- */
+var HIST = {y:2026, m:10, mode:'month'};
+var HSAMPLE = {
+  '2026-10':{has:[1,2,4,5,6,8,9,10,12,13,14,15,16,17], warn:[9,16], days:21},
+  '2026-09':{has:[2,5,8,11,14,17,20,23,26,29], warn:[19,26], days:16},
+  '2026-05':{has:[3,10,17,24,31], warn:[], days:5},
+  '2025-10':{has:[6,13,20,27], warn:[18], days:4}
+};
+function hkey(y,m){ return y + '-' + (m < 10 ? '0' : '') + m; }
+function histShift(d){
+  if(HIST.mode === 'month'){
+    HIST.m += d;
+    if(HIST.m > 12){ HIST.m = 1; HIST.y += 1; }
+    if(HIST.m < 1){ HIST.m = 12; HIST.y -= 1; }
+  } else { HIST.y += d; }
+  if(HIST.y < 2023) HIST.y = 2023;
+  if(HIST.y > 2026) HIST.y = 2026;
+  if(HIST.y === 2026 && HIST.m > 10) HIST.m = 10;
+  renderHist();
+}
+function histModeSet(mo){ HIST.mode = mo; renderHist(); }
+function histPick(m){ HIST.m = m; HIST.mode = 'month'; renderHist(); }
+function openYear(){ ds.dataset.sheet = 'year'; }
+function pickYear(y){ HIST.y = y; closeSheet(); renderHist(); }
+function renderHist(){
+  var t = document.getElementById('histTitle');
+  if(HIST.mode === 'year'){ t.textContent = HIST.y + '年'; renderYear(); }
+  else { t.textContent = HIST.y + '年' + HIST.m + '月'; renderMonth(); }
+  document.getElementById('hm-month').classList.toggle('on', HIST.mode === 'month');
+  document.getElementById('hm-year').classList.toggle('on', HIST.mode === 'year');
+}
+function renderMonth(){
+  var y = HIST.y, m = HIST.m, s = HSAMPLE[hkey(y,m)];
+  var off = (new Date(y, m-1, 1).getDay() + 6) % 7;
+  var nd = new Date(y, m, 0).getDate();
+  var h = '<div class="cal"><span class="hd">一</span><span class="hd">二</span><span class="hd">三</span><span class="hd">四</span><span class="hd">五</span><span class="hd">六</span><span class="hd">日</span>';
+  for(var i = 0; i < off; i++) h += '<span class="hd"></span>';
+  for(var d = 1; d <= nd; d++){
+    var c = [];
+    if(s && s.has.indexOf(d) >= 0) c.push('has');
+    if(s && s.warn.indexOf(d) >= 0) c.push('warn');
+    if(y === 2026 && m === 10 && d === 17) c.push('on');
+    h += '<button type="button" class="' + c.join(' ') + '">' + d + '</button>';
+  }
+  h += '</div>';
+  if(y === 2026 && m === 10){
+    h += '<div class="daycard"><b>10月17日（今天）</b><small>3 餐 1 加餐 · 1420 千卡</small>'
+       + '<div class="spark"><div style="height:40%"></div><div style="height:55%"></div><div style="height:62%"></div><div style="height:48%"></div><div style="height:70%"></div><div style="height:58%"></div><div class="bad" style="height:92%"></div></div>'
+       + '<small>近 7 天折盐摄入（橙 = 超 5g/日）· 绿点 = 有记录</small>'
+       + '<div class="rcard">橙色那天是周六外食 —— 点回看当天的照片与记录。</div></div>';
+  } else if(s){
+    h += '<div class="daycard"><b>' + y + '年' + m + '月 · 记录 ' + s.days + ' 天</b>'
+       + '<small>' + (s.warn.length ? '其中 ' + s.warn.length + ' 天折盐超标 · ' : '') + '点日期可回看当天照片</small></div>';
+  } else {
+    h += '<div class="empty">这个月没有记录<br><span style="font-size:10px;color:#a5b0bf">‹ › 翻月 · 切「年」看总览 · 点标题跳年份</span></div>';
+  }
+  document.getElementById('histBody').innerHTML = h;
+}
+function renderYear(){
+  var total = 0, h = '';
+  for(var m = 1; m <= 12; m++){
+    var s = HSAMPLE[hkey(HIST.y, m)];
+    var future = (HIST.y > 2026) || (HIST.y === 2026 && m > 10);
+    if(s) total += s.days;
+    var cls = 'ymon', txt;
+    if(future){ cls += ' none'; txt = '<small>未到</small>'; }
+    else if(s){ txt = '<small>记录 ' + s.days + ' 天' + (s.warn.length ? ' · 超 ' + s.warn.length : '') + '</small>'; }
+    else { cls += ' none'; txt = '<small>无记录</small>'; }
+    h += '<button type="button" class="' + cls + '" onclick="histPick(' + m + ')"><b>' + m + '月</b>' + txt + '</button>';
+  }
+  var head = '<div class="daycard" style="margin:0 0 10px"><b>' + HIST.y + ' 年 · 记录 ' + total + ' 天</b><small>点任意月份进入当月日历 · 空月不假装有数据</small></div>';
+  document.getElementById('histBody').innerHTML = head + '<div class="ygrid">' + h + '</div>';
+}
+renderHist();
+renderRep();
+</script>
+</body>
+</html>

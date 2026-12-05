@@ -1,0 +1,98 @@
+<view class="page">
+  <!-- 顶栏：‹ 标题(跳年) › | 月/年切换 -->
+  <view class="hbar">
+    <view class="hn {{prevOff ? 'is-off' : ''}}" bindtap="onPrevTap">‹</view>
+    <view class="ht" bindtap="onTitleTap">
+      <view class="b">{{title}}</view>
+      <view class="s">{{texts.jump}}</view>
+    </view>
+    <view class="hn {{nextOff ? 'is-off' : ''}}" bindtap="onNextTap">›</view>
+    <view class="hseg">
+      <view class="seg-btn {{mode === 'month' ? 'on' : ''}}" data-mode="month" bindtap="onModeTap">{{texts.month}}</view>
+      <view class="seg-btn {{mode === 'year' ? 'on' : ''}}" data-mode="year" bindtap="onModeTap">{{texts.year}}</view>
+    </view>
+  </view>
+
+  <!-- 加载失败：重试（绝不摆演示数据） -->
+  <view wx:if="{{loadErr}}" class="empty" bindtap="onRetry">
+    <view>{{texts.loadErr}}</view>
+    <view class="empty-hint">{{texts.retry}}</view>
+  </view>
+
+  <!-- 月视图：月份块列表（滚动到底自动加载更早月份） -->
+  <block wx:if="{{mode === 'month' && !loadErr}}">
+    <view class="mblock" wx:for="{{months}}" wx:for-item="mo" wx:key="title">
+      <view class="cal">
+        <view class="hd" wx:for="{{weekHead}}" wx:for-item="w" wx:key="*this">{{w}}</view>
+        <block wx:for="{{mo.cells}}" wx:for-item="c" wx:key="i">
+          <view wx:if="{{c.blank}}" class="cell blank"></view>
+          <view
+            wx:else
+            class="cell {{c.today ? 'on' : ''}} {{c.has ? 'has' : ''}} {{c.warn ? 'warn' : ''}}"
+            data-y="{{mo.y}}" data-m="{{mo.m}}" data-d="{{c.d}}"
+            bindtap="onDayTap">{{c.d}}</view>
+        </block>
+      </view>
+
+      <view wx:if="{{mo.daycard}}" class="daycard">
+        <view class="b">{{mo.daycard.title}}</view>
+        <view class="s" wx:if="{{mo.daycard.sub}}">{{mo.daycard.sub}}</view>
+        <view wx:if="{{mo.daycard.spark}}" class="spark">
+          <view
+            wx:for="{{mo.daycard.spark}}" wx:key="*this"
+            class="bar {{item > 80 ? 'bad' : ''}}" style="height: {{item}}%"></view>
+        </view>
+        <view class="s" wx:if="{{mo.daycard.note}}">{{mo.daycard.note}}</view>
+        <view wx:if="{{mo.daycard.tip}}" class="rcard">{{mo.daycard.tip}}</view>
+      </view>
+
+      <view wx:elif="{{mo.monthNote}}" class="mnote">{{mo.monthNote}}</view>
+
+      <view wx:elif="{{!mo.hasStat}}" class="empty">
+        <image class="empty-img" src="/assets/img/empty_month.jpg" mode="aspectFit" />
+        <view>{{texts.empty}}</view>
+        <view class="empty-hint">{{texts.emptyHint}}</view>
+      </view>
+    </view>
+    <view wx:if="{{loadingOlder}}" class="loading">{{texts.loading}}</view>
+  </block>
+
+  <!-- 年视图：12 个月汇总 -->
+  <block wx:if="{{mode === 'year' && !loadErr}}">
+    <view class="daycard head">
+      <view class="b">{{texts.yearHead}} · {{texts.recN}} {{yearTotal}} {{texts.dayUnit}}</view>
+      <view class="s">{{texts.yearHint}}</view>
+    </view>
+    <view class="ygrid">
+      <view
+        wx:for="{{yearCells}}" wx:key="m"
+        class="ymon {{item.state !== 'ok' ? 'none' : ''}}"
+        data-m="{{item.m}}" data-state="{{item.state}}"
+        bindtap="onYearCellTap">
+        <view class="b">{{item.m}}{{texts.monthUnit}}</view>
+        <view wx:if="{{item.state === 'future'}}" class="s">{{texts.future}}</view>
+        <view wx:elif="{{item.state === 'ok'}}" class="s">{{item.note}}</view>
+        <view wx:else class="s">{{texts.none}}</view>
+      </view>
+    </view>
+  </block>
+</view>
+
+<!-- 跳年弹层 -->
+<view wx:if="{{yearSheet.show}}" class="dsheet-mask" bindtap="onYearSheetClose">
+  <view class="sheet" catchtap="onSheetNoop">
+    <view class="handle"></view>
+    <view class="st">
+      <view class="b">{{texts.sheetT}}</view>
+      <view class="s">{{yearSheet.sub}}</view>
+    </view>
+    <view class="ylist">
+      <view
+        wx:for="{{yearSheet.list}}" wx:key="y"
+        class="yitem" data-y="{{item.y}}" bindtap="onYearPick">
+        <view class="b">{{item.y}} {{texts.yearUnit}}</view>
+        <view class="s">{{item.note}}</view>
+      </view>
+    </view>
+  </view>
+</view>

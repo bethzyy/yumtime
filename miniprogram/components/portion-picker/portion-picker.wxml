@@ -1,0 +1,9 @@
+<view class="pp">
+  <view class="seg">
+    <button
+      wx:for="{{tiers}}" wx:key="v"
+      class="seg-btn {{value === item.v ? 'on' : ''}}"
+      data-v="{{item.v}}" bindtap="onPick">{{item.label}}</button>
+  </view>
+  <view class="hint">参照物：{{hint}}</view>
+</view>

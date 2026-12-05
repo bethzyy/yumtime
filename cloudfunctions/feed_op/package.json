@@ -1,0 +1,9 @@
+{
+  "name": "feed_op",
+  "version": "1.0.0",
+  "description": "diet-snap cloudfunction: feed_op (like/unlike/withdraw/report, v0.6)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

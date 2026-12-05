@@ -1,0 +1,140 @@
+<view class="page">
+  <!-- 头部问候 -->
+  <view class="dhead">
+    <view class="ava">{{avaText}}</view>
+    <view class="copy">
+      <view class="b">{{header.greeting}}</view>
+      <view class="s">{{header.sub}}</view>
+    </view>
+    <view class="bell" bindtap="onBellTap">
+      <text>🔔</text>
+      <view wx:if="{{bellDot}}" class="dot"></view>
+    </view>
+  </view>
+
+  <!-- 慢生活晨光横幅 -->
+  <view class="hero-wrap">
+    <image class="hero" src="/assets/img/hero_today.jpg" mode="aspectFill" />
+  </view>
+
+  <!-- v0.7 今天放假卡（is_rest=true 才渲染：一键休战，不算断、不用补记） -->
+  <view wx:if="{{isRest}}" class="hcard rest">
+    <view class="top"><view class="sym">🏖</view><text>{{rest.t}}</text></view>
+    <view class="small">{{rest.s}}</view>
+    <view class="rest-btn" catchtap="onRestToggle">{{rest.cancel}}</view>
+  </view>
+
+  <!-- 叠层卡区 -->
+  <view class="hcard navy">
+    <view class="top"><view class="sym">🔥</view><text>{{titleToday}}</text></view>
+    <view class="h4">{{kcal.sum}} <text class="unit">/ {{kcal.target}} {{kcalUnit}}</text></view>
+    <view class="mini3">
+      <view class="m"><text>{{nutProtein}}</text><view class="b">{{kcal.protein}}</view></view>
+      <view class="m"><text>{{nutSalt}}</text><view class="b {{kcal.saltBad ? 'bad' : ''}}">{{kcal.salt}}</view></view>
+      <view class="m"><text>{{nutFiber}}</text><view class="b">{{kcal.fiber}}</view></view>
+    </view>
+  </view>
+
+  <view class="hcard lilac">
+    <view class="top"><view class="sym">📈</view><text>{{titleRhythm}}</text></view>
+    <view class="h4">{{rhythm.title}}</view>
+    <view class="small">{{rhythm.note}}</view>
+  </view>
+
+  <view class="hcard solar" wx:if="{{solar.term}}">
+    <image class="solar-img" src="/assets/img/solar_tea.jpg" mode="aspectFill" />
+    <view class="top"><view class="sym">🍂</view><text>{{titleSeasonal}} · {{solar.term}}</text></view>
+    <view class="h4">{{solar.title}}</view>
+    <view class="small">{{solar.note}}</view>
+    <view class="src">{{srcPrefix}} {{solar.source}}</view>
+  </view>
+
+  <view class="hcard mint">
+    <view class="top"><view class="sym">💡</view><text>{{titleNow}}</text></view>
+    <view class="h4">{{action.title}}</view>
+    <view class="small">{{action.note}}</view>
+  </view>
+
+  <view wx:if="{{loadErr}}" class="demo-banner" bindtap="onLoadErrRetry">{{loaderrLine}}</view>
+
+  <!-- 时间轴 -->
+  <view class="groupl">{{timelineTitle}}</view>
+
+  <!-- 空态：今天还没有记录 -->
+  <view wx:if="{{!meals.length}}" class="empty-day">
+    <image class="empty-img" src="/assets/img/empty_day.jpg" mode="aspectFit" />
+    <view class="et">{{emptyT}}</view>
+    <view class="es">{{emptyS}}</view>
+  </view>
+  <view
+    wx:for="{{meals}}" wx:key="id"
+    class="mrow" data-idx="{{index}}" bindtap="onMealTap">
+    <view class="th" style="background: {{item.thumbBg}}">
+      <image wx:if="{{item.thumb}}" class="thimg" src="{{item.thumb}}" mode="aspectFill" />
+      <text wx:else>{{item.emoji}}</text>
+      <view wx:if="{{item.photoCount > 1}}" class="phct">×{{item.photoCount}}</view>
+      <!-- v1.2 一键存相册：在世原图才亮；×N 角标占右下，小图标落左下避让 -->
+      <view wx:if="{{item.canSaveAlbum}}" class="psave" catchtap="onSaveAlbum" data-idx="{{index}}">💾</view>
+    </view>
+    <view class="mmain">
+      <view class="mtitle">
+        {{item.type}} {{item.time}}
+        <text wx:if="{{item.status === 'identifying'}}" class="pill pill-mut">{{pillIdentifying}}</text>
+        <text wx:elif="{{item.status === 'check'}}" class="pill pill-warn">{{pillCheck}}</text>
+        <text wx:elif="{{item.status === 'todo'}}" class="pill pill-warn">{{pillTodo}}</text>
+        <text wx:elif="{{item.verified}}" class="pill-ok">{{pillVerified}}</text>
+      </view>
+      <view class="msub">{{item.title}}{{item.note ? ' · ' + item.note : ''}}{{item.userNote ? ' · 📝 ' + item.userNote : ''}}</view>
+    </view>
+    <view class="chev">›</view>
+  </view>
+
+  <!-- v0.7 页尾低调链接：今天想休息一下？（is_rest=true 时由放假卡接管，这里隐藏） -->
+  <view wx:if="{{!isRest}}" class="rest-link" bindtap="onRestToggle">{{rest.link}}</view>
+
+  <view class="snap-space"></view>
+
+  <!-- 底部拍照 FAB（设计稿：58px 绿底圆钮 + paper 描边，右下浮动） -->
+  <view class="fab" bindtap="onSnap">📷</view>
+</view>
+
+<!-- 事后编辑弹层：只由点餐卡打开，自身不主动弹 -->
+<edit-sheet
+  show="{{sheet.show}}"
+  meal="{{sheet.meal}}"
+  degradeHint="{{sheet.degradeHint}}"
+  shareable="{{sheet.shareable}}"
+  bindclose="onSheetClose"
+  bindsave="onSheetSave"
+  binddelete="onSheetDelete"
+  bindshare="onShare"
+  bindsavealbum="onSheetSaveAlbum" />
+
+<!-- 晒这餐确认弹层（v0.6 实拍门：分享版由在世原图现场生成，原图照旧 48h 销毁） -->
+<view class="ssmask" wx:if="{{shareSheet.show}}" bindtap="onShareCancel">
+  <view class="ssheet" catchtap="noop">
+    <view class="handle"></view>
+    <view class="sst">
+      <view class="b">{{shareSheet.t}}</view>
+      <view class="s">{{shareSheet.s}}</view>
+    </view>
+    <input
+      class="ss-input"
+      placeholder="{{shareSheet.ph}}"
+      maxlength="30"
+      value="{{shareSheet.note}}"
+      bindinput="onShareNote" />
+    <view class="btnrow">
+      <view class="btnp ghost" catchtap="onShareCancel">{{shareSheet.cancel}}</view>
+      <view class="btnp main" catchtap="onSharePublish">{{shareSheet.publish}}</view>
+    </view>
+  </view>
+</view>
+
+<!-- 首启用一般隐私同意（两段式第一段） -->
+<consent-flow
+  show="{{consent.show}}"
+  type="privacy"
+  version="1"
+  bindconsented="onConsentOk"
+  binddeclined="onConsentNo" />
